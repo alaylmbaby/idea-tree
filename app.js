@@ -15,7 +15,7 @@ const KST = d => new Date(d.getTime() + 9 * 3600e3);
 const pad = n => String(n).padStart(2, '0');
 
 const S = { sb: null, user: null, me: null, admin: false, cfg: { deadline: DEF_DL, published: false },
-  orns: [], cards: [], myIdeas: [], refs: [], gallery: [], stats: null, placing: null, refOpen: {}, adminRows: [], ready: false };
+  orns: [], cards: [], myIdeas: [], refs: [], gallery: [], qna: [], stats: null, placing: null, refOpen: {}, adminRows: [], ready: false };
 
 /* ---------- small ui helpers ---------- */
 function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2800); }
@@ -92,11 +92,11 @@ function nameEmail(name) { const hex = [...enc.encode(name.normalize('NFC'))].ma
 function loginForm(then, mode) {
   mode = mode || 'in';
   openM(`<div class="authtabs" role="tablist"><button type="button" role="tab" data-mode="in" aria-selected="${mode === 'in'}">로그인</button><button type="button" role="tab" data-mode="up" aria-selected="${mode === 'up'}">회원가입</button></div>
-  <p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '실명과 비밀번호, 닉네임을 정해 주세요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
+  <p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '실명과 비밀번호를 정해 주세요. 닉네임은 가입 순서대로 ‘루돌프+번호’로 자동으로 정해져요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
   <form id="lf"><div class="f"><label for="lName">실명</label><input id="lName" maxlength="20" required autocomplete="username" placeholder="예: 홍길동"></div>
   <div class="f"><label for="lPw">비밀번호 <small>6자 이상</small></label><input id="lPw" type="password" minlength="6" required autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}"></div>
   ${mode === 'up' ? `<div class="f"><label for="lPw2">비밀번호 확인</label><input id="lPw2" type="password" minlength="6" required autocomplete="new-password"></div>
-  <div class="f"><label for="lNick">닉네임 <small>오너먼트와 카드에 보이는 이름</small></label><input id="lNick" maxlength="16" required placeholder="예: 루돌프코"></div>` : ''}
+` : ''}
   <p class="err" id="lErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">${mode === 'in' ? '로그인' : '회원가입'}</button></div>
   ${mode === 'in' ? '<p class="note">비밀번호를 잊으셨으면 운영진에게 말해 주세요.</p>' : ''}</form>`);
   sheet.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => loginForm(then, b.dataset.mode)));
@@ -111,14 +111,14 @@ function loginForm(then, mode) {
         const { error } = await S.sb.auth.signInWithPassword({ email: nameEmail(name), password: pw });
         if (error) { er.textContent = /invalid/i.test(error.message) ? '실명이나 비밀번호가 맞지 않아요. 처음이면 ‘회원가입’을 눌러 주세요' : errMsg(error); btn.disabled = false; return; }
       } else {
-        const nick = sheet.querySelector('#lNick').value.trim();
         if (pw !== sheet.querySelector('#lPw2').value) { er.textContent = '비밀번호 확인이 달라요'; btn.disabled = false; return; }
-        if (!nick) { er.textContent = '닉네임을 적어 주세요'; btn.disabled = false; return; }
-        const { data, error } = await S.sb.auth.signUp({ email: nameEmail(name), password: pw, options: { data: { real_name: name, nick } } });
+        const { data, error } = await S.sb.auth.signUp({ email: nameEmail(name), password: pw, options: { data: { real_name: name } } });
         if (error) { er.textContent = /registered|exists/i.test(error.message) ? '이미 가입된 이름이에요. 로그인해 주세요. 동명이인이면 이름 뒤에 숫자를 붙여 주세요' : errMsg(error); btn.disabled = false; return; }
         if (!data.session) { er.textContent = '가입은 됐지만 바로 로그인되지 않았어요. 운영진에게 이메일 확인 설정을 꺼 달라고 해 주세요'; btn.disabled = false; return; }
       }
-      await loadMe(); closeM(); renderAll(); refresh(); then && then();
+      await loadMe(); closeM(); renderAll(); refresh();
+      if (mode === 'up' && S.me?.nick) toast(`환영해요! 내 닉네임: ${S.me.nick}`);
+      then && then();
     } catch (x) { er.textContent = errMsg(x); btn.disabled = false; }
   });
 }
@@ -131,25 +131,25 @@ async function loadMe() {
   const { data: adm } = await S.sb.rpc('is_admin'); S.admin = !!adm;
 }
 function gate(then) { if (!S.sb) { toast('사이트 설정이 아직 안 됐어요. 운영진에게 알려 주세요'); return; } if (!S.user) { loginForm(then); return; } then(); }
-function nickForm() {
-  openM(`<h3>닉네임 바꾸기</h3><form id="nf"><div class="f"><label for="nNick">닉네임</label><input id="nNick" maxlength="16" required value="${esc(S.me?.nick || '')}"></div><p class="err" id="nErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">저장</button></div></form>`);
-  sheet.querySelector('#nf').addEventListener('submit', async e => { e.preventDefault(); const nick = sheet.querySelector('#nNick').value.trim(); if (!nick) return;
-    const { error } = await S.sb.from('profiles').update({ nick }).eq('id', S.user.id); if (error) { sheet.querySelector('#nErr').textContent = errMsg(error); return; }
-    S.me.nick = nick; closeM(); renderAll(); refresh(); });
+function pwForm() {
+  openM(`<h3>비밀번호 바꾸기</h3><form id="pf"><div class="f"><label for="pNew">새 비밀번호 <small>6자 이상</small></label><input id="pNew" type="password" minlength="6" required autocomplete="new-password"></div><div class="f"><label for="pNew2">새 비밀번호 확인</label><input id="pNew2" type="password" minlength="6" required autocomplete="new-password"></div><p class="err" id="pErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">바꾸기</button></div></form>`);
+  sheet.querySelector('#pf').addEventListener('submit', async e => { e.preventDefault(); const a = sheet.querySelector('#pNew').value, b = sheet.querySelector('#pNew2').value, er = sheet.querySelector('#pErr');
+    if (a.length < 6) { er.textContent = '비밀번호는 6자 이상이에요'; return; } if (a !== b) { er.textContent = '비밀번호 확인이 달라요'; return; }
+    const { error } = await S.sb.auth.updateUser({ password: a }); if (error) { er.textContent = errMsg(error); return; } closeM(); toast('비밀번호를 바꿨어요'); });
 }
 function renderAcct() {
   const a = $('#acct'), me = $('#me');
   if (!S.sb) { a.innerHTML = ''; me.textContent = '사이트 설정(config.js)을 채워야 동작해요.'; return; }
   if (!S.user) { a.innerHTML = '<button class="sm" type="button" id="bLogin">로그인</button><button class="sm hi" type="button" id="bJoin">회원가입</button>'; me.innerHTML = '실명과 비밀번호로 로그인하면 아이디어를 낼 수 있어요.'; return; }
   a.innerHTML = `<span class="who">${esc(S.me?.nick || '')}</span><button class="sm" type="button" id="bOut">로그아웃</button>`;
-  me.innerHTML = `${esc(S.me?.real_name || '')}님 · 닉네임 ${esc(S.me?.nick || '')}<button type="button" id="bNick">닉네임 바꾸기</button>`;
+  me.innerHTML = `${esc(S.me?.real_name || '')}님 · 닉네임 ${esc(S.me?.nick || '')}`;
 }
 document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'bLogin') loginForm();
-  if (t.id === 'bJoin') loginForm(null, 'up');
+  else if (t.id === 'bJoin') loginForm(null, 'up');
   else if (t.id === 'bOut') { await S.sb.auth.signOut(); S.user = null; S.me = null; S.admin = false; S.myIdeas = []; renderAll(); refresh(); }
-  else if (t.id === 'bNick') nickForm();
+  else if (t.id === 'bPw') pwForm();
 });
 
 /* ---------- data ---------- */
@@ -164,10 +164,11 @@ async function refresh() {
         S.sb.from('ideas').select('*').eq('user_id', S.user.id).order('created_at'),
         S.sb.from('refs').select('*').order('created_at', { ascending: false })]);
       S.orns = o.data || []; S.cards = c.data || []; S.myIdeas = m.data || []; S.refs = r.data || [];
+      const q = await S.sb.rpc('qna_list'); S.qna = q.data || [];
       if (S.cfg.published || S.admin) { const g = await S.sb.rpc('idea_gallery'); S.gallery = g.data || []; } else S.gallery = [];
     } else {
       const st = await S.sb.rpc('tree_stats'); S.stats = st.data?.[0] || st.data || null;
-      S.orns = []; S.cards = []; S.myIdeas = []; S.refs = []; S.gallery = [];
+      S.orns = []; S.cards = []; S.myIdeas = []; S.refs = []; S.gallery = []; S.qna = [];
     }
     S.ready = true; renderAll();
   } catch (e) { console.error(e); }
@@ -269,9 +270,10 @@ $('#bMsg').addEventListener('click', msgForm); $('#bMsg2').addEventListener('cli
 
 /* ---------- lists ---------- */
 function renderMine() {
-  const L = $('#mineList');
-  if (!S.user) { L.innerHTML = '<div class="empty">로그인하면 내가 낸 아이디어가 여기에 모여요.<br><button class="btn b-gold" type="button" id="bLogin">로그인</button></div>'; return; }
-  if (!S.myIdeas.length) { L.innerHTML = '<div class="empty">아직 낸 아이디어가 없어요. 한 조각이면 충분해요.<br><button class="btn b-gold" type="button" data-new2>아이디어 제출하기</button></div>'; return; }
+  const L = $('#mineList'), I = $('#myInfo');
+  I.innerHTML = S.user ? `<div class="myinfo"><div><span>실명</span><b>${esc(S.me?.real_name || '')}</b></div><div><span>닉네임</span><b>${esc(S.me?.nick || '')}</b><small>자동 배정 · 변경 불가</small></div><div class="ctl"><button class="sm" type="button" id="bPw">비밀번호 바꾸기</button><button class="sm" type="button" id="bOut">로그아웃</button></div></div>` : '';
+  if (!S.user) { L.innerHTML = '<div class="empty">로그인하면 내 정보와 내가 낸 아이디어를 볼 수 있어요.<br><button class="btn b-gold" type="button" id="bLogin">로그인</button></div>'; return; }
+  if (!S.myIdeas.length) { L.innerHTML = '<div class="empty">아직 낸 아이디어가 없어요. 한 조각이면 충분해요.<br><button class="btn b-gold" type="button" data-new2>과제 제출하기</button></div>'; return; }
   L.innerHTML = '<div class="list">' + S.myIdeas.map(it => `<div class="item" style="--c:${ORNC[(it.color | 0) % ORNC.length]}"><div class="dot"></div><div><h3>${esc(it.title)}</h3><p class="meta">${typeof it.x === 'number' ? '트리에 달림' : '아직 트리에 안 달림'} · ${fmtTime(it.created_at)}</p><p class="body">${esc(it.body)}</p>${fileHtml(it.files)}${attHtml(it.links)}</div><div class="ctl">${closed() && !S.admin ? '' : `<button class="sm" type="button" data-pl="${esc(it.id)}">${typeof it.x === 'number' ? '위치 옮기기' : '트리에 달기'}</button><button class="sm" type="button" data-ed="${esc(it.id)}">고치기</button>`}</div></div>`).join('') + '</div>';
   fillThumbs(L);
 }
@@ -348,7 +350,26 @@ $('#aUnpub').addEventListener('click', async () => { const b = $('#aUnpub'); if 
 
 /* ---------- render ---------- */
 function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
-function renderAll() { renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderAdmin(); renderDl(); }
+function renderQna() {
+  const L = $('#qnaList'), F = $('#qnaAsk');
+  if (!S.user) { F.hidden = true; L.innerHTML = '<p class="note">로그인하면 질문을 보고 남길 수 있어요.</p>'; return; }
+  F.hidden = false;
+  if (!S.qna.length) { L.innerHTML = '<p class="note">아직 질문이 없어요. 첫 질문을 남겨 주세요.</p>'; return; }
+  const who = (n, st) => `<span class="qwho">${esc(n || '익명')}${st ? '<em>운영진</em>' : ''}</span>`;
+  L.innerHTML = S.qna.map(q => `<div class="q"><div class="qhead"><b class="qm">Q</b><div class="qb"><p class="qt">${esc(q.body)}</p><p class="qmeta">${who(q.nick, q.staff)} · ${fmtTime(q.created_at)}${q.mine || S.admin ? ` · <button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</p></div></div>
+    ${(q.answers || []).map(a => `<div class="a"><b class="am">A</b><div class="qb"><p class="qt">${esc(a.body)}</p><p class="qmeta">${who(a.nick, a.staff)} · ${fmtTime(a.created_at)}${a.mine || S.admin ? ` · <button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</p></div></div>`).join('')}
+    <form class="aform" data-q="${esc(q.id)}"><input maxlength="2000" placeholder="답변 달기" aria-label="답변 달기"><button class="sm" type="submit">답변</button></form></div>`).join('');
+}
+$('#qnaAsk').addEventListener('submit', async e => { e.preventDefault(); const t = $('#qnaText'), v = t.value.trim(); if (!v) return; gate(async () => {
+  const b = e.target.querySelector('button'); b.disabled = true; const { error } = await S.sb.from('qna').insert({ body: v }); b.disabled = false;
+  if (error) { toast(errMsg(error)); return; } t.value = ''; toast('질문을 올렸어요'); refresh(); }); });
+$('#qnaList').addEventListener('submit', async e => { const f = e.target.closest('.aform'); if (!f) return; e.preventDefault(); const i = f.querySelector('input'), v = i.value.trim(); if (!v) return;
+  const { error } = await S.sb.from('qna_answers').insert({ question_id: f.dataset.q, body: v }); if (error) { toast(errMsg(error)); return; } i.value = ''; refresh(); });
+$('#qnaList').addEventListener('click', async e => { const b = e.target.closest('[data-qd],[data-ad]'); if (!b) return; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '정말 지울까요?'; return; }
+  const { error } = b.dataset.qd ? await S.sb.from('qna').delete().eq('id', b.dataset.qd) : await S.sb.from('qna_answers').delete().eq('id', b.dataset.ad);
+  if (error) toast(errMsg(error)); else { toast('지웠어요'); refresh(); } });
+$('#navSubmit').addEventListener('click', e => { e.preventDefault(); $('#bIdea').click(); });
+function renderAll() { renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderQna(); renderAdmin(); renderDl(); }
 
 /* ---------- boot ---------- */
 renderAll();

@@ -1,5 +1,6 @@
 -- 라플 아이디어 트리 · Supabase 설정
--- Supabase 대시보드 > SQL Editor 에 이 파일 전체를 붙여 넣고 Run 하세요. (한 번만)
+-- Supabase 대시보드 > SQL Editor 에 이 파일 전체를 붙여 넣고 Run 하세요.
+-- 여러 번 실행해도 안전합니다. 사이트가 업데이트되면 최신 파일로 다시 Run 하세요. (데이터는 지워지지 않아요)
 
 -- 1. 테이블 -------------------------------------------------------------
 create table if not exists public.profiles (
@@ -55,6 +56,34 @@ create table if not exists public.refs (
   updated_at timestamptz not null default now()
 );
 
+-- Q&A: 질문과 답
+create table if not exists public.qna (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  body text not null check (char_length(body) between 1 and 2000),
+  created_at timestamptz not null default now()
+);
+create table if not exists public.qna_answers (
+  id uuid primary key default gen_random_uuid(),
+  question_id uuid not null references public.qna on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  body text not null check (char_length(body) between 1 and 2000),
+  created_at timestamptz not null default now()
+);
+
+-- 닉네임: 가입 순서대로 루돌프1, 루돌프2 … (자동 배정, 바꿀 수 없음)
+create sequence if not exists public.nick_seq;
+do $$
+declare m int; r record;
+begin
+  select coalesce(max((substring(nick from '^루돌프([0-9]+)$'))::int), 0) into m from public.profiles;
+  if m > 0 then perform setval('public.nick_seq', greatest(m, (select last_value from public.nick_seq)), true); end if;
+  for r in select id from public.profiles where nick !~ '^루돌프[0-9]+$' order by created_at loop
+    update public.profiles set nick = '루돌프' || nextval('public.nick_seq') where id = r.id;
+  end loop;
+end $$;
+create unique index if not exists profiles_nick_key on public.profiles (nick);
+
 -- 2. 도우미 함수 ----------------------------------------------------------
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -78,7 +107,7 @@ begin
   insert into profiles (id, real_name, nick)
   values (new.id,
           coalesce(nullif(new.raw_user_meta_data->>'real_name', ''), split_part(new.email, '@', 1)),
-          coalesce(new.raw_user_meta_data->>'nick', ''));
+          '루돌프' || nextval('public.nick_seq'));
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;
@@ -92,11 +121,12 @@ alter table public.config   enable row level security;
 alter table public.ideas    enable row level security;
 alter table public.cards    enable row level security;
 alter table public.refs     enable row level security;
+alter table public.qna      enable row level security;
+alter table public.qna_answers enable row level security;
 
 drop policy if exists "profiles read" on public.profiles;
 create policy "profiles read" on public.profiles for select to authenticated using (id = auth.uid() or is_admin());
-drop policy if exists "profiles update own" on public.profiles;
-create policy "profiles update own" on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+drop policy if exists "profiles update own" on public.profiles;  -- 닉네임은 고정이라 수정 불가
 
 drop policy if exists "admins read" on public.admins;
 create policy "admins read" on public.admins for select to authenticated using (user_id = auth.uid() or is_admin());
@@ -129,7 +159,37 @@ create policy "refs read" on public.refs for select to authenticated using (true
 drop policy if exists "refs admin write" on public.refs;
 create policy "refs admin write" on public.refs for all to authenticated using (is_admin()) with check (is_admin());
 
+drop policy if exists "qna read" on public.qna;
+create policy "qna read" on public.qna for select to authenticated using (true);
+drop policy if exists "qna insert" on public.qna;
+create policy "qna insert" on public.qna for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "qna delete" on public.qna;
+create policy "qna delete" on public.qna for delete to authenticated using (user_id = auth.uid() or is_admin());
+drop policy if exists "qna_a read" on public.qna_answers;
+create policy "qna_a read" on public.qna_answers for select to authenticated using (true);
+drop policy if exists "qna_a insert" on public.qna_answers;
+create policy "qna_a insert" on public.qna_answers for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "qna_a delete" on public.qna_answers;
+create policy "qna_a delete" on public.qna_answers for delete to authenticated using (user_id = auth.uid() or is_admin());
+
 -- 4. 화면용 함수 -----------------------------------------------------------
+-- Q&A 목록 (닉네임, 운영진 여부 포함)
+create or replace function public.qna_list()
+returns table (id uuid, body text, nick text, staff boolean, mine boolean, created_at timestamptz, answers jsonb)
+language sql stable security definer set search_path = public as $$
+  select q.id, q.body, coalesce(p.nick, ''), exists (select 1 from admins ad where ad.user_id = q.user_id),
+         q.user_id = auth.uid(), q.created_at,
+         coalesce((select jsonb_agg(jsonb_build_object(
+                     'id', a.id, 'body', a.body, 'nick', coalesce(pa.nick, ''),
+                     'staff', exists (select 1 from admins ad2 where ad2.user_id = a.user_id),
+                     'mine', a.user_id = auth.uid(), 'created_at', a.created_at) order by a.created_at)
+                   from qna_answers a left join profiles pa on pa.id = a.user_id
+                   where a.question_id = q.id), '[]'::jsonb)
+  from qna q left join profiles p on p.id = q.user_id
+  where auth.uid() is not null
+  order by q.created_at desc
+$$;
+
 -- 트리 위 오너먼트: 위치와 닉네임만 (내용은 없음)
 create or replace function public.tree_ornaments()
 returns table (id uuid, x real, y real, color int, nick text, mine boolean)

@@ -52,7 +52,7 @@ button{cursor:pointer}
 <header class="top"><div class="wrap">
   <p class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 5.2 5.6.4-4.3 3.6 1.4 5.4L12 13.7 7.1 16.6l1.4-5.4L4.2 7.6l5.6-.4z" fill="#D9A85B"/></svg><span>라플 아이디어 트리</span></p>
   <div class="acct" id="acct"></div>
-  <nav aria-label="섹션 이동"><a href="#treeSec" class="main">과제 제출</a><a href="#notice">주제 · 참가 안내</a><a href="#mine">내 아이디어</a><a href="#msgs">선물&amp;카드</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
+  <nav aria-label="섹션 이동"><a href="#treeSec">과제 안내</a><a href="#treeSec" id="navSubmit" class="main">과제 제출</a><a href="#msgs">선물&amp;카드</a><a href="#mine">MY</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
 </div></header>
 
 <style>
@@ -96,7 +96,7 @@ button{cursor:pointer}
   <div class="copy">
     <p class="kick">라플위클리 연말 해커톤</p>
     <div class="orn-div" aria-hidden="true"><i></i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.2 5.2 5.6.4-4.3 3.6 1.4 5.4L12 13.7 7.1 16.6l1.4-5.4L4.2 7.6l5.6-.4z" fill="currentColor"/></svg><i></i></div>
-    <h1>라이프 솔루션 코칭 플랫폼 아이디어,<br>트리에 달아 주세요!</h1>
+    <h1>서비스 아이디어,<br>트리에 달아 주세요!</h1>
     <p class="lead">어떤 관점이든 자유롭게, 생각나는 한 조각이면 충분해요. 아이디어 하나가 오너먼트 하나가 됩니다.</p>
     <div class="when"><span><b>접수 마감</b><span id="dl">12월 18일 18:00</span></span><span><b>공유·발표</b>추후 공지</span></div>
     <div class="acts2">
@@ -164,6 +164,19 @@ button{cursor:pointer}
 .side{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .side .tag{font-size:14px}
 .side h2{font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:0}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%}
+.tlist>li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 16px}
+.tlist>li>i{flex:none;font-style:normal;font-family:'Jua',sans-serif;width:30px;height:30px;border-radius:50%;background:var(--gold2);color:#2A1C10;font-size:17px;display:grid;place-items:center;margin-top:1px}
+.tlist b{display:block;font-size:17px;color:var(--cream);font-weight:800;line-height:1.4;margin-top:4px}
+.tlist ul{margin:4px 0 0;padding-left:16px}
+.tlist ul li{color:var(--soft);font-size:14.5px;line-height:1.55}
+.myinfo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:18px;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:18px 22px}
+.myinfo span{display:block;font-size:13px;color:var(--soft)}
+.myinfo b{font-size:19px;color:var(--cream)}
+.myinfo small{display:block;font-size:12px;color:var(--soft)}
+.myinfo .ctl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.mytitle{font-size:21px;color:var(--gold2);margin-top:28px}
+#mine #mineSub{text-align:left;margin:4px 0 0}
 .svc{display:flex;flex-direction:column;gap:10px;width:100%}
 .svc div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
 .svc b{display:block;color:var(--gold2);font-size:16px;margin-bottom:2px}
@@ -194,14 +207,16 @@ button{cursor:pointer}
   </div>
   <div class="side">
     <span class="tag open">과제 안내</span>
-    <h2>코치의 콘텐츠를 AI의 소스로,<br>시청자에게는 맞춤 코칭으로</h2>
-    <p class="sub">방송을 보고 끝나는 게 아니라, 시청자가 쓰는 AI 안에서 실제로 도움이 되는 답을 주는 라이프스타일 코칭. 믿을 수 있는 코치의 콘텐츠가 출발점입니다.</p>
-    <div class="svc">
-      <div><b>주요 서비스 ① AI로 전달하는 리포트</b><p>코치가 만든 분야별 월간 리포트(라플 먼슬리)를 시청자의 AI에 연결. 같은 리포트라도 각자의 AI가 필요한 부분만 골라 맞춤 답을 만듭니다.</p></div>
-      <div><b>주요 서비스 ② 라이프 코칭 플랫폼</b><p>AI 답보다 더 필요하면 분야별 코치를 골라 질문, 상담, 만남까지. 일정과 연락은 라플위클리가 대신 연결합니다.</p></div>
-      <div><b>기타 · 무엇이든 좋아요</b><p>두 서비스 밖의 아이디어도 환영해요. 작은 한 조각이어도 충분합니다.</p></div>
-    </div>
-    <p class="due"><b>접수 마감</b> 12월 18일(금) 18:00 · <a href="#notice">주제와 고려할 점 보기 ↓</a></p>
+    <h2>이런 주제로 아이디어를 모아요</h2>
+    <p class="sub">어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p>
+    <ol class="tlist">
+      <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>주간/월간 리포트에서 어떻게 제안하고 확장할 것인가?</li></ul></div></li>
+      <li><i>2</i><div><b>AI에 적합한 서비스 포맷</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>유튜브 콘텐츠 및 앱과의 연결 방법</li></ul></div></li>
+      <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>만나고 싶은 코치들과 어떻게 접점을 만들고, 연결되게 할까?</li><li>내가 해 보고 싶은 코치와의 연결 아이디어 (카테고리, 코치, 액션 아이템 예시)</li></ul></div></li>
+      <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>우리가 가진 다른 보유 자산(유튜브, 메타버스, 인스타 등)을 어떻게 연결할까?</li><li>우리 서비스를 어떤 채널에서, 어떻게 소개해야 가장 효과적일까?</li></ul></div></li>
+      <li><i>5</i><div><b>기타 자유로운 확장 주제</b></div></li>
+    </ol>
+    <p class="due"><b>접수 마감</b> 12월 18일(금) 18:00 · <a href="#notice">고려할 점 · Q&amp;A · 자료실 ↓</a></p>
     <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
     <div class="stats">
       <div class="stat"><b id="sOrn">0</b><span>달린 아이디어</span></div>
@@ -220,27 +235,35 @@ button{cursor:pointer}
 .fmt div{background:var(--panel2);border-radius:14px;padding:18px 20px}
 .fmt b{display:block;color:var(--gold2);font-size:16.5px;margin-bottom:4px}
 .fmt p{color:var(--soft);font-size:15px}
-.topics{margin-top:22px}
-.topics-h h3{font-size:24px;font-weight:800;color:var(--gold2)}
-.topics-h p{color:var(--soft);font-size:15px;margin-top:2px}
-.topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.topic{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.topic .n{font-family:'Jua',sans-serif;font-size:15px;color:var(--gold)}
-.topic h4{margin:0;font-size:18px;font-weight:800;color:var(--cream);line-height:1.35}
-.topic p{color:var(--soft);font-size:14.5px}
-.topic .eg{margin-top:auto;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--soft)}
-.topic .eg b{color:var(--gold2);font-weight:700;margin-right:4px}
-.consider{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:18px}
-.consider ol{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
-.consider li{display:flex;gap:10px;align-items:flex-start;color:var(--cream);font-size:15.5px;font-weight:600;line-height:1.45}
-.consider li i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--cream);font-size:13px;display:grid;place-items:center;margin-top:1px}
-.consider li span{display:block;color:var(--soft);font-weight:400;font-size:14px}
-.go-refs{background:var(--panel2);border:1px solid rgba(217,168,91,.35);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
-.go-refs b{color:var(--gold2);font-size:17px}
-.go-refs p{color:var(--soft);font-size:15px}
-.go-refs a{align-self:flex-start;color:#2A1C10;background:var(--gold2);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none}
-@media (max-width:860px){.topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.consider{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.topicgrid,.consider ol{grid-template-columns:minmax(0,1fr)}}
+.consider2{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;background:var(--panel);border:1px solid rgba(217,168,91,.45);border-radius:16px;padding:18px 22px;margin-top:22px}
+.consider2 ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px}
+.consider2 li{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:700;color:var(--cream)}
+.consider2 li i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--green);font-size:13px;display:grid;place-items:center;flex:none}
+.board{margin-top:18px;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.board-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.board-h h3{font-size:21px;color:var(--gold2)}
+.board-h p{color:var(--soft);font-size:14.5px;margin:2px 0 0}
+.board-h>p{flex:1 1 100%}
+.qask{display:flex;gap:10px;margin-top:14px;align-items:stretch}
+.qask textarea{flex:1;min-height:52px;height:52px;resize:vertical;border-radius:12px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:12px 14px;font-size:15.5px}
+.qask textarea:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
+.q{border-top:1px solid var(--rule);padding:14px 0 4px;margin-top:14px}
+.q .note{margin:0}
+.qhead,.a{display:flex;gap:10px;align-items:flex-start}
+.a{margin:10px 0 0 22px;padding:10px 12px;background:var(--panel2);border-radius:12px}
+.qm,.am{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px}
+.qm{background:var(--gold2);color:#2A1C10}.am{background:var(--green);color:var(--cream)}
+.qb{min-width:0;flex:1}
+.qt{margin:0;color:var(--cream);font-size:15.5px;white-space:pre-wrap;word-break:break-word}
+.qmeta{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.qmeta button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;padding:0;min-height:auto}
+.qwho em{font-style:normal;font-size:11.5px;font-weight:700;background:var(--red);color:#FFF4E8;border-radius:999px;padding:1px 7px;margin-left:5px}
+.aform{display:flex;gap:8px;margin:10px 0 6px 22px}
+.aform input{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:6px 12px;font-size:15px}
+.aform input:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
+.refs .ref h4{font-size:16px}
+#qnaList>.note,#refList>.note{margin-top:12px}
+@media (max-width:640px){.qask{flex-direction:column}.a,.aform{margin-left:0}}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px}
 .panel h3{font-size:19px;font-weight:800}
@@ -257,7 +280,6 @@ button{cursor:pointer}
 .prize b{font-size:15px;color:var(--gold2)}
 .prize span{color:var(--cream);font-weight:600}
 .note{font-size:13.5px;color:var(--soft);margin-top:12px}
-.refs{margin-top:22px;background:var(--panel);border:1px solid rgba(217,168,91,.35);border-radius:18px;padding:clamp(18px,3vw,28px)}
 .refs-h{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .refs-h h3{font-size:24px;color:var(--gold2)}
 .refs-h p{color:var(--soft);font-size:15px;margin-top:2px}
@@ -271,37 +293,16 @@ button{cursor:pointer}
 @media (max-width:860px){.fmt,.row3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sec" id="notice"><div class="wrap">
-  <h2>주제 · 참가 안내</h2>
-  <div class="topics">
-    <div class="topics-h"><h3>이런 주제로 아이디어를 모아요</h3><p>어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p></div>
-    <div class="topicgrid">
-      <div class="topic"><span class="n">주제 1</span><h4>분야와 코치</h4><p>시청자의 어떤 생활 고민을, 어떤 코치가 풀어 줄까요?</p><div class="eg"><b>예</b>다룰 카테고리, 코치 섭외·발굴, 채널 반응이 좋았던 주제</div></div>
-      <div class="topic"><span class="n">주제 2</span><h4>리포트 제작과 편성</h4><p>매달 무엇을 담고, 어떤 주기와 방식으로 만들까요?</p><div class="eg"><b>예</b>방송·영상을 리포트로 바꾸는 법, 월간 편성, 운영 흐름</div></div>
-      <div class="topic"><span class="n">주제 3</span><h4>시청자 경험</h4><p>AI로 답을 받고 코치를 만나기까지, 시청자는 무엇을 겪을까요?</p><div class="eg"><b>예</b>질문하는 방식, 화면과 기능, 코치 연결 과정</div></div>
-      <div class="topic"><span class="n">주제 4</span><h4>알리기와 성장</h4><p>시청자가 어떻게 알고 들어와서, 계속 쓰게 될까요?</p><div class="eg"><b>예</b>방송·유튜브 연계, 홍보, 제휴, 수익 모델</div></div>
-    </div>
-  </div>
-  <div class="consider">
-    <div class="panel">
-      <span class="tag">고려할 점</span>
-      <ol>
-        <li><i>1</i><div>시청자에게 무엇이 좋아지나요?<span>누구의 어떤 고민이 풀리는지</span></div></li>
-        <li><i>2</i><div>AI 답만으로는 부족한 부분이 있나요?<span>코치와 우리 콘텐츠가 더해 주는 것</span></div></li>
-        <li><i>3</i><div>매달 꾸준히 운영할 수 있나요?<span>만드는 사람, 주기, 품</span></div></li>
-        <li><i>4</i><div>작게라도 바로 시작해 볼 수 있나요?<span>처음 한 번 해 볼 수 있는 모습</span></div></li>
-      </ol>
-    </div>
-    <div class="go-refs">
-      <b>먼저 참고 자료실을 봐 주세요</b>
-      <p>지금까지의 회의록과 기획 자료가 있어요. 논의된 내용을 보고 이어서 생각하면 아이디어가 더 구체해져요.</p>
-      <a href="#refs">참고 자료실 바로 가기 ↓</a>
-    </div>
+  <h2>참가 안내</h2>
+  <div class="consider2">
+    <span class="tag open">고려할 점</span>
+    <ol><li><i>1</i>사용자에게 매력 있어야 함!</li><li><i>2</i>AI의 장단점을 면밀히 고려</li><li><i>3</i>주간/월간 단위 운영 효율</li><li><i>4</i>확장성</li></ol>
   </div>
   <div class="row3">
     <div class="panel">
       <span class="tag">참가 방법</span>
       <ul>
-        <li>처음엔 실명, 비밀번호, 닉네임으로 가입. 다음부터는 실명과 비밀번호로 로그인</li>
+        <li>실명과 비밀번호로 회원가입. 닉네임은 루돌프+번호로 자동 배정돼요</li>
         <li>아이디어를 쓰고 트리에 달기. 형식 자유, 개수 제한 없음</li>
         <li>텍스트, 이미지, PDF, PPT, 목업 무엇이든. 파일은 바로 올리고, 피그마·노션은 링크로</li>
         <li>마감 전까지 언제든 고치고 지울 수 있어요</li>
@@ -324,8 +325,13 @@ button{cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="refs" id="refs" style="scroll-margin-top:80px">
-    <div class="refs-h"><div><h3>참고 자료실</h3><p>기존 회의록과 기획 자료예요. 아이디어 내기 전에 참고하세요!</p></div><button class="btn b-beige" id="rAdd" type="button" hidden>자료 올리기</button></div>
+  <div class="board" id="qna" style="scroll-margin-top:80px">
+    <div class="board-h"><h3>Q&amp;A</h3><p>궁금한 걸 남겨 주세요. 누구나 답할 수 있어요.</p></div>
+    <form class="qask" id="qnaAsk" hidden><textarea id="qnaText" maxlength="2000" placeholder="질문을 적어 주세요" aria-label="질문"></textarea><button class="btn b-gold" type="submit">질문 올리기</button></form>
+    <div id="qnaList"></div>
+  </div>
+  <div class="board refs" id="refs" style="scroll-margin-top:80px">
+    <div class="board-h"><div><h3>참고 자료실</h3><p>기존 회의록과 기획 자료예요. 아이디어 내기 전에 참고하세요!</p></div><button class="sm" id="rAdd" type="button" hidden>자료 올리기</button></div>
     <div id="refList"></div>
   </div>
 </div></section>
@@ -345,7 +351,9 @@ button{cursor:pointer}
 @media (max-width:560px){.item{grid-template-columns:auto minmax(0,1fr)}.item .ctl{grid-column:1/-1;justify-content:flex-start}}
 </style>
 <section class="band sec" id="mine"><div class="wrap">
-  <h2>내가 단 아이디어</h2>
+  <h2>MY</h2>
+  <div id="myInfo"></div>
+  <h3 class="mytitle">내가 낸 아이디어</h3>
   <p class="sub" id="mineSub">마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.</p>
   <div id="mineList"></div>
 </div></section>
@@ -425,14 +433,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <style>
 .modal{position:fixed;inset:0;background:rgba(6,10,8,.7);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
-.sheet{--cream:#1E2A23;--ink:#1E2A23;--soft:#5F6B64;--rule:#D6DDD8;--deep:#FFFFFF;--panel:#F5F3EC;--panel2:#F0EDE4;--ground:#F5F3EC;--ground2:#E6F1EA;--gold2:#9C6223;--gold:#C8913E;background:#FFFFFF;color:var(--ink);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
-@media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:20px;border:0;padding:28px 30px}}
-.sheet .err{color:#C0393B}
-.sheet .f input:focus,.sheet .f textarea:focus,.sheet .f select:focus{border-color:var(--gold);outline:2px solid rgba(200,145,62,.35);outline-offset:0}
-.sheet .f input::placeholder,.sheet .f textarea::placeholder{color:#9AA39D}
+.sheet{--deep:#1C4636;--panel2:#1C4636;--rule:#5A8C75;--soft:#D8E3DA;background:linear-gradient(180deg,#336F57 0%,#285F4A 100%);color:var(--cream);box-shadow:0 24px 60px rgba(0,0,0,.45);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:22px;border:1px solid rgba(235,203,139,.45);border-top:3px solid var(--gold);padding:28px 30px}}
+.sheet .err{color:#FFB9AC}
+.sheet .f label{color:var(--gold2)}
+.sheet .f label small{color:var(--soft)}
+.sheet .f input,.sheet .f textarea,.sheet .f select{background:#FCF8EF;color:#1E2A23;border:1.5px solid transparent;font-weight:500}
+.sheet .f input:focus,.sheet .f textarea:focus,.sheet .f select:focus{border-color:var(--gold2);outline:3px solid rgba(235,203,139,.35);outline-offset:0}
+.sheet .f input::placeholder,.sheet .f textarea::placeholder{color:#8E968F}
 .authtabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);margin:-4px 0 14px}
-.authtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 0;font-size:18px;font-weight:800;color:#9AA39D}
-.authtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.authtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 0;font-family:'Jua',sans-serif;font-size:20px;color:rgba(243,233,216,.5)}
+.authtabs button[aria-selected=true]{color:var(--cream);border-bottom-color:var(--gold2)}
 .acct .sm.hi{background:var(--red);border-color:var(--red);color:#FFF4E8}
 .sheet h3{font-weight:800;font-size:23px;font-weight:700}
 .sheet .hint{color:var(--soft);font-size:14.5px;margin-top:4px}
