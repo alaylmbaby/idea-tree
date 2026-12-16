@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>라플 아이디어 트리</title>
+<link rel="icon" href="tree-icon.webp" type="image/webp">
 <meta name="description" content="라이프스타일 코칭 플랫폼 아이디어 해커톤을 위한 크리스마스 페이지. 깊은 초록 바탕에 금빛 장식과 눈 쌓인 마을 장면이 있고, 참가자가 닉네임으로 아이디어를 자유 형식으로 쓰고 자료 링크를 붙여 트리에 오너먼트로 달고, 트리 아래에 연말 선물과 카드를 놓는다. 마감 후에 모든 아이디어가 공개되고, 운영진은 목록을 내려받는다. 사내 해커톤, 아이디어 공모, 연말 롤링페이퍼와 비슷하다.">
 <link rel="preload" href="fonts/jua-korean.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -61,7 +62,7 @@ button{cursor:pointer}
 .dd.open .ddbtn svg{transform:rotate(180deg)}
 .ddmenu{display:none;position:absolute;left:-14px;top:100%;min-width:168px;background:#1E4838;border:1px solid rgba(235,203,139,.4);border-radius:14px;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.35);z-index:40}
 .dd.open .ddmenu{display:flex;flex-direction:column}
-@media (hover:hover){.dd:hover .ddmenu{display:flex;flex-direction:column}.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}}
+@media (hover:hover){.dd:not(.nohover):hover .ddmenu{display:flex;flex-direction:column}.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}}
 .top nav .ddmenu a{padding:10px 12px;border-radius:9px;border:0;color:var(--cream);font-size:15px;font-weight:600}
 .top nav .ddmenu a:hover{background:rgba(255,255,255,.08)}
 @media (max-width:640px){.brand span{display:none}}
@@ -481,7 +482,7 @@ td.w{min-width:240px;white-space:pre-wrap}
 footer{background:#183B2E;color:var(--soft);font-size:14px;border-top:1px solid rgba(217,168,91,.2)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
-<footer class="band" style="padding-block:28px"><div class="wrap"><span class="serif" style="color:var(--gold2)">라플위클리 · 라이프스타일 코칭 플랫폼 아이디어 해커톤</span><span>접수 12월 18일 18:00까지 · 공유·발표 추후 공지</span></div></footer>
+<footer class="band" style="padding-block:28px"><div class="wrap"><span class="serif" style="color:var(--gold2)">라플위클리 · 2026 연말 해커톤</span><span>접수 12월 18일 18:00까지 · 공유·발표 추후 공지</span></div></footer>
 
 <style>
 .modal{position:fixed;inset:0;background:rgba(6,10,8,.7);display:none;align-items:flex-end;justify-content:center;z-index:50}
@@ -489,6 +490,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .sheet{--deep:#1C4636;--panel2:#1C4636;--rule:#5A8C75;--soft:#D8E3DA;background:linear-gradient(180deg,#336F57 0%,#285F4A 100%);color:var(--cream);box-shadow:0 24px 60px rgba(0,0,0,.45);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
 @media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:22px;border:1px solid rgba(235,203,139,.45);border-top:3px solid var(--gold);padding:28px 30px}}
 .sheet .err{color:#FFB9AC}
+.fhint{font-size:12.5px;color:var(--soft);margin:6px 0 0;line-height:1.5}
 .sheet .f label{color:var(--gold2)}
 .sheet .f label small{color:var(--soft)}
 .sheet .f input,.sheet .f textarea,.sheet .f select{background:#FCF8EF;color:#1E2A23;border:1.5px solid transparent;font-weight:500}
@@ -555,9 +557,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161659"></script>
+<script src="config.js?v=12161703"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161659"></script>
-<script src="app.js?v=12161659"></script>
+<script src="mask.js?v=12161703"></script>
+<script src="app.js?v=12161703"></script>
 </body>
 </html>

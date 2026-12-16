@@ -93,7 +93,7 @@ function loginForm(then, mode) {
   mode = mode || 'in';
   openM(`<div class="authtabs" role="tablist"><button type="button" role="tab" data-mode="in" aria-selected="${mode === 'in'}">로그인</button><button type="button" role="tab" data-mode="up" aria-selected="${mode === 'up'}">회원가입</button></div>
   ${mode === 'up' ? '<h3 class="welcome" id="wNick">환영합니다!</h3>' : ''}<p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '닉네임은 가입 순서대로 자동으로 정해져요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
-  <form id="lf"><div class="f"><label for="lName">실명</label><input id="lName" maxlength="20" required autocomplete="username" placeholder="예: 홍길동"></div>
+  <form id="lf"><div class="f"><label for="lName">실명</label><input id="lName" maxlength="20" required autocomplete="username" placeholder="예: 홍길동">${mode === 'up' ? '<p class="fhint">동명이인이 있다면 이름 뒤에 숫자를 붙여 주세요. 예: 이혜진2<br>로그인할 때도 같은 이름을 써요.</p>' : ''}</div>
   <div class="f"><label for="lPw">비밀번호 <small>6자 이상</small></label><input id="lPw" type="password" minlength="6" required autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}"></div>
   ${mode === 'up' ? `<div class="f"><label for="lPw2">비밀번호 확인</label><input id="lPw2" type="password" minlength="6" required autocomplete="new-password"></div>
 ` : ''}
@@ -114,7 +114,7 @@ function loginForm(then, mode) {
       } else {
         if (pw !== sheet.querySelector('#lPw2').value) { er.textContent = '비밀번호 확인이 달라요'; btn.disabled = false; return; }
         const { data, error } = await S.sb.auth.signUp({ email: nameEmail(name), password: pw, options: { data: { real_name: name } } });
-        if (error) { er.textContent = /registered|exists/i.test(error.message) ? '이미 가입된 이름이에요. 로그인해 주세요. 동명이인이면 이름 뒤에 숫자를 붙여 주세요' : errMsg(error); btn.disabled = false; return; }
+        if (error) { er.textContent = /registered|exists/i.test(error.message) ? '이미 가입된 이름이에요. 내 계정이면 로그인해 주세요. 동명이인이면 이름 뒤에 숫자를 붙여 가입해 주세요 (예: 이혜진2)' : errMsg(error); btn.disabled = false; return; }
         if (!data.session) { er.textContent = '가입은 됐지만 바로 로그인되지 않았어요. 운영진에게 이메일 확인 설정을 꺼 달라고 해 주세요'; btn.disabled = false; return; }
       }
       await loadMe(); closeM(); renderAll(); refresh();
@@ -386,7 +386,8 @@ $('#qnaList').addEventListener('click', async e => { const b = e.target.closest(
 $('#navSubmit').addEventListener('click', e => { e.preventDefault(); $('#bIdea').click(); });
 { const dd = $('#ddNotice'), bt = dd.querySelector('.ddbtn');
   bt.addEventListener('click', e => { e.stopPropagation(); const o = !dd.classList.contains('open'); dd.classList.toggle('open', o); bt.setAttribute('aria-expanded', o); });
-  dd.querySelectorAll('.ddmenu a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); }));
+  dd.querySelectorAll('.ddmenu a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); dd.classList.add('nohover'); bt.setAttribute('aria-expanded', 'false'); }));
+  dd.addEventListener('mouseleave', () => dd.classList.remove('nohover'));
   document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); } }); }
 function renderAll() { renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderQna(); renderAdmin(); renderDl(); }
 
