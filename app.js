@@ -91,13 +91,13 @@ const enc = new TextEncoder();
 function nameEmail(name) { const hex = [...enc.encode(name.normalize('NFC'))].map(b => b.toString(16).padStart(2, '0')).join(''); return `u${hex}@idea-tree.app`; }
 function loginForm(then, mode) {
   mode = mode || 'in';
-  openM(`<h3>${mode === 'in' ? '로그인' : '처음 오셨어요'}</h3><p class="hint">${mode === 'in' ? '실명과 비밀번호로 들어와요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '실명과 비밀번호를 정해 주세요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
-  <div class="chips" style="margin-top:14px"><button class="chip" type="button" data-mode="in" aria-pressed="${mode === 'in'}">로그인</button><button class="chip" type="button" data-mode="up" aria-pressed="${mode === 'up'}">처음이에요</button></div>
+  openM(`<div class="authtabs" role="tablist"><button type="button" role="tab" data-mode="in" aria-selected="${mode === 'in'}">로그인</button><button type="button" role="tab" data-mode="up" aria-selected="${mode === 'up'}">회원가입</button></div>
+  <p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '실명과 비밀번호, 닉네임을 정해 주세요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
   <form id="lf"><div class="f"><label for="lName">실명</label><input id="lName" maxlength="20" required autocomplete="username" placeholder="예: 홍길동"></div>
   <div class="f"><label for="lPw">비밀번호 <small>6자 이상</small></label><input id="lPw" type="password" minlength="6" required autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}"></div>
   ${mode === 'up' ? `<div class="f"><label for="lPw2">비밀번호 확인</label><input id="lPw2" type="password" minlength="6" required autocomplete="new-password"></div>
   <div class="f"><label for="lNick">닉네임 <small>오너먼트와 카드에 보이는 이름</small></label><input id="lNick" maxlength="16" required placeholder="예: 루돌프코"></div>` : ''}
-  <p class="err" id="lErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">${mode === 'in' ? '로그인' : '가입하고 시작하기'}</button></div>
+  <p class="err" id="lErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">${mode === 'in' ? '로그인' : '회원가입'}</button></div>
   ${mode === 'in' ? '<p class="note">비밀번호를 잊으셨으면 운영진에게 말해 주세요.</p>' : ''}</form>`);
   sheet.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => loginForm(then, b.dataset.mode)));
   sheet.querySelector('#lf').addEventListener('submit', async e => {
@@ -109,7 +109,7 @@ function loginForm(then, mode) {
     try {
       if (mode === 'in') {
         const { error } = await S.sb.auth.signInWithPassword({ email: nameEmail(name), password: pw });
-        if (error) { er.textContent = /invalid/i.test(error.message) ? '실명이나 비밀번호가 맞지 않아요. 처음이면 ‘처음이에요’를 눌러 주세요' : errMsg(error); btn.disabled = false; return; }
+        if (error) { er.textContent = /invalid/i.test(error.message) ? '실명이나 비밀번호가 맞지 않아요. 처음이면 ‘회원가입’을 눌러 주세요' : errMsg(error); btn.disabled = false; return; }
       } else {
         const nick = sheet.querySelector('#lNick').value.trim();
         if (pw !== sheet.querySelector('#lPw2').value) { er.textContent = '비밀번호 확인이 달라요'; btn.disabled = false; return; }
@@ -140,13 +140,14 @@ function nickForm() {
 function renderAcct() {
   const a = $('#acct'), me = $('#me');
   if (!S.sb) { a.innerHTML = ''; me.textContent = '사이트 설정(config.js)을 채워야 동작해요.'; return; }
-  if (!S.user) { a.innerHTML = '<button class="sm" type="button" id="bLogin">로그인</button>'; me.innerHTML = '실명과 비밀번호로 로그인하면 아이디어를 낼 수 있어요.'; return; }
+  if (!S.user) { a.innerHTML = '<button class="sm" type="button" id="bLogin">로그인</button><button class="sm hi" type="button" id="bJoin">회원가입</button>'; me.innerHTML = '실명과 비밀번호로 로그인하면 아이디어를 낼 수 있어요.'; return; }
   a.innerHTML = `<span class="who">${esc(S.me?.nick || '')}</span><button class="sm" type="button" id="bOut">로그아웃</button>`;
   me.innerHTML = `${esc(S.me?.real_name || '')}님 · 닉네임 ${esc(S.me?.nick || '')}<button type="button" id="bNick">닉네임 바꾸기</button>`;
 }
 document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'bLogin') loginForm();
+  if (t.id === 'bJoin') loginForm(null, 'up');
   else if (t.id === 'bOut') { await S.sb.auth.signOut(); S.user = null; S.me = null; S.admin = false; S.myIdeas = []; renderAll(); refresh(); }
   else if (t.id === 'bNick') nickForm();
 });

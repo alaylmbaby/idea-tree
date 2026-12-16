@@ -153,6 +153,7 @@ button{cursor:pointer}
 .orn{position:absolute;width:30px;height:34px;margin:-6px 0 0 -15px;border:0;padding:0;background:none;z-index:3}
 .orn::before{content:"";position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#C9A86A}
 .orn span{position:absolute;left:3px;top:7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.8) 0 2.5px,transparent 4px),radial-gradient(circle at 40% 35%,transparent 40%,rgba(0,0,0,.28) 100%),var(--c);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.orn.mine::after{content:"MY";position:absolute;left:50%;top:-15px;transform:translateX(-50%);background:var(--cream);color:#2A1C10;font:800 9.5px/1 'SUIT Variable',sans-serif;letter-spacing:.4px;padding:3px 5px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}
 .orn.mine span{box-shadow:0 0 0 2.5px var(--cream),0 3px 8px rgba(0,0,0,.5)}
 .orn.new span{animation:pop .5s ease-out}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -190,7 +191,6 @@ button{cursor:pointer}
     <img class="treeimg" src="tree.webp" alt="아이디어 오너먼트를 다는 크리스마스 트리" width="720" height="955">
     <div id="layer"></div>
   </div>
-  <p class="legend">마감 전에는 남의 오너먼트 내용이 잠겨 있어요 · 선물 상자를 누르면 카드를 읽을 수 있어요 · 밝은 테두리 = 내 오너먼트</p>
   </div>
   <div class="side">
     <span class="tag open">과제 안내</span>
@@ -425,8 +425,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <style>
 .modal{position:fixed;inset:0;background:rgba(6,10,8,.7);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
-.sheet{background:var(--panel);color:var(--cream);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
-@media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:20px;border:1px solid rgba(217,168,91,.5);padding:26px 28px}}
+.sheet{--cream:#1E2A23;--ink:#1E2A23;--soft:#5F6B64;--rule:#D6DDD8;--deep:#FFFFFF;--panel:#F5F3EC;--panel2:#F0EDE4;--ground:#F5F3EC;--ground2:#E6F1EA;--gold2:#9C6223;--gold:#C8913E;background:#FFFFFF;color:var(--ink);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:20px;border:0;padding:28px 30px}}
+.sheet .err{color:#C0393B}
+.sheet .f input:focus,.sheet .f textarea:focus,.sheet .f select:focus{border-color:var(--gold);outline:2px solid rgba(200,145,62,.35);outline-offset:0}
+.sheet .f input::placeholder,.sheet .f textarea::placeholder{color:#9AA39D}
+.authtabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);margin:-4px 0 14px}
+.authtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 0;font-size:18px;font-weight:800;color:#9AA39D}
+.authtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.acct .sm.hi{background:var(--red);border-color:var(--red);color:#FFF4E8}
 .sheet h3{font-weight:800;font-size:23px;font-weight:700}
 .sheet .hint{color:var(--soft);font-size:14.5px;margin-top:4px}
 .f{margin-top:14px}
