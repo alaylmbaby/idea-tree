@@ -70,7 +70,7 @@ button{cursor:pointer}
 <header class="top"><div class="wrap">
   <a class="brand" href="./" aria-label="라플 아이디어 트리 홈"><img src="tree-icon.webp" alt="" width="34" height="44"></a>
   <div class="acct" id="acct"></div>
-  <nav aria-label="섹션 이동"><div class="dd" id="ddNotice"><button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddMenu">과제 안내<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="ddmenu" id="ddMenu"><a href="#treeSec">과제 주제</a><a href="#notice">참가 안내</a><a href="#qna">Q&amp;A 게시판</a><a href="#refs">참고 자료실</a></div></div><a href="#treeSec" id="navSubmit" class="main">과제 제출</a><a href="#msgs">선물 보내기</a><a href="#mine">MY</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
+  <nav aria-label="섹션 이동"><div class="dd" id="ddNotice"><button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddMenu">과제 안내<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="ddmenu" id="ddMenu"><a href="#treeSec">과제 주제</a><a href="#notice">참가 안내</a><a href="#qna">Q&amp;A 게시판</a><a href="#refs">참고 자료실</a></div></div><a href="#treeSec" id="navSubmit" class="main">과제 제출</a><a href="#msgs">선물보내기</a><a href="#mine">MY</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
 </div></header>
 
 <style>
@@ -119,7 +119,7 @@ button{cursor:pointer}
     <div class="when"><span><b>접수 마감</b><span id="dl">12월 18일 18:00</span></span><span><b>공유·발표 세션</b>추후 공지</span></div>
     <div class="acts2">
       <button class="act main" id="bIdea" type="button"><b>아이디어 제출하기</b><span>자유롭게 아이디어를 내 주세요. 텍스트, 이미지, PDF, 목업 무엇이든 좋아요!</span></button>
-      <button class="act sub" id="bMsg" type="button"><img src="gifts/g7.webp" alt="" width="54" height="56"><b>선물 보내기</b><span>사랑의 메시지를 담아 선물을 보내요</span></button>
+      <button class="act sub" id="bMsg" type="button"><img src="gifts/g7.webp" alt="" width="54" height="56"><b>선물보내기</b><span>사랑의 메시지를 담아 선물을 보내요</span></button>
     </div>
     <p class="me" id="me">불러오는 중…</p>
   </div>
@@ -227,7 +227,7 @@ button{cursor:pointer}
       <li><i>5</i><div><b>기타 · 자유 주제</b><ul><li>위 주제 밖의 모든 아이디어</li></ul></div></li>
     </ol>
     <p class="due"><span><b>접수 마감</b> 12월 18일 18:00</span><span><b>공유·발표 세션</b> 추후 공지</span><a href="#notice">고려할 점 · Q&amp;A · 자료실 ↓</a></p>
-    <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물 보내기</button></div>
+    <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물보내기</button></div>
   </div>
   <div class="treecol">
   <p class="treecap">아이디어를 오너먼트로 달아 주세요!</p>
@@ -427,7 +427,7 @@ button{cursor:pointer}
 <section class="band sec" id="msgs"><div class="wrap">
   <h2>트리 아래 선물 놓기</h2>
   <p class="sub">사랑의 메시지를 담아 선물을 보내요.<br>선물은 트리 아래에 놓이고, 모두가 볼 수 있습니다.</p>
-  <div class="acts"><button class="btn b-beige" type="button" onclick="document.getElementById('bMsg').click()">선물 보내기</button></div>
+  <div class="acts"><button class="btn b-beige" type="button" onclick="document.getElementById('bMsg').click()">선물보내기</button></div>
   <div id="msgList"></div>
 </div></section>
 
@@ -557,9 +557,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161713"></script>
+<script src="config.js?v=12161714"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161713"></script>
-<script src="app.js?v=12161713"></script>
+<script src="mask.js?v=12161714"></script>
+<script src="app.js?v=12161714"></script>
 </body>
 </html>
