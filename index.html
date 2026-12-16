@@ -214,7 +214,7 @@ button{cursor:pointer}
     <p class="sub">어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p>
     <ol class="tlist">
       <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>주간/월간 리포트에서 어떻게 제안하고 확장할 것인가?</li></ul></div></li>
-      <li><i>2</i><div><b>AI 서비스 아이디어</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>유튜브 콘텐츠 및 앱과의 연결 방법</li></ul></div></li>
+      <li><i>2</i><div><b>AI 서비스 아이디어</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>AI 영역과 유튜브 or 앱 간 연결</li></ul></div></li>
       <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>만나고 싶은 코치들과 어떻게 접점을 만들고, 연결되게 할까?</li><li>내가 해 보고 싶은 코치와의 연결 아이디어 (카테고리, 코치, 액션 아이템 예시)</li></ul></div></li>
       <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>우리가 가진 다른 보유 자산(유튜브, 메타버스, 인스타 등)을 어떻게 연결할까?</li><li>우리 서비스를 어떤 채널에서, 어떻게 소개해야 가장 효과적일까?</li></ul></div></li>
       <li><i>5</i><div><b>기타 자유로운 확장 주제</b></div></li>
@@ -285,7 +285,27 @@ button{cursor:pointer}
 .cin input:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
 .cin button{height:38px;border-radius:999px;border:0;background:var(--gold2);color:#2A1C10;font-weight:700;padding:0 14px;font-size:14px;flex:none}
 @media (max-width:760px){.qgrid{grid-template-columns:minmax(0,1fr)}.qitem{grid-template-columns:48px minmax(0,1fr)}.qsock{width:48px;height:48px}.cmts{padding-left:10px}}
-.refs .ref h4{font-size:16px}
+.refs .ref{display:block;border:0;padding:0;margin-top:14px;background:#FCF8EF;color:#1E2A23;border-radius:18px;padding:18px 20px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.refs .ref:first-child{margin-top:16px}
+.refs .ref .rh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.refs .ref h4{margin:0;font-size:18px;font-weight:800;color:#1E2A23}
+.refs .ref .rm{font-size:13px;color:#6B756F;margin-top:2px}
+.refs .ref .rb{color:#38443D;font-size:14.5px;line-height:1.6;margin-top:10px;white-space:pre-wrap}
+.refs .ref .rmore{background:none;border:0;color:#9C6223;font-weight:700;font-size:13.5px;text-decoration:underline;padding:0;margin-top:4px;min-height:auto}
+.refs .ref .rc .sm{background:#F0EBDF;color:#1E2A23;border-color:#E0D8C8;min-height:34px}
+.attach{margin-top:14px;border-top:1px dashed #D4CDBE;padding-top:12px}
+.attach .h{font-size:13px;font-weight:800;color:#9C6223;margin-bottom:8px}
+.tiles{display:flex;gap:10px;flex-wrap:wrap}
+.tile{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E6DFD0;border-radius:12px;padding:8px 14px 8px 8px;min-width:0;max-width:100%;flex:0 1 260px;text-decoration:none;color:#1E2A23;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:#C8913E;transform:translateY(-1px)}
+.tile>div{min-width:0}
+.tile b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile>div>span{font-size:12px;color:#7B847E}
+.fi{width:34px;height:40px;border-radius:5px 12px 5px 5px;display:grid;place-items:end center;padding-bottom:5px;color:#fff;font:800 10px/1 'SUIT Variable',sans-serif;flex:none;position:relative;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.fi::after{content:"";position:absolute;right:0;top:0;width:11px;height:11px;background:rgba(255,255,255,.35);border-radius:0 12px 0 5px}
+@media (max-width:640px){.tile{flex-basis:100%}}
+.fi.pdf{background:#D9473C}.fi.ppt{background:#E07B2E}.fi.doc{background:#3B6FD1}.fi.xls{background:#2E8B57}.fi.img{background:#8A5CC7}.fi.vid{background:#C2417A}.fi.lnk{background:#5A6B63}.fi.etc{background:#7A6A55}
+
 #qnaList>.note,#refList>.note{margin-top:12px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px}
@@ -523,9 +543,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161643"></script>
+<script src="config.js?v=12161649"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161643"></script>
-<script src="app.js?v=12161643"></script>
+<script src="mask.js?v=12161649"></script>
+<script src="app.js?v=12161649"></script>
 </body>
 </html>

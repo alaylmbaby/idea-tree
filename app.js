@@ -291,12 +291,21 @@ function renderGallery() {
   $('#galList').innerHTML = S.gallery.length ? S.gallery.map(g => `<div class="item" style="--c:${ORNC[(g.color | 0) % ORNC.length]}"><div class="dot"></div><div><h3>${esc(g.title)}</h3><p class="meta">${esc(g.nick || '익명')}</p><div class="view">${ideaDl(g)}</div></div></div>`).join('') : '<div class="empty">공개된 아이디어가 없어요.</div>';
   fillThumbs($('#galList'));
 }
+function ficon(name) { const e = ((name || '').split('.').pop() || '').toLowerCase();
+  return e === 'pdf' ? ['pdf', 'PDF'] : /^(ppt|pptx|key)$/.test(e) ? ['ppt', e === 'key' ? 'KEY' : 'PPT'] : /^(doc|docx|hwp|txt)$/.test(e) ? ['doc', e === 'hwp' ? 'HWP' : e === 'txt' ? 'TXT' : 'DOC'] : /^(xls|xlsx|csv)$/.test(e) ? ['xls', 'XLS'] : /^(png|jpe?g|gif|webp)$/.test(e) ? ['img', 'IMG'] : /^(mp4|webm|mov)$/.test(e) ? ['vid', 'VIDEO'] : e === 'zip' ? ['etc', 'ZIP'] : ['etc', 'FILE']; }
+function fsize(n) { n = +n || 0; return !n ? '' : n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + 'KB' : (n / 1048576).toFixed(1) + 'MB'; }
+function lname(u) { const h = u.toLowerCase(); return /notion/.test(h) ? '노션 페이지' : /docs\.google\.com\/presentation/.test(h) ? '구글 슬라이드' : /docs\.google\.com\/spreadsheets/.test(h) ? '구글 시트' : /docs\.google/.test(h) ? '구글 문서' : /drive\.google/.test(h) ? '구글 드라이브' : /figma/.test(h) ? '피그마' : /youtu\.?be/.test(h) ? '유튜브' : '링크'; }
+function attachBox(files, links) {
+  const F = (files || []).filter(f => okPath(f.path)), L = (links || []).map(l => safeUrl(l.url)).filter(Boolean); if (!F.length && !L.length) return '';
+  return `<div class="attach"><div class="h">📎 첨부 ${F.length + L.length}</div><div class="tiles">`
+    + F.map(f => { const [c, t] = ficon(f.name); return `<a class="tile" href="#" data-fp="${esc(f.path)}"><span class="fi ${c}">${t}</span><div><b>${esc(f.name || '첨부 파일')}</b><span>${fsize(f.size) || '파일'}</span></div></a>`; }).join('')
+    + L.map(u => `<a class="tile" href="${esc(u)}" target="_blank" rel="noopener"><span class="fi lnk">LINK</span><div><b>${esc(lname(u))}</b><span>${esc(u.replace(/^https:\/\/(www\.)?/, '').slice(0, 34))}</span></div></a>`).join('') + '</div></div>';
+}
 function renderRefs() {
   const L = $('#refList'); $('#rAdd').hidden = !S.admin;
   if (!S.user) { L.innerHTML = '<p class="note" style="margin-top:14px">로그인하면 회의록과 자료를 볼 수 있어요.</p>'; return; }
   if (!S.refs.length) { L.innerHTML = `<p class="note" style="margin-top:14px">${S.admin ? '아직 올린 자료가 없어요. 자료 올리기로 회의록과 기획 자료를 올려 주세요.' : '운영진이 곧 자료를 올릴 예정이에요.'}</p>`; return; }
-  L.innerHTML = S.refs.map(x => { const long = (x.body || '').length > 160, open = S.refOpen[x.id]; return `<div class="ref"><div><h4>${esc(x.title)}</h4>${x.body ? `<p class="rb${long && !open ? ' clip' : ''}">${esc(x.body)}</p>` : ''}${long ? `<button class="sm" type="button" data-rt="${esc(x.id)}" style="margin-top:6px;min-height:34px">${open ? '접기' : '더 보기'}</button>` : ''}${fileHtml(x.files)}${attHtml(x.links)}<p class="rm">${fmtDay(x.created_at)}</p></div>${S.admin ? `<div class="rc"><button class="sm" type="button" data-re="${esc(x.id)}">고치기</button><button class="sm" type="button" data-rd="${esc(x.id)}">지우기</button></div>` : ''}</div>`; }).join('');
-  fillThumbs(L);
+  L.innerHTML = S.refs.map(x => { const long = (x.body || '').length > 160, open = S.refOpen[x.id]; return `<div class="ref"><div class="rh"><div><h4>${esc(x.title)}</h4><p class="rm">운영진 · ${fmtDay(x.created_at)}</p></div>${S.admin ? `<div class="rc"><button class="sm" type="button" data-re="${esc(x.id)}">고치기</button><button class="sm" type="button" data-rd="${esc(x.id)}">지우기</button></div>` : ''}</div>${x.body ? `<p class="rb${long && !open ? ' clip' : ''}">${esc(x.body)}</p>${long ? `<button class="rmore" type="button" data-rt="${esc(x.id)}">${open ? '접기' : '더 보기'}</button>` : ''}` : ''}${attachBox(x.files, x.links)}</div>`; }).join('');
 }
 $('#refList').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.rt) { S.refOpen[b.dataset.rt] = !S.refOpen[b.dataset.rt]; renderRefs(); }
