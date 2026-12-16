@@ -148,7 +148,7 @@ function renderAcct() {
   const a = $('#acct'), me = $('#me');
   if (!S.sb) { a.innerHTML = ''; me.textContent = '사이트 설정(config.js)을 채워야 동작해요.'; return; }
   if (!S.user) { a.innerHTML = '<button class="sm" type="button" id="bLogin">로그인</button><button class="sm hi" type="button" id="bJoin">회원가입</button>'; me.innerHTML = '실명과 비밀번호로 로그인하면 아이디어를 낼 수 있어요.'; return; }
-  a.innerHTML = `<span class="who">${avImg(S.me?.avatar, 'hd')}${esc(S.me?.nick || '')}</span><button class="sm" type="button" id="bOut">로그아웃</button>`;
+  a.innerHTML = `<a class="who" href="#mine" title="MY · 내 정보와 내 아이디어" aria-label="MY · ${esc(S.me?.nick || '')}">${avImg(S.me?.avatar, 'hd')}${esc(S.me?.nick || '')}<span class="mytag">MY</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><button class="sm" type="button" id="bOut">로그아웃</button>`;
   me.innerHTML = `${esc(S.me?.real_name || '')}님 · 닉네임 ${esc(S.me?.nick || '')}`;
 }
 document.addEventListener('click', async e => {

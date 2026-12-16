@@ -47,7 +47,10 @@ button{cursor:pointer}
 .brand:hover img{transform:rotate(-6deg) scale(1.06)}
 .top nav{display:flex;gap:clamp(14px,2.2vw,26px);overflow-x:auto;margin-left:clamp(8px,2vw,24px);align-items:center}
 .acct{margin-left:auto;display:flex;align-items:center;gap:8px;order:3}
-.acct .who{color:var(--gold2);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.acct .who{color:var(--gold2);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:3px 10px 3px 4px;border-radius:999px;border:1px solid rgba(235,203,139,.35);background:rgba(255,255,255,.06);transition:background .15s,border-color .15s}
+.acct .who:hover{background:rgba(255,255,255,.14);border-color:var(--gold2)}
+.acct .who .mytag{font-size:10.5px;font-weight:800;color:#2A1C10;background:var(--gold2);border-radius:999px;padding:1px 6px;margin-left:2px}
+.acct .who svg{width:10px;height:10px;opacity:.8}
 .av{display:inline-block;object-fit:contain;flex:none;vertical-align:middle}
 .av.hd{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 .av.my{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
@@ -81,7 +84,7 @@ button{cursor:pointer}
 <header class="top"><div class="wrap">
   <a class="brand" href="./" aria-label="라플 아이디어 트리 홈"><img src="tree-icon.webp" alt="" width="34" height="44"></a>
   <div class="acct" id="acct"></div>
-  <nav aria-label="섹션 이동"><div class="dd" id="ddNotice"><button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddMenu">과제 안내<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="ddmenu" id="ddMenu"><a href="#treeSec">과제 주제</a><a href="#notice">참가 안내</a><a href="#qna">Q&amp;A 게시판</a><a href="#refs">참고 자료실</a></div></div><a href="#treeSec" id="navSubmit" class="main">과제 제출</a><a href="#msgs">선물보내기</a><a href="#mine">MY</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
+  <nav aria-label="섹션 이동"><div class="dd" id="ddNotice"><button type="button" class="ddbtn" aria-expanded="false" aria-controls="ddMenu">과제 안내<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="ddmenu" id="ddMenu"><a href="#treeSec">과제 주제</a><a href="#notice">참가 안내</a><a href="#qna">Q&amp;A 게시판</a><a href="#refs">참고 자료실</a></div></div><a href="#treeSec" id="navSubmit" class="main">과제 제출</a><a href="#msgs">선물보내기</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
 </div></header>
 
 <style>
@@ -570,9 +573,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161734"></script>
+<script src="config.js?v=12161739"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161734"></script>
-<script src="app.js?v=12161734"></script>
+<script src="mask.js?v=12161739"></script>
+<script src="app.js?v=12161739"></script>
 </body>
 </html>
