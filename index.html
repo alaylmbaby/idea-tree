@@ -15,6 +15,8 @@
 :root{color-scheme:dark;--ground:#2E6550;--ground2:#377259;--deep:#265A46;--panel:#1E4838;--panel2:#285643;--gold:#D9A85B;--gold2:#EBCB8B;--red:#C0393B;--green:#3F8C6F;--beige:#E3B27A;--cream:#F3E9D8;--ink:#F3E9D8;--soft:#D3DDD2;--rule:#4F826B;--bg:#265A46;--card:#1E4838;--blue:#EBCB8B;--pine:#3F8C6F;--night:#265A46}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+@media (max-width:760px){html{scroll-padding-top:116px}}
 body{background:var(--deep);color:var(--ink);font:16px/1.65 'SUIT Variable','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.serif,.stat b,.card .to,.brand{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;letter-spacing:-.3px}
@@ -374,12 +376,12 @@ button{cursor:pointer}
       </div>
     </div>
   </div>
-  <div class="board" id="qna" style="scroll-margin-top:80px">
+  <div class="board" id="qna">
     <div class="board-h"><h3>Q&amp;A 게시판</h3><p>궁금한 걸 양말에 넣어 주세요. 누구나 댓글로 답할 수 있어요.</p></div>
     <form class="qcompose" id="qnaAsk"><img id="qnaMe" src="socks/s20.webp" alt=""><div class="in"><textarea id="qnaText" maxlength="2000" placeholder="질문을 적어 주세요" aria-label="질문"></textarea><button class="btn b-gold" type="submit">질문 올리기</button></div></form>
     <div id="qnaList"></div>
   </div>
-  <div class="board refs" id="refs" style="scroll-margin-top:80px">
+  <div class="board refs" id="refs">
     <div class="board-h"><div><h3>참고 자료실</h3><p>기존 회의록과 기획 자료예요. 아이디어 내기 전에 참고하세요!</p></div><button class="sm" id="rAdd" type="button" hidden>자료 올리기</button></div>
     <div id="refList"></div>
   </div>
@@ -420,7 +422,7 @@ button{cursor:pointer}
 @media (max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sec" id="msgs"><div class="wrap">
-  <h2>트리 아래 놓인 선물과 카드</h2>
+  <h2>트리 아래 선물 놓기</h2>
   <p class="sub">동료에게, 팀에게, 모두에게. 받는 사람은 자유롭게 적고, 보내는 사람은 내 닉네임으로 보여요. 메시지는 바로 모두에게 보입니다.</p>
   <div class="acts"><button class="btn b-beige" type="button" onclick="document.getElementById('bMsg').click()">선물&amp;카드 보내기</button></div>
   <div id="msgList"></div>
@@ -551,9 +553,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161652"></script>
+<script src="config.js?v=12161654"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161652"></script>
-<script src="app.js?v=12161652"></script>
+<script src="mask.js?v=12161654"></script>
+<script src="app.js?v=12161654"></script>
 </body>
 </html>

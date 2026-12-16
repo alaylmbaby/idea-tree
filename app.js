@@ -382,6 +382,7 @@ $('#qnaList').addEventListener('submit', async e => { const f = e.target.closest
 $('#qnaList').addEventListener('click', async e => { const b = e.target.closest('[data-qd],[data-ad]'); if (!b) return; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '정말 지울까요?'; return; }
   const { error } = b.dataset.qd ? await S.sb.from('qna').delete().eq('id', b.dataset.qd) : await S.sb.from('qna_answers').delete().eq('id', b.dataset.ad);
   if (error) toast(errMsg(error)); else { toast('지웠어요'); refresh(); } });
+{ const fitPad = () => { const h = document.querySelector('.top'); if (h) document.documentElement.style.scrollPaddingTop = (h.offsetHeight + 12) + 'px'; }; fitPad(); addEventListener('resize', fitPad); }
 $('#navSubmit').addEventListener('click', e => { e.preventDefault(); $('#bIdea').click(); });
 { const dd = $('#ddNotice'), bt = dd.querySelector('.ddbtn');
   bt.addEventListener('click', e => { e.stopPropagation(); const o = !dd.classList.contains('open'); dd.classList.toggle('open', o); bt.setAttribute('aria-expanded', o); });
