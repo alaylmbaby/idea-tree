@@ -101,13 +101,35 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- 가입하면 프로필을 자동으로 만든다 (실명, 닉네임은 가입 화면에서 받은 값)
+-- 루돌프 캐릭터: 가입할 때 1~20번 중 아직 아무도 안 가진 번호를 무작위로 배정 (바꿀 수 없음)
+alter table public.profiles add column if not exists avatar int;
+create or replace function public.pick_avatar() returns int
+language plpgsql volatile security definer set search_path = public as $$
+declare n int;
+begin
+  perform pg_advisory_xact_lock(424242);
+  select g into n from generate_series(1, 20) g
+   where g not in (select avatar from profiles where avatar is not null)
+   order by random() limit 1;
+  return coalesce(n, 1 + floor(random() * 20)::int);
+end $$;
+revoke all on function public.pick_avatar() from public, anon, authenticated;
+do $$
+declare r record;
+begin
+  for r in select id from public.profiles where avatar is null order by created_at loop
+    update public.profiles set avatar = public.pick_avatar() where id = r.id;
+  end loop;
+end $$;
+
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into profiles (id, real_name, nick)
+  insert into profiles (id, real_name, nick, avatar)
   values (new.id,
           coalesce(nullif(new.raw_user_meta_data->>'real_name', ''), split_part(new.email, '@', 1)),
-          '루돌프' || nextval('public.nick_seq'));
+          '루돌프' || nextval('public.nick_seq'),
+          public.pick_avatar());
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;
@@ -174,15 +196,16 @@ create policy "qna_a delete" on public.qna_answers for delete to authenticated u
 
 -- 4. 화면용 함수 -----------------------------------------------------------
 -- Q&A 목록 (닉네임, 운영진 여부 포함)
+drop function if exists public.qna_list();
 create or replace function public.qna_list()
-returns table (id uuid, body text, nick text, staff boolean, mine boolean, created_at timestamptz, answers jsonb)
+returns table (id uuid, body text, nick text, avatar int, staff boolean, mine boolean, created_at timestamptz, answers jsonb)
 language sql stable security definer set search_path = public as $$
-  select q.id, q.body, coalesce(p.nick, ''), exists (select 1 from admins ad where ad.user_id = q.user_id),
-         q.user_id = auth.uid(), q.created_at,
+  select q.id, q.body, coalesce(p.nick, ''), p.avatar, exists (select 1 from admins ad where ad.user_id = q.user_id),
+         coalesce(q.user_id = auth.uid(), false), q.created_at,
          coalesce((select jsonb_agg(jsonb_build_object(
-                     'id', a.id, 'body', a.body, 'nick', coalesce(pa.nick, ''),
+                     'id', a.id, 'body', a.body, 'nick', coalesce(pa.nick, ''), 'avatar', pa.avatar,
                      'staff', exists (select 1 from admins ad2 where ad2.user_id = a.user_id),
-                     'mine', a.user_id = auth.uid(), 'created_at', a.created_at) order by a.created_at)
+                     'mine', coalesce(a.user_id = auth.uid(), false), 'created_at', a.created_at) order by a.created_at)
                    from qna_answers a left join profiles pa on pa.id = a.user_id
                    where a.question_id = q.id), '[]'::jsonb)
   from qna q left join profiles p on p.id = q.user_id
@@ -206,11 +229,13 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- 카드 목록: 익명 카드는 보낸 사람을 숨긴다
+drop function if exists public.card_list();
 create or replace function public.card_list()
-returns table (id uuid, to_name text, body text, gift int, from_name text, mine boolean, created_at timestamptz)
+returns table (id uuid, to_name text, body text, gift int, from_name text, from_avatar int, mine boolean, created_at timestamptz)
 language sql stable security definer set search_path = public as $$
   select c.id, c.to_name, c.body, c.gift,
          case when c.anonymous then '익명' else coalesce(nullif(p.nick, ''), '익명') end,
+         p.avatar,
          c.user_id = auth.uid(), c.created_at
   from cards c left join profiles p on p.id = c.user_id
   where auth.uid() is not null
