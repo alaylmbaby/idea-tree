@@ -103,7 +103,7 @@ function loginForm(then, mode) {
   let wantAv = null;
   if (mode === 'up' && S.sb) {
     S.sb.rpc('next_nick').then(({ data }) => { const h = sheet.querySelector('#wNick'); if (h && data) h.textContent = `환영합니다! 당신은 ${data}입니다!`; });
-    S.sb.rpc('preview_avatar').then(({ data }) => { const im = sheet.querySelector('#wAv'); if (im && data >= 1 && data <= 20) { wantAv = data; im.src = `chars/c${data}.webp`; im.hidden = false; } });
+    S.sb.rpc('preview_avatar').then(({ data }) => { const im = sheet.querySelector('#wAv'); if (im && data >= 1 && data <= 20) { wantAv = data; im.src = `chars/c${data}.webp?v=2`; im.hidden = false; } });
   }
   sheet.querySelector('#lf').addEventListener('submit', async e => {
     e.preventDefault(); const er = sheet.querySelector('#lErr'); const btn = sheet.querySelector('[type=submit]');
@@ -368,7 +368,7 @@ $('#aUnpub').addEventListener('click', async () => { const b = $('#aUnpub'); if 
 /* ---------- render ---------- */
 function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
 const NS = 20;
-function avImg(n, cls) { n = +n; return n >= 1 && n <= 20 ? `<img class="av ${cls || ''}" src="chars/c${n}.webp" alt="">` : ''; }
+function avImg(n, cls) { n = +n; return n >= 1 && n <= 20 ? `<img class="av ${cls || ''}" src="chars/c${n}.webp?v=2" alt="">` : ''; }
 function sockOf(nick) { const m = /(\d+)$/.exec(nick || ''); const n = m ? +m[1] : hash(nick || 'x'); return `socks/s${((n - 1) % NS + NS) % NS + 1}.webp`; }
 function renderQna() {
   const L = $('#qnaList'), F = $('#qnaAsk');
