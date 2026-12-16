@@ -92,7 +92,7 @@ function nameEmail(name) { const hex = [...enc.encode(name.normalize('NFC'))].ma
 function loginForm(then, mode) {
   mode = mode || 'in';
   openM(`<div class="authtabs" role="tablist"><button type="button" role="tab" data-mode="in" aria-selected="${mode === 'in'}">로그인</button><button type="button" role="tab" data-mode="up" aria-selected="${mode === 'up'}">회원가입</button></div>
-  <p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '실명과 비밀번호를 정해 주세요. 닉네임은 가입 순서대로 ‘루돌프+번호’로 자동으로 정해져요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
+  ${mode === 'up' ? '<h3 class="welcome" id="wNick">환영합니다!</h3>' : ''}<p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '닉네임은 가입 순서대로 자동으로 정해져요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
   <form id="lf"><div class="f"><label for="lName">실명</label><input id="lName" maxlength="20" required autocomplete="username" placeholder="예: 홍길동"></div>
   <div class="f"><label for="lPw">비밀번호 <small>6자 이상</small></label><input id="lPw" type="password" minlength="6" required autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}"></div>
   ${mode === 'up' ? `<div class="f"><label for="lPw2">비밀번호 확인</label><input id="lPw2" type="password" minlength="6" required autocomplete="new-password"></div>
@@ -100,6 +100,7 @@ function loginForm(then, mode) {
   <p class="err" id="lErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">${mode === 'in' ? '로그인' : '회원가입'}</button></div>
   ${mode === 'in' ? '<p class="note">비밀번호를 잊으셨으면 운영진에게 말해 주세요.</p>' : ''}</form>`);
   sheet.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => loginForm(then, b.dataset.mode)));
+  if (mode === 'up' && S.sb) S.sb.rpc('next_nick').then(({ data }) => { const h = sheet.querySelector('#wNick'); if (h && data) h.textContent = `환영합니다! 당신은 ${data}입니다!`; });
   sheet.querySelector('#lf').addEventListener('submit', async e => {
     e.preventDefault(); const er = sheet.querySelector('#lErr'); const btn = sheet.querySelector('[type=submit]');
     const name = sheet.querySelector('#lName').value.trim().replace(/\s+/g, ''), pw = sheet.querySelector('#lPw').value;
@@ -158,17 +159,17 @@ async function refresh() {
   try {
     const cfg = await S.sb.from('config').select('deadline,published').eq('id', 1).maybeSingle();
     if (cfg.data) S.cfg = cfg.data;
+    { const q = await S.sb.rpc('qna_list'); S.qna = q.data || []; }
     if (S.user) {
       const [o, c, m, r] = await Promise.all([
         S.sb.rpc('tree_ornaments'), S.sb.rpc('card_list'),
         S.sb.from('ideas').select('*').eq('user_id', S.user.id).order('created_at'),
         S.sb.from('refs').select('*').order('created_at', { ascending: false })]);
       S.orns = o.data || []; S.cards = c.data || []; S.myIdeas = m.data || []; S.refs = r.data || [];
-      const q = await S.sb.rpc('qna_list'); S.qna = q.data || [];
       if (S.cfg.published || S.admin) { const g = await S.sb.rpc('idea_gallery'); S.gallery = g.data || []; } else S.gallery = [];
     } else {
       const st = await S.sb.rpc('tree_stats'); S.stats = st.data?.[0] || st.data || null;
-      S.orns = []; S.cards = []; S.myIdeas = []; S.refs = []; S.gallery = []; S.qna = [];
+      S.orns = []; S.cards = []; S.myIdeas = []; S.refs = []; S.gallery = [];
     }
     S.ready = true; renderAll();
   } catch (e) { console.error(e); }
@@ -253,10 +254,9 @@ function msgForm() {
     <form id="mf"><div class="f"><label for="mTo">받는 사람</label><input id="mTo" maxlength="30" placeholder="예: 콘텐츠 운영팀, 모두에게, 옆자리 ○○님"></div>
     <div class="f"><label>선물 고르기 <small>그냥 두면 무작위로 골라 둔 선물이 가요</small></label><div class="gpick" id="gp">${Array.from({ length: NG }, (_, i) => `<button type="button" data-gp="${i}" aria-pressed="${i === g}" aria-label="선물 ${i + 1}"><img src="gifts/g${i + 1}.webp" alt=""></button>`).join('')}</div></div>
     <div class="f"><label for="mTx">카드</label><textarea id="mTx" maxlength="600" required placeholder="올 한 해 고마웠던 일, 내년에 같이 하고 싶은 일"></textarea></div>
-    <div class="f"><label>보내는 사람 표시</label><div class="chips"><button class="chip" type="button" data-from="nick" aria-pressed="true">내 닉네임으로 · ${esc(nick)}</button><button class="chip" type="button" data-from="anon" aria-pressed="false">익명으로</button></div><p class="qhint">닉네임으로 보내면 카드에 “From. ${esc(nick)}”, 익명으로 보내면 “From. 익명”으로 보여요. 익명 카드는 운영진도 보낸 사람을 화면에서 볼 수 없어요.</p></div>
+    <p class="qhint">카드에는 “From. ${esc(nick)}”으로 보여요.</p>
     <p class="err" id="mErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">트리 아래 놓기</button></div></form>`);
     sheet.querySelector('#gp').addEventListener('click', e => { const b = e.target.closest('[data-gp]'); if (!b) return; g = +b.dataset.gp; sheet.querySelectorAll('[data-gp]').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false')); });
-    sheet.querySelectorAll('[data-from]').forEach(b => b.addEventListener('click', () => { anon = b.dataset.from === 'anon'; sheet.querySelectorAll('[data-from]').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false')); }));
     sheet.querySelector('#mf').addEventListener('submit', async e => {
       e.preventDefault(); const to = sheet.querySelector('#mTo').value.trim() || '모두에게', body = sheet.querySelector('#mTx').value.trim();
       if (!body) { sheet.querySelector('#mErr').textContent = '카드 내용을 적어 주세요'; return; }
@@ -350,17 +350,20 @@ $('#aUnpub').addEventListener('click', async () => { const b = $('#aUnpub'); if 
 
 /* ---------- render ---------- */
 function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
+const NS = 20;
+function sockOf(nick) { const m = /(\d+)$/.exec(nick || ''); const n = m ? +m[1] : hash(nick || 'x'); return `socks/s${((n - 1) % NS + NS) % NS + 1}.webp`; }
 function renderQna() {
   const L = $('#qnaList'), F = $('#qnaAsk');
-  if (!S.user) { F.hidden = true; L.innerHTML = '<p class="note">로그인하면 질문을 보고 남길 수 있어요.</p>'; return; }
-  F.hidden = false;
-  if (!S.qna.length) { L.innerHTML = '<p class="note">아직 질문이 없어요. 첫 질문을 남겨 주세요.</p>'; return; }
-  const who = (n, st) => `<span class="qwho">${esc(n || '익명')}${st ? '<em>운영진</em>' : ''}</span>`;
-  L.innerHTML = S.qna.map(q => `<div class="q"><div class="qhead"><b class="qm">Q</b><div class="qb"><p class="qt">${esc(q.body)}</p><p class="qmeta">${who(q.nick, q.staff)} · ${fmtTime(q.created_at)}${q.mine || S.admin ? ` · <button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</p></div></div>
-    ${(q.answers || []).map(a => `<div class="a"><b class="am">A</b><div class="qb"><p class="qt">${esc(a.body)}</p><p class="qmeta">${who(a.nick, a.staff)} · ${fmtTime(a.created_at)}${a.mine || S.admin ? ` · <button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</p></div></div>`).join('')}
-    <form class="aform" data-q="${esc(q.id)}"><input maxlength="2000" placeholder="답변 달기" aria-label="답변 달기"><button class="sm" type="submit">답변</button></form></div>`).join('');
+  $('#qnaMe').src = sockOf(S.user ? S.me?.nick : '');
+  F.classList.toggle('off', !S.user); $('#qnaText').disabled = !S.user; $('#qnaText').placeholder = S.user ? '질문을 적어 주세요' : '로그인하면 질문을 남길 수 있어요';
+  F.querySelector('button').textContent = S.user ? '질문 올리기' : '로그인';
+  if (!S.qna.length) { L.innerHTML = '<p class="note">아직 질문이 없어요. 첫 질문을 양말에 넣어 주세요.</p>'; return; }
+  const badge = st => st ? '<em>운영진</em>' : '';
+  L.innerHTML = '<div class="qgrid">' + S.qna.map(q => `<div class="qitem"><img class="qsock" src="${sockOf(q.nick)}" alt=""><div class="bubble"><div class="who"><span class="qtag">Q</span><b>${esc(q.nick || '익명')}</b>${badge(q.staff)}<span>· ${fmtTime(q.created_at)}</span>${q.mine || S.admin ? `<button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</div><p>${esc(q.body)}</p></div>
+    <div class="cmts">${(q.answers || []).map(a => `<div class="cmt"><img src="${sockOf(a.nick)}" alt=""><div class="cb"><span class="n"><b>${esc(a.nick || '익명')}</b>${badge(a.staff)}${a.mine || S.admin ? `<button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</span>${esc(a.body)}</div></div>`).join('')}
+    ${S.user ? `<form class="cin aform" data-q="${esc(q.id)}"><img src="${sockOf(S.me?.nick)}" alt=""><input maxlength="2000" placeholder="댓글 달기" aria-label="댓글 달기"><button type="submit">등록</button></form>` : ''}</div></div>`).join('') + '</div>';
 }
-$('#qnaAsk').addEventListener('submit', async e => { e.preventDefault(); const t = $('#qnaText'), v = t.value.trim(); if (!v) return; gate(async () => {
+$('#qnaAsk').addEventListener('submit', async e => { e.preventDefault(); if (!S.user) { gate(() => {}); return; } const t = $('#qnaText'), v = t.value.trim(); if (!v) return; gate(async () => {
   const b = e.target.querySelector('button'); b.disabled = true; const { error } = await S.sb.from('qna').insert({ body: v }); b.disabled = false;
   if (error) { toast(errMsg(error)); return; } t.value = ''; toast('질문을 올렸어요'); refresh(); }); });
 $('#qnaList').addEventListener('submit', async e => { const f = e.target.closest('.aform'); if (!f) return; e.preventDefault(); const i = f.querySelector('input'), v = i.value.trim(); if (!v) return;

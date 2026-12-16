@@ -186,8 +186,13 @@ language sql stable security definer set search_path = public as $$
                    from qna_answers a left join profiles pa on pa.id = a.user_id
                    where a.question_id = q.id), '[]'::jsonb)
   from qna q left join profiles p on p.id = q.user_id
-  where auth.uid() is not null
   order by q.created_at desc
+$$;
+
+-- 회원가입 화면에 보여 줄 다음 닉네임 (미리보기)
+create or replace function public.next_nick() returns text
+language sql stable security definer set search_path = public as $$
+  select '루돌프' || (case when is_called then last_value + 1 else last_value end) from public.nick_seq
 $$;
 
 -- 트리 위 오너먼트: 위치와 닉네임만 (내용은 없음)

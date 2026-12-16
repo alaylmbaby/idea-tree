@@ -214,7 +214,7 @@ button{cursor:pointer}
     <p class="sub">어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p>
     <ol class="tlist">
       <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>주간/월간 리포트에서 어떻게 제안하고 확장할 것인가?</li></ul></div></li>
-      <li><i>2</i><div><b>AI에 적합한 서비스 포맷</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>유튜브 콘텐츠 및 앱과의 연결 방법</li></ul></div></li>
+      <li><i>2</i><div><b>AI 서비스 아이디어</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>유튜브 콘텐츠 및 앱과의 연결 방법</li></ul></div></li>
       <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>만나고 싶은 코치들과 어떻게 접점을 만들고, 연결되게 할까?</li><li>내가 해 보고 싶은 코치와의 연결 아이디어 (카테고리, 코치, 액션 아이템 예시)</li></ul></div></li>
       <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>우리가 가진 다른 보유 자산(유튜브, 메타버스, 인스타 등)을 어떻게 연결할까?</li><li>우리 서비스를 어떤 채널에서, 어떻게 소개해야 가장 효과적일까?</li></ul></div></li>
       <li><i>5</i><div><b>기타 자유로운 확장 주제</b></div></li>
@@ -255,26 +255,38 @@ button{cursor:pointer}
 .board-h h3{font-size:21px;color:var(--gold2)}
 .board-h p{color:var(--soft);font-size:14.5px;margin:2px 0 0}
 .board-h>p{flex:1 1 100%}
-.qask{display:flex;gap:10px;margin-top:14px;align-items:stretch}
-.qask textarea{flex:1;min-height:52px;height:52px;resize:vertical;border-radius:12px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:12px 14px;font-size:15.5px}
-.qask textarea:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
-.q{border-top:1px solid var(--rule);padding:14px 0 4px;margin-top:14px}
-.q .note{margin:0}
-.qhead,.a{display:flex;gap:10px;align-items:flex-start}
-.a{margin:10px 0 0 22px;padding:10px 12px;background:var(--panel2);border-radius:12px}
-.qm,.am{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px}
-.qm{background:var(--gold2);color:#2A1C10}.am{background:var(--green);color:var(--cream)}
-.qb{min-width:0;flex:1}
-.qt{margin:0;color:var(--cream);font-size:15.5px;white-space:pre-wrap;word-break:break-word}
-.qmeta{margin:2px 0 0;font-size:13px;color:var(--soft)}
-.qmeta button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;padding:0;min-height:auto}
-.qwho em{font-style:normal;font-size:11.5px;font-weight:700;background:var(--red);color:#FFF4E8;border-radius:999px;padding:1px 7px;margin-left:5px}
-.aform{display:flex;gap:8px;margin:10px 0 6px 22px}
-.aform input{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:6px 12px;font-size:15px}
-.aform input:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
+.qcompose{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.12);border-radius:18px;padding:14px;margin-top:16px}
+.qcompose>img{width:44px;height:44px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.qcompose .in{flex:1;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.qcompose textarea{flex:1 1 240px;min-height:50px;height:50px;border-radius:16px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:13px 16px;font-size:15.5px;resize:vertical}
+.qcompose textarea:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
+.qcompose.off textarea{opacity:.7}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin-top:22px;align-items:start}
+.qitem{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px}
+.qsock{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3));transform:rotate(-8deg);margin-top:6px}
+.bubble{position:relative;background:#FCF8EF;color:#1E2A23;border-radius:18px;padding:14px 18px 13px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.bubble::before{content:"";position:absolute;left:-9px;top:22px;width:18px;height:18px;background:#FCF8EF;transform:rotate(45deg);border-radius:3px}
+.bubble .who{font-size:13px;color:#6B756F;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bubble .who b{color:#9C6223;font-weight:800}
+.bubble .who .qtag{font-family:'Jua',sans-serif;font-size:13px;background:var(--red);color:#FFF4E8;border-radius:6px;padding:0 6px;line-height:20px}
+.bubble .who button{margin-left:auto;background:none;border:0;color:#8A938D;text-decoration:underline;font-size:12.5px;padding:0;min-height:auto}
+.bubble p{position:relative;margin:5px 0 0;font-size:16px;font-weight:600;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.qitem em,.cmt em{font-style:normal;font-size:11px;font-weight:700;background:var(--red);color:#FFF4E8;border-radius:999px;padding:1px 6px}
+.cmts{grid-column:2;display:flex;flex-direction:column;gap:8px;margin-top:6px;padding-left:14px;border-left:2px solid rgba(235,203,139,.35)}
+.cmts:empty{display:none}
+.cmt{display:flex;gap:9px;align-items:flex-start}
+.cmt>img,.cin>img{width:28px;height:28px;object-fit:contain;flex:none;margin-top:2px}
+.cmt .cb{background:rgba(255,255,255,.08);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:14.5px;color:var(--cream);line-height:1.5;white-space:pre-wrap;word-break:break-word;min-width:0}
+.cmt .cb .n{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--soft);margin-bottom:1px;white-space:normal}
+.cmt .cb .n b{color:var(--gold2);font-weight:700}
+.cmt .cb .n button{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:12px;padding:0 0 0 4px;min-height:auto}
+.cin{display:flex;gap:8px;align-items:center}
+.cin input{flex:1;min-width:0;height:38px;border-radius:999px;border:1.5px solid transparent;background:rgba(252,248,239,.92);color:#1E2A23;padding:0 14px;font-size:14.5px}
+.cin input:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
+.cin button{height:38px;border-radius:999px;border:0;background:var(--gold2);color:#2A1C10;font-weight:700;padding:0 14px;font-size:14px;flex:none}
+@media (max-width:760px){.qgrid{grid-template-columns:minmax(0,1fr)}.qitem{grid-template-columns:48px minmax(0,1fr)}.qsock{width:48px;height:48px}.cmts{padding-left:10px}}
 .refs .ref h4{font-size:16px}
 #qnaList>.note,#refList>.note{margin-top:12px}
-@media (max-width:640px){.qask{flex-direction:column}.a,.aform{margin-left:0}}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px}
 .panel h3{font-size:19px;font-weight:800}
@@ -313,7 +325,6 @@ button{cursor:pointer}
     <div class="panel">
       <span class="tag">참가 방법</span>
       <ul>
-        <li>실명과 비밀번호로 회원가입. 닉네임은 루돌프+번호로 자동 배정돼요</li>
         <li>아이디어를 쓰고 트리에 달기. 형식 자유, 개수 제한 없음</li>
         <li>텍스트, 이미지, PDF, PPT, 목업 무엇이든. 파일은 바로 올리고, 피그마·노션은 링크로</li>
         <li>마감 전까지 언제든 고치고 지울 수 있어요</li>
@@ -330,14 +341,14 @@ button{cursor:pointer}
       <span class="tag">시상</span>
       <div class="prize">
         <div><b>1등</b><span>스탠바이미 (아마도?)</span></div>
-        <div><b>2등</b><span>스탠바이미 비슷한 것 (아마도?)</span></div>
+        <div><b>2등</b><span>스탠바이미 비슷한 것</span></div>
         <div><b>3등</b><span>실장님 격려</span></div>
       </div>
     </div>
   </div>
   <div class="board" id="qna" style="scroll-margin-top:80px">
-    <div class="board-h"><h3>Q&amp;A</h3><p>궁금한 걸 남겨 주세요. 누구나 답할 수 있어요.</p></div>
-    <form class="qask" id="qnaAsk" hidden><textarea id="qnaText" maxlength="2000" placeholder="질문을 적어 주세요" aria-label="질문"></textarea><button class="btn b-gold" type="submit">질문 올리기</button></form>
+    <div class="board-h"><h3>Q&amp;A 게시판</h3><p>궁금한 걸 양말에 넣어 주세요. 누구나 댓글로 답할 수 있어요.</p></div>
+    <form class="qcompose" id="qnaAsk"><img id="qnaMe" src="socks/s20.webp" alt=""><div class="in"><textarea id="qnaText" maxlength="2000" placeholder="질문을 적어 주세요" aria-label="질문"></textarea><button class="btn b-gold" type="submit">질문 올리기</button></div></form>
     <div id="qnaList"></div>
   </div>
   <div class="board refs" id="refs" style="scroll-margin-top:80px">
@@ -382,7 +393,7 @@ button{cursor:pointer}
 </style>
 <section class="band sec" id="msgs"><div class="wrap">
   <h2>트리 아래 놓인 선물과 카드</h2>
-  <p class="sub">동료에게, 팀에게, 모두에게. 받는 사람은 자유롭게 적고, 보내는 사람은 닉네임이나 익명으로 남길 수 있어요. 메시지는 바로 모두에게 보입니다.</p>
+  <p class="sub">동료에게, 팀에게, 모두에게. 받는 사람은 자유롭게 적고, 보내는 사람은 내 닉네임으로 보여요. 메시지는 바로 모두에게 보입니다.</p>
   <div class="acts"><button class="btn b-beige" type="button" onclick="document.getElementById('bMsg').click()">선물&amp;카드 보내기</button></div>
   <div id="msgList"></div>
 </div></section>
@@ -453,6 +464,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .sheet .f input::placeholder,.sheet .f textarea::placeholder{color:#8E968F}
 .authtabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);margin:-4px 0 14px}
 .authtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 0;font-family:'Jua',sans-serif;font-size:20px;color:rgba(243,233,216,.5)}
+.welcome{font-family:'Jua',sans-serif;font-size:clamp(22px,4vw,28px)!important;font-weight:400!important;color:var(--gold2);margin:6px 0 0}
 .authtabs button[aria-selected=true]{color:var(--cream);border-bottom-color:var(--gold2)}
 .acct .sm.hi{background:var(--red);border-color:var(--red);color:#FFF4E8}
 .sheet h3{font-weight:800;font-size:23px;font-weight:700}
@@ -511,9 +523,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161637"></script>
+<script src="config.js?v=12161643"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161637"></script>
-<script src="app.js?v=12161637"></script>
+<script src="mask.js?v=12161643"></script>
+<script src="app.js?v=12161643"></script>
 </body>
 </html>
