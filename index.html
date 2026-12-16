@@ -109,7 +109,7 @@ button{cursor:pointer}
     <div class="orn-div" aria-hidden="true"><i></i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.2 5.2 5.6.4-4.3 3.6 1.4 5.4L12 13.7 7.1 16.6l1.4-5.4L4.2 7.6l5.6-.4z" fill="currentColor"/></svg><i></i></div>
     <h1>당신의 빛나는 아이디어,<br>트리에 달아 주세요!</h1>
     <p class="lead">어떤 관점이든 자유롭게, 트리에 아이디어를 오너먼트로 달아 주세요.</p>
-    <div class="when"><span><b>접수 마감</b><span id="dl">12월 18일 18:00</span></span><span><b>공유·발표</b>추후 공지</span></div>
+    <div class="when"><span><b>접수 마감</b><span id="dl">12월 18일 18:00</span></span><span><b>공유·발표 세션</b>추후 공지</span></div>
     <div class="acts2">
       <button class="act main" id="bIdea" type="button"><b>아이디어 제출하기</b><span>자유롭게 아이디어를 내 주세요. 텍스트, 이미지, PDF, 목업 무엇이든 좋아요!</span></button>
       <button class="act sub" id="bMsg" type="button"><img src="gifts/g7.webp" alt="" width="54" height="56"><b>선물&amp;카드 보내기</b><span>연말을 맞아 팀원들에게 아무 말이나 보내 보세요. 욕…은 안 됩니다.</span></button>
@@ -192,9 +192,9 @@ button{cursor:pointer}
 .svc div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
 .svc b{display:block;color:var(--gold2);font-size:16px;margin-bottom:2px}
 .svc p{color:var(--soft);font-size:14.5px;margin:0}
-.due{margin:0;font-size:15px;color:var(--cream)}
+.due{margin:0;font-size:15px;color:var(--cream);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
 .due b{color:var(--gold2);margin-right:4px}
-.due a{color:var(--cream);text-underline-offset:3px}
+.due a{color:var(--soft);font-size:14px;text-underline-offset:3px}
 .btn.big{min-height:54px;padding:12px 28px;font-size:17px}
 .treestats{width:100%;max-width:480px;margin-top:-6%}
 .side h2{text-align:left}
@@ -208,6 +208,20 @@ button{cursor:pointer}
 @media (max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.side{align-items:stretch}.side .tag{align-self:flex-start}.side .acts .btn{flex:1 1 100%}}
 </style>
 <section class="band sec" id="treeSec"><div class="wrap tgrid">
+  <div class="side">
+    <span class="tag open">과제 안내</span>
+    <h2>이런 주제로 아이디어를 모아요</h2>
+    <p class="sub">어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p>
+    <ol class="tlist">
+      <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>주간/월간 리포트에서 어떻게 제안하고 확장할 것인가?</li></ul></div></li>
+      <li><i>2</i><div><b>AI에 적합한 서비스 포맷</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>유튜브 콘텐츠 및 앱과의 연결 방법</li></ul></div></li>
+      <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>만나고 싶은 코치들과 어떻게 접점을 만들고, 연결되게 할까?</li><li>내가 해 보고 싶은 코치와의 연결 아이디어 (카테고리, 코치, 액션 아이템 예시)</li></ul></div></li>
+      <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>우리가 가진 다른 보유 자산(유튜브, 메타버스, 인스타 등)을 어떻게 연결할까?</li><li>우리 서비스를 어떤 채널에서, 어떻게 소개해야 가장 효과적일까?</li></ul></div></li>
+      <li><i>5</i><div><b>기타 자유로운 확장 주제</b></div></li>
+    </ol>
+    <p class="due"><span><b>접수 마감</b> 12월 18일 18:00</span><span><b>공유·발표 세션</b> 추후 공지</span><a href="#notice">고려할 점 · Q&amp;A · 자료실 ↓</a></p>
+    <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
+  </div>
   <div class="treecol">
   <p class="treecap">아이디어를 오너먼트로 달아 주세요!</p>
   <div class="stage" id="stage">
@@ -220,20 +234,6 @@ button{cursor:pointer}
       <div class="stat"><b id="sPpl">0</b><span>참가자</span></div>
       <div class="stat"><b id="sMsg">0</b><span>선물&amp;카드</span></div>
     </div>
-  </div>
-  <div class="side">
-    <span class="tag open">과제 안내</span>
-    <h2>이런 주제로 아이디어를 모아요</h2>
-    <p class="sub">어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p>
-    <ol class="tlist">
-      <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>주간/월간 리포트에서 어떻게 제안하고 확장할 것인가?</li></ul></div></li>
-      <li><i>2</i><div><b>AI에 적합한 서비스 포맷</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>유튜브 콘텐츠 및 앱과의 연결 방법</li></ul></div></li>
-      <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>만나고 싶은 코치들과 어떻게 접점을 만들고, 연결되게 할까?</li><li>내가 해 보고 싶은 코치와의 연결 아이디어 (카테고리, 코치, 액션 아이템 예시)</li></ul></div></li>
-      <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>우리가 가진 다른 보유 자산(유튜브, 메타버스, 인스타 등)을 어떻게 연결할까?</li><li>우리 서비스를 어떤 채널에서, 어떻게 소개해야 가장 효과적일까?</li></ul></div></li>
-      <li><i>5</i><div><b>기타 자유로운 확장 주제</b></div></li>
-    </ol>
-    <p class="due"><b>접수 마감</b> 12월 18일(금) 18:00 · <a href="#notice">고려할 점 · Q&amp;A · 자료실 ↓</a></p>
-    <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
   </div>
 </div></section>
 
@@ -284,7 +284,7 @@ button{cursor:pointer}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--green);color:var(--cream)}
 .tag.open{background:var(--gold);color:#2A1C10}
 .time{display:flex;flex-direction:column;margin-top:12px}
-.time div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.time div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .time b{color:var(--cream)}
 .prize{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .prize div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline}
@@ -322,17 +322,16 @@ button{cursor:pointer}
     <div class="panel">
       <span class="tag">일정</span>
       <div class="time">
-        <div><b>지금</b><span>접수 시작 · 미리 달아도 돼요</span></div>
-        <div><b>18일 18:00</b><span>접수 마감</span></div>
-        <div><b>추후 공지</b><span>공유 · 발표 세션, 트리 공개</span></div>
+        <div><b>접수 마감</b><span>12월 18일 18:00</span></div>
+        <div><b>공유·발표 세션</b><span>추후 공지</span></div>
       </div>
     </div>
     <div class="panel">
       <span class="tag">시상</span>
       <div class="prize">
-        <div><b>1등</b><span>스탠바이미 상당의 경품</span></div>
-        <div><b>2·3등</b><span>추후 공개</span></div>
-        <div><b>참가상</b><span>실장님의 다정한 격려</span></div>
+        <div><b>1등</b><span>스탠바이미 (아마도?)</span></div>
+        <div><b>2등</b><span>스탠바이미 비슷한 것 (아마도?)</span></div>
+        <div><b>3등</b><span>실장님 격려</span></div>
       </div>
     </div>
   </div>
