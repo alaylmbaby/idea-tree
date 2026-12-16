@@ -159,7 +159,7 @@ async function refresh() {
   try {
     const cfg = await S.sb.from('config').select('deadline,published').eq('id', 1).maybeSingle();
     if (cfg.data) S.cfg = cfg.data;
-    { const q = await S.sb.rpc('qna_list'); S.qna = q.data || []; }
+    { const q = await S.sb.rpc('qna_list'); S.qna = q.data || []; S.qnaLoaded = true; }
     if (S.user) {
       const [o, c, m, r] = await Promise.all([
         S.sb.rpc('tree_ornaments'), S.sb.rpc('card_list'),
@@ -368,7 +368,7 @@ function renderQna() {
   $('#qnaMe').src = sockOf(S.user ? S.me?.nick : '');
   F.classList.toggle('off', !S.user); $('#qnaText').disabled = !S.user; $('#qnaText').placeholder = S.user ? '질문을 적어 주세요' : '로그인하세요';
   F.querySelector('button').textContent = S.user ? '질문 올리기' : '로그인';
-  if (!S.qna.length) { L.innerHTML = '<p class="note">아직 질문이 없어요. 첫 질문을 양말에 넣어 주세요.</p>'; return; }
+  if (!S.qna.length) { L.innerHTML = `<p class="note">${S.sb && !S.qnaLoaded ? '불러오는 중…' : '아직 질문이 없어요. 첫 질문을 양말에 넣어 주세요.'}</p>`; return; }
   const badge = st => st ? '<em>운영진</em>' : '';
   L.innerHTML = '<div class="qgrid">' + S.qna.map(q => `<div class="qitem"><img class="qsock" src="${sockOf(q.nick)}" alt=""><div class="bubble"><div class="who"><span class="qtag">Q</span><b>${esc(q.nick || '익명')}</b>${badge(q.staff)}<span>· ${fmtTime(q.created_at)}</span>${q.mine || S.admin ? `<button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</div><p>${esc(q.body)}</p></div>
     <div class="cmts">${(q.answers || []).map(a => `<div class="cmt"><img src="${sockOf(a.nick)}" alt=""><div class="cb"><span class="n"><b>${esc(a.nick || '익명')}</b>${badge(a.staff)}${a.mine || S.admin ? `<button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</span>${esc(a.body)}</div></div>`).join('')}
