@@ -294,6 +294,38 @@ end $$;
 revoke all on function public.change_password(text, text) from public, anon;
 grant execute on function public.change_password(text, text) to authenticated;
 
+-- 실시간 갱신: 아이디어·선물·Q&A·자료가 바뀌면 신호를 남겨, 열려 있는 모든 화면이 바로 새로 불러오게 한다
+-- (신호에는 '무엇이 바뀌었는지' 종류만 담기고 내용은 담기지 않음)
+create table if not exists public.activity (
+  id bigint generated always as identity primary key,
+  kind text not null,
+  at timestamptz not null default now()
+);
+alter table public.activity enable row level security;
+drop policy if exists "activity read" on public.activity;
+create policy "activity read" on public.activity for select to anon, authenticated using (true);
+
+create or replace function public.bump_activity() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into activity (kind) values (tg_table_name);
+  delete from activity where at < now() - interval '1 hour';
+  return null;
+end $$;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['ideas', 'cards', 'qna', 'qna_answers', 'refs', 'config'] loop
+    execute format('drop trigger if exists bump_%1$s on public.%1$s', t);
+    execute format('create trigger bump_%1$s after insert or update or delete on public.%1$s for each statement execute function public.bump_activity()', t);
+  end loop;
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
+     and not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'activity') then
+    alter publication supabase_realtime add table public.activity;
+  end if;
+end $$;
+
 -- 5. 파일 저장소 -----------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('attachments', 'attachments', false, 52428800)

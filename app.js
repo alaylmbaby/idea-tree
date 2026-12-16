@@ -371,10 +371,13 @@ function renderQna() {
   F.classList.toggle('off', !S.user); $('#qnaText').disabled = !S.user; $('#qnaText').placeholder = S.user ? '질문을 적어 주세요' : '로그인하세요';
   F.querySelector('button').textContent = S.user ? '질문 올리기' : '로그인';
   if (!S.qna.length) { L.innerHTML = `<p class="note">${S.sb && !S.qnaLoaded ? '불러오는 중…' : '아직 질문이 없어요. 첫 질문을 양말에 넣어 주세요.'}</p>`; return; }
+  const drafts = {}; let focusQ = null, caret = 0;
+  L.querySelectorAll('.aform').forEach(f => { const i = f.querySelector('input'); if (i.value) drafts[f.dataset.q] = i.value; if (document.activeElement === i) { focusQ = f.dataset.q; caret = i.selectionStart || i.value.length; } });
   const badge = st => st ? '<em>운영진</em>' : '';
   L.innerHTML = '<div class="qgrid">' + S.qna.map(q => `<div class="qitem"><img class="qsock" src="${sockOf(q.nick)}" alt=""><div class="bubble"><div class="who"><span class="qtag">Q</span><b>${esc(q.nick || '익명')}</b>${badge(q.staff)}<span>· ${fmtTime(q.created_at)}</span>${q.mine || S.admin ? `<button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</div><p>${esc(q.body)}</p></div>
     <div class="cmts">${(q.answers || []).map(a => `<div class="cmt"><img src="${sockOf(a.nick)}" alt=""><div class="cb"><span class="n"><b>${esc(a.nick || '익명')}</b>${badge(a.staff)}${a.mine || S.admin ? `<button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</span>${esc(a.body)}</div></div>`).join('')}
     ${S.user ? `<form class="cin aform" data-q="${esc(q.id)}"><img src="${sockOf(S.me?.nick)}" alt=""><input maxlength="2000" placeholder="댓글 달기" aria-label="댓글 달기"><button type="submit">등록</button></form>` : ''}</div></div>`).join('') + '</div>';
+  L.querySelectorAll('.aform').forEach(f => { const i = f.querySelector('input'); if (drafts[f.dataset.q]) i.value = drafts[f.dataset.q]; if (f.dataset.q === focusQ) { i.focus(); try { i.setSelectionRange(caret, caret); } catch (_) {} } });
 }
 $('#qnaAsk').addEventListener('submit', async e => { e.preventDefault(); if (!S.user) { gate(() => {}); return; } const t = $('#qnaText'), v = t.value.trim(); if (!v) return; gate(async () => {
   const b = e.target.querySelector('button'); b.disabled = true; const { error } = await S.sb.from('qna').insert({ body: v }); b.disabled = false;
@@ -398,5 +401,9 @@ renderAll();
 if (!CFG.url || !CFG.anonKey || /YOUR_/.test(CFG.url + CFG.anonKey) || !window.supabase) { renderAcct(); return; }
 S.sb = window.supabase.createClient(CFG.url, CFG.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
 S.sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { S.user = null; renderAll(); } });
-(async () => { await loadMe(); renderAll(); await refresh(); setInterval(() => { if (!document.hidden && !mod.classList.contains('on')) refresh(); }, 20000); setInterval(renderDl, 30000); })();
+let rt = null; const soon = () => { clearTimeout(rt); rt = setTimeout(() => { if (!document.hidden) refresh(); }, 500); };
+try { S.sb.channel('activity').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'activity' }, soon).subscribe(); } catch (_) {}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });
+addEventListener('focus', soon);
+(async () => { await loadMe(); renderAll(); await refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 15000); setInterval(renderDl, 30000); })();
 })();
