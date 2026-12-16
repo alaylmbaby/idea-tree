@@ -279,6 +279,21 @@ begin
 end $$;
 revoke all on function public.reset_password(text, text) from public, anon, authenticated;
 
+-- 내 비밀번호 바꾸기 (사이트 MY 메뉴에서 호출: 현재 비밀번호 확인 후 변경)
+create or replace function public.change_password(p_old text, p_new text) returns text
+language plpgsql security definer set search_path = public, auth, extensions as $$
+declare cur text;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  if char_length(coalesce(p_new, '')) < 6 then raise exception 'too_short'; end if;
+  select encrypted_password into cur from auth.users where id = auth.uid();
+  if cur is null or crypt(p_old, cur) <> cur then raise exception 'wrong_password'; end if;
+  update auth.users set encrypted_password = crypt(p_new, gen_salt('bf')), updated_at = now() where id = auth.uid();
+  return 'ok';
+end $$;
+revoke all on function public.change_password(text, text) from public, anon;
+grant execute on function public.change_password(text, text) to authenticated;
+
 -- 5. 파일 저장소 -----------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('attachments', 'attachments', false, 52428800)

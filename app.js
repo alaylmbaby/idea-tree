@@ -133,10 +133,12 @@ async function loadMe() {
 }
 function gate(then) { if (!S.sb) { toast('사이트 설정이 아직 안 됐어요. 운영진에게 알려 주세요'); return; } if (!S.user) { loginForm(then); return; } then(); }
 function pwForm() {
-  openM(`<h3>비밀번호 바꾸기</h3><form id="pf"><div class="f"><label for="pNew">새 비밀번호 <small>6자 이상</small></label><input id="pNew" type="password" minlength="6" required autocomplete="new-password"></div><div class="f"><label for="pNew2">새 비밀번호 확인</label><input id="pNew2" type="password" minlength="6" required autocomplete="new-password"></div><p class="err" id="pErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">바꾸기</button></div></form>`);
-  sheet.querySelector('#pf').addEventListener('submit', async e => { e.preventDefault(); const a = sheet.querySelector('#pNew').value, b = sheet.querySelector('#pNew2').value, er = sheet.querySelector('#pErr');
-    if (a.length < 6) { er.textContent = '비밀번호는 6자 이상이에요'; return; } if (a !== b) { er.textContent = '비밀번호 확인이 달라요'; return; }
-    const { error } = await S.sb.auth.updateUser({ password: a }); if (error) { er.textContent = errMsg(error); return; } closeM(); toast('비밀번호를 바꿨어요'); });
+  openM(`<h3>비밀번호 바꾸기</h3><form id="pf"><div class="f"><label for="pOld">현재 비밀번호</label><input id="pOld" type="password" required autocomplete="current-password"></div><div class="f"><label for="pNew">새 비밀번호 <small>6자 이상</small></label><input id="pNew" type="password" minlength="6" required autocomplete="new-password"></div><div class="f"><label for="pNew2">새 비밀번호 확인</label><input id="pNew2" type="password" minlength="6" required autocomplete="new-password"></div><p class="err" id="pErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">바꾸기</button></div></form>`);
+  sheet.querySelector('#pf').addEventListener('submit', async e => { e.preventDefault(); const o = sheet.querySelector('#pOld').value, a = sheet.querySelector('#pNew').value, b = sheet.querySelector('#pNew2').value, er = sheet.querySelector('#pErr'), btn = sheet.querySelector('[type=submit]');
+    if (a.length < 6) { er.textContent = '새 비밀번호는 6자 이상이에요'; return; } if (a !== b) { er.textContent = '새 비밀번호 확인이 달라요'; return; } if (a === o) { er.textContent = '지금과 다른 비밀번호로 정해 주세요'; return; }
+    btn.disabled = true; const { error } = await S.sb.rpc('change_password', { p_old: o, p_new: a }); btn.disabled = false;
+    if (error) { const m = error.message || ''; er.textContent = /wrong_password/.test(m) ? '현재 비밀번호가 맞지 않아요' : /too_short/.test(m) ? '새 비밀번호는 6자 이상이에요' : /not_logged_in/.test(m) ? '다시 로그인한 뒤 해 주세요' : /function|schema cache|404/i.test(m) ? '사이트 설정 업데이트가 필요해요. 운영진에게 알려 주세요' : errMsg(error); return; }
+    closeM(); toast('비밀번호를 바꿨어요. 다음 로그인부터 새 비밀번호를 쓰세요'); });
 }
 function renderAcct() {
   const a = $('#acct'), me = $('#me');
