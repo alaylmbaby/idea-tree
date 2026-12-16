@@ -252,7 +252,7 @@ $('#bIdea').addEventListener('click', () => ideaForm());
 function msgForm() {
   gate(() => {
     let g = Math.floor(Math.random() * NG), anon = false; const nick = S.me?.nick || '';
-    openM(`<h3>선물&amp;카드 보내기</h3><p class="hint">연말을 맞아 팀원들에게 아무 말이나 보내 보세요. 욕…은 안 됩니다. 트리 아래 선물로 놓이고 모두가 열어 볼 수 있어요.</p>
+    openM(`<h3>선물 보내기</h3><p class="hint">사랑의 메시지를 담아 선물을 보내요.<br>선물은 트리 아래에 놓이고, 모두가 볼 수 있습니다.</p>
     <form id="mf"><div class="f"><label for="mTo">받는 사람</label><input id="mTo" maxlength="30" placeholder="예: 운영팀, 모두에게, ○○님"></div>
     <div class="f"><label>선물 고르기 <small>그냥 두면 무작위로 골라 둔 선물이 가요</small></label><div class="gpick" id="gp">${Array.from({ length: NG }, (_, i) => `<button type="button" data-gp="${i}" aria-pressed="${i === g}" aria-label="선물 ${i + 1}"><img src="gifts/g${i + 1}.webp" alt=""></button>`).join('')}</div></div>
     <div class="f"><label for="mTx">카드</label><textarea id="mTx" maxlength="600" required placeholder="올 한 해 고마웠던 일, 내년에 같이 하고 싶은 일"></textarea></div>
