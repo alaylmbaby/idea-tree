@@ -369,6 +369,10 @@ $('#qnaList').addEventListener('click', async e => { const b = e.target.closest(
   const { error } = b.dataset.qd ? await S.sb.from('qna').delete().eq('id', b.dataset.qd) : await S.sb.from('qna_answers').delete().eq('id', b.dataset.ad);
   if (error) toast(errMsg(error)); else { toast('지웠어요'); refresh(); } });
 $('#navSubmit').addEventListener('click', e => { e.preventDefault(); $('#bIdea').click(); });
+{ const dd = $('#ddNotice'), bt = dd.querySelector('.ddbtn');
+  bt.addEventListener('click', e => { e.stopPropagation(); const o = !dd.classList.contains('open'); dd.classList.toggle('open', o); bt.setAttribute('aria-expanded', o); });
+  dd.querySelectorAll('.ddmenu a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); }));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); } }); }
 function renderAll() { renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderQna(); renderAdmin(); renderDl(); }
 
 /* ---------- boot ---------- */
