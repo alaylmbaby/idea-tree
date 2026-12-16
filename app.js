@@ -305,7 +305,9 @@ function renderRefs() {
   const L = $('#refList'); $('#rAdd').hidden = !S.admin;
   if (!S.user) { L.innerHTML = '<p class="note" style="margin-top:14px">로그인하면 회의록과 자료를 볼 수 있어요.</p>'; return; }
   if (!S.refs.length) { L.innerHTML = `<p class="note" style="margin-top:14px">${S.admin ? '아직 올린 자료가 없어요. 자료 올리기로 회의록과 기획 자료를 올려 주세요.' : '운영진이 곧 자료를 올릴 예정이에요.'}</p>`; return; }
-  L.innerHTML = S.refs.map(x => { const long = (x.body || '').length > 160, open = S.refOpen[x.id]; return `<div class="ref"><div class="rh"><div><h4>${esc(x.title)}</h4><p class="rm">운영진 · ${fmtDay(x.created_at)}</p></div>${S.admin ? `<div class="rc"><button class="sm" type="button" data-re="${esc(x.id)}">고치기</button><button class="sm" type="button" data-rd="${esc(x.id)}">지우기</button></div>` : ''}</div>${x.body ? `<p class="rb${long && !open ? ' clip' : ''}">${esc(x.body)}</p>${long ? `<button class="rmore" type="button" data-rt="${esc(x.id)}">${open ? '접기' : '더 보기'}</button>` : ''}` : ''}${attachBox(x.files, x.links)}</div>`; }).join('');
+  L.innerHTML = S.refs.map(x => { const nf = (x.files || []).filter(f => okPath(f.path)).length + (x.links || []).map(l => safeUrl(l.url)).filter(Boolean).length; const open = S.refOpen[x.id];
+    return `<details class="ref" data-rid="${esc(x.id)}"${open ? ' open' : ''}><summary><div class="rt"><h4>${esc(x.title)}</h4><p class="rm">운영진 · ${fmtDay(x.created_at)}</p></div>${nf ? `<span class="rn">📎 ${nf}</span>` : ''}<span class="chev" aria-hidden="true"></span></summary><div class="rbody">${S.admin ? `<div class="rc"><button class="sm" type="button" data-re="${esc(x.id)}">고치기</button><button class="sm" type="button" data-rd="${esc(x.id)}">지우기</button></div>` : ''}${x.body ? `<p class="rb">${esc(x.body)}</p>` : ''}${attachBox(x.files, x.links)}</div></details>`; }).join('');
+  L.querySelectorAll('details.ref').forEach(d => d.addEventListener('toggle', () => { S.refOpen[d.dataset.rid] = d.open; }));
 }
 $('#refList').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.rt) { S.refOpen[b.dataset.rt] = !S.refOpen[b.dataset.rt]; renderRefs(); }
