@@ -78,7 +78,7 @@ function uploader(root, files) {
   });
 }
 const UPL = `<div class="upl"><label class="sm">파일 올리기<input type="file" multiple accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.ppt,.pptx,.key,.docx,.xlsx,.hwp,.mp4,.webm,.txt,.zip"></label><span class="st">이미지, PDF, PPT, 영상, 문서 · 파일당 50MB까지</span></div><div data-files></div>`;
-function linkRow(l) { return `<div class="lrow"><input type="url" inputmode="url" placeholder="https:// 피그마, 노션, 유튜브, 드라이브 링크" value="${esc(l?.url || '')}" data-lu><button type="button" data-lx aria-label="링크 지우기">빼기</button></div>`; }
+function linkRow(l) { return `<div class="lrow"><input type="url" inputmode="url" placeholder="피그마·노션·유튜브 링크" value="${esc(l?.url || '')}" data-lu><button type="button" data-lx aria-label="링크 지우기">빼기</button></div>`; }
 function bindLinks(rl, addBtn) {
   addBtn.addEventListener('click', () => { if (rl.children.length >= 10) return; rl.insertAdjacentHTML('beforeend', linkRow()); rl.lastElementChild.querySelector('input').focus(); });
   rl.addEventListener('click', e => { const b = e.target.closest('[data-lx]'); if (!b) return; const row = b.closest('.lrow'); if (rl.children.length > 1) row.remove(); else row.querySelector('input').value = ''; });
@@ -222,7 +222,7 @@ function ideaForm(editId) {
     if (closed() && !S.admin) { toast('접수가 마감됐어요'); return; }
     const it = editId ? S.myIdeas.find(i => i.id === editId) : null;
     openM(`<h3>${it ? '아이디어 고치기' : '아이디어 제출하기'}</h3><p class="hint">자유롭게 내 주세요. 텍스트, 이미지, PDF, 목업 무엇이든 좋아요!</p>
-    <form id="if"><div class="f"><label for="f_title">한 줄 제목</label><input id="f_title" maxlength="80" required value="${esc(it?.title || '')}" placeholder="예: 혼자 가는 라멘, 코치가 골라 주는 월간 지도"></div>
+    <form id="if"><div class="f"><label for="f_title">한 줄 제목</label><input id="f_title" maxlength="80" required value="${esc(it?.title || '')}" placeholder="예: 혼자 가는 라멘 지도"></div>
     <div class="f"><label for="f_body">아이디어</label><textarea id="f_body" maxlength="5000" required style="min-height:160px" placeholder="누구를 위한 건지, 무엇을 하는지, 어떻게 운영할지. 자유롭게 써 주세요.">${esc(it?.body || '')}</textarea></div>
     <div class="f" id="fFiles"><label>파일 첨부 <small>선택</small></label>${UPL}</div>
     <div class="f"><label>링크 <small>선택 · 피그마 목업, 노션, 유튜브</small></label><div class="links" id="fl">${((it?.links || []).length ? it.links : [null]).map(linkRow).join('')}</div><button class="sm" type="button" id="fAdd" style="margin-top:8px">링크 추가</button></div>
@@ -251,7 +251,7 @@ function msgForm() {
   gate(() => {
     let g = Math.floor(Math.random() * NG), anon = false; const nick = S.me?.nick || '';
     openM(`<h3>선물&amp;카드 보내기</h3><p class="hint">연말을 맞아 팀원들에게 아무 말이나 보내 보세요. 욕…은 안 됩니다. 트리 아래 선물로 놓이고 모두가 열어 볼 수 있어요.</p>
-    <form id="mf"><div class="f"><label for="mTo">받는 사람</label><input id="mTo" maxlength="30" placeholder="예: 콘텐츠 운영팀, 모두에게, 옆자리 ○○님"></div>
+    <form id="mf"><div class="f"><label for="mTo">받는 사람</label><input id="mTo" maxlength="30" placeholder="예: 운영팀, 모두에게, ○○님"></div>
     <div class="f"><label>선물 고르기 <small>그냥 두면 무작위로 골라 둔 선물이 가요</small></label><div class="gpick" id="gp">${Array.from({ length: NG }, (_, i) => `<button type="button" data-gp="${i}" aria-pressed="${i === g}" aria-label="선물 ${i + 1}"><img src="gifts/g${i + 1}.webp" alt=""></button>`).join('')}</div></div>
     <div class="f"><label for="mTx">카드</label><textarea id="mTx" maxlength="600" required placeholder="올 한 해 고마웠던 일, 내년에 같이 하고 싶은 일"></textarea></div>
     <p class="qhint">카드에는 “From. ${esc(nick)}”으로 보여요.</p>
@@ -273,7 +273,7 @@ function renderMine() {
   const L = $('#mineList'), I = $('#myInfo');
   I.innerHTML = S.user ? `<div class="myinfo"><div><span>실명</span><b>${esc(S.me?.real_name || '')}</b></div><div><span>닉네임</span><b>${esc(S.me?.nick || '')}</b><small>자동 배정 · 변경 불가</small></div><div class="ctl"><button class="sm" type="button" id="bPw">비밀번호 바꾸기</button><button class="sm" type="button" id="bOut">로그아웃</button></div></div>` : '';
   if (!S.user) { L.innerHTML = '<div class="empty">로그인하면 내 정보와 내가 낸 아이디어를 볼 수 있어요.<br><button class="btn b-gold" type="button" id="bLogin">로그인</button></div>'; return; }
-  if (!S.myIdeas.length) { L.innerHTML = '<div class="empty">아직 낸 아이디어가 없어요. 한 조각이면 충분해요.<br><button class="btn b-gold" type="button" data-new2>과제 제출하기</button></div>'; return; }
+  if (!S.myIdeas.length) { L.innerHTML = '<div class="empty">아직 낸 아이디어가 없어요.<br><button class="btn b-gold" type="button" data-new2>과제 제출하기</button></div>'; return; }
   L.innerHTML = '<div class="list">' + S.myIdeas.map(it => `<div class="item" style="--c:${ORNC[(it.color | 0) % ORNC.length]}"><div class="dot"></div><div><h3>${esc(it.title)}</h3><p class="meta">${typeof it.x === 'number' ? '트리에 달림' : '아직 트리에 안 달림'} · ${fmtTime(it.created_at)}</p><p class="body">${esc(it.body)}</p>${fileHtml(it.files)}${attHtml(it.links)}</div><div class="ctl">${closed() && !S.admin ? '' : `<button class="sm" type="button" data-pl="${esc(it.id)}">${typeof it.x === 'number' ? '위치 옮기기' : '트리에 달기'}</button><button class="sm" type="button" data-ed="${esc(it.id)}">고치기</button>`}</div></div>`).join('') + '</div>';
   fillThumbs(L);
 }
@@ -366,7 +366,7 @@ function sockOf(nick) { const m = /(\d+)$/.exec(nick || ''); const n = m ? +m[1]
 function renderQna() {
   const L = $('#qnaList'), F = $('#qnaAsk');
   $('#qnaMe').src = sockOf(S.user ? S.me?.nick : '');
-  F.classList.toggle('off', !S.user); $('#qnaText').disabled = !S.user; $('#qnaText').placeholder = S.user ? '질문을 적어 주세요' : '로그인하면 질문을 남길 수 있어요';
+  F.classList.toggle('off', !S.user); $('#qnaText').disabled = !S.user; $('#qnaText').placeholder = S.user ? '질문을 적어 주세요' : '로그인하세요';
   F.querySelector('button').textContent = S.user ? '질문 올리기' : '로그인';
   if (!S.qna.length) { L.innerHTML = '<p class="note">아직 질문이 없어요. 첫 질문을 양말에 넣어 주세요.</p>'; return; }
   const badge = st => st ? '<em>운영진</em>' : '';

@@ -16,6 +16,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
+section.sec{scroll-margin-top:-52px}
+@media (max-width:760px){section.sec{scroll-margin-top:-22px}}
 @media (max-width:760px){html{scroll-padding-top:116px}}
 body{background:var(--deep);color:var(--ink);font:16px/1.65 'SUIT Variable','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3,p{margin:0}
@@ -24,7 +26,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.btn{min-height:46px;padding:10px 24px;border-radius:999px;border:0;font-weight:700;letter-spacing:.2px}
+.btn{min-height:46px;padding:10px 24px;border-radius:10px;border:0;font-weight:700;letter-spacing:.2px}
 .b-gold{background:var(--red);color:#FFF4E8}
 .b-line{background:var(--green);color:var(--cream)}
 .b-pine{background:var(--green);color:var(--cream)}
@@ -217,11 +219,11 @@ button{cursor:pointer}
     <h2>이런 주제로 아이디어를 모아요</h2>
     <p class="sub">어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p>
     <ol class="tlist">
-      <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>주간/월간 리포트에서 어떻게 제안하고 확장할 것인가?</li></ul></div></li>
-      <li><i>2</i><div><b>AI 서비스 아이디어</b><ul><li>사용자의 AI 환경에서 어떤 정보가, 어떻게 제공되어야 할까?</li><li>AI 영역과 유튜브 or 앱 간 연결</li></ul></div></li>
-      <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>만나고 싶은 코치들과 어떻게 접점을 만들고, 연결되게 할까?</li><li>내가 해 보고 싶은 코치와의 연결 아이디어 (카테고리, 코치, 액션 아이템 예시)</li></ul></div></li>
-      <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>우리가 가진 다른 보유 자산(유튜브, 메타버스, 인스타 등)을 어떻게 연결할까?</li><li>우리 서비스를 어떤 채널에서, 어떻게 소개해야 가장 효과적일까?</li></ul></div></li>
-      <li><i>5</i><div><b>기타 자유로운 확장 주제</b></div></li>
+      <li><i>1</i><div><b>카테고리와 코치 라인업</b><ul><li>카테고리 선정 기준과 접근 방식</li><li>매주/매월 제안과 확장 방안</li></ul></div></li>
+      <li><i>2</i><div><b>AI 서비스 아이디어</b><ul><li>사용자의 AI에 제공할 정보와 형태</li><li>AI에서 유튜브와 앱 간 연결</li></ul></div></li>
+      <li><i>3</i><div><b>라이프 솔루션 코칭 플랫폼</b><ul><li>사용자와 코치의 접점과 연결 방식</li><li>직접 해 보고 싶은 코칭 예시<br>(카테고리 · 코치 · 액션 아이템)</li></ul></div></li>
+      <li><i>4</i><div><b>서비스 마케팅 전략</b><ul><li>보유 자산(유튜브·메타버스·인스타 등)과의 연결</li><li>가장 효과적인 소개 채널과 방식</li></ul></div></li>
+      <li><i>5</i><div><b>기타 · 자유 주제</b><ul><li>위 주제 밖의 모든 아이디어</li></ul></div></li>
     </ol>
     <p class="due"><span><b>접수 마감</b> 12월 18일 18:00</span><span><b>공유·발표 세션</b> 추후 공지</span><a href="#notice">고려할 점 · Q&amp;A · 자료실 ↓</a></p>
     <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
@@ -262,7 +264,7 @@ button{cursor:pointer}
 .qcompose{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.12);border-radius:18px;padding:14px;margin-top:16px}
 .qcompose>img{width:44px;height:44px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
 .qcompose .in{flex:1;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
-.qcompose textarea{flex:1 1 240px;min-height:50px;height:50px;border-radius:16px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:13px 16px;font-size:15.5px;resize:vertical}
+.qcompose textarea{flex:1 1 200px;min-height:50px;height:50px;border-radius:16px;border:1.5px solid transparent;background:#FCF8EF;color:#1E2A23;padding:13px 16px;font-size:15px;line-height:22px;resize:vertical}
 .qcompose textarea:focus{outline:3px solid rgba(235,203,139,.35);border-color:var(--gold2)}
 .qcompose.off textarea{opacity:.7}
 .qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin-top:22px;align-items:start}
@@ -517,7 +519,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .lock{margin-top:16px;padding:20px;border-radius:14px;background:var(--ground);border:1px solid rgba(217,168,91,.35);color:var(--cream);text-align:center}
 .links{display:flex;flex-direction:column;gap:8px}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.lrow button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--rule);background:var(--panel2)}
+.lrow button{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2)}
 .att{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .att a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--deep);border:1px solid var(--rule);color:var(--cream);text-decoration:none;font-size:14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .att a b{color:var(--gold2);font-weight:800}
@@ -553,9 +555,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161654"></script>
+<script src="config.js?v=12161659"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161654"></script>
-<script src="app.js?v=12161654"></script>
+<script src="mask.js?v=12161659"></script>
+<script src="app.js?v=12161659"></script>
 </body>
 </html>
