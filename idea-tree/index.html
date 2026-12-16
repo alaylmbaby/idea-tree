@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>라플 아이디어 트리</title>
+<meta name="description" content="라이프스타일 코칭 플랫폼 아이디어 해커톤을 위한 크리스마스 페이지. 깊은 초록 바탕에 금빛 장식과 눈 쌓인 마을 장면이 있고, 참가자가 닉네임으로 아이디어를 자유 형식으로 쓰고 자료 링크를 붙여 트리에 오너먼트로 달고, 트리 아래에 연말 선물과 카드를 놓는다. 마감 후에 모든 아이디어가 공개되고, 운영진은 목록을 내려받는다. 사내 해커톤, 아이디어 공모, 연말 롤링페이퍼와 비슷하다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#1B2B26;--ground2:#22362F;--deep:#121816;--panel:#18211E;--panel2:#1F2A26;--gold:#D9A85B;--gold2:#EBCB8B;--red:#C0393B;--green:#2F6B57;--beige:#E3B27A;--cream:#F3E9D8;--ink:#F3E9D8;--soft:#B9B4A6;--rule:#3A4A43;--bg:#121816;--card:#18211E;--blue:#EBCB8B;--pine:#2F6B57;--night:#121816}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--deep);color:var(--ink);font:16px/1.65 'SUIT Variable','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.serif,.stat b,.card .to,.brand{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;letter-spacing:-.3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{min-height:46px;padding:10px 24px;border-radius:999px;border:0;font-weight:700;letter-spacing:.2px}
+.b-gold{background:var(--red);color:#FFF4E8}
+.b-line{background:var(--green);color:var(--cream)}
+.b-pine{background:var(--green);color:var(--cream)}
+.b-beige{background:var(--beige);color:#2A1C10}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.orn:focus-visible,.gift:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(18,24,22,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,168,91,.18)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.brand{flex:none;font-weight:800;color:var(--gold2);font-size:17px;display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:22px}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.acct{margin-left:auto;display:flex;align-items:center;gap:8px;order:3}
+.acct .who{color:var(--gold2);font-size:14px;font-weight:700}
+.acct .sm{min-height:36px;padding:4px 14px}
+@media (max-width:760px){.top .wrap{flex-wrap:wrap}.top nav{order:4;width:100%}}
+.top nav a{flex:none;padding:9px 14px;border-radius:8px;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:600;background:rgba(255,255,255,.04)}
+.top nav a:hover{color:var(--cream);background:rgba(255,255,255,.09)}
+.top nav a[hidden]{display:none}
+@media (max-width:640px){.brand span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <p class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 5.2 5.6.4-4.3 3.6 1.4 5.4L12 13.7 7.1 16.6l1.4-5.4L4.2 7.6l5.6-.4z" fill="#D9A85B"/></svg><span>라플 아이디어 트리</span></p>
+  <div class="acct" id="acct"></div>
+  <nav aria-label="섹션 이동"><a href="#treeSec">트리</a><a href="#notice">과제 안내</a><a href="#mine">내 아이디어</a><a href="#msgs">선물&amp;카드</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(120% 80% at 50% 0%,#2A4239 0%,var(--ground) 45%,#16221E 100%);position:relative;overflow:hidden;text-align:center;padding-bottom:0}
+.hero .copy{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.kick{color:var(--gold);font-size:14.5px;font-weight:600;letter-spacing:.5px}
+.orn-div{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 0;color:var(--gold)}
+.orn-div i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn-div i:last-child{transform:scaleX(-1)}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15;color:var(--cream);margin-top:14px;letter-spacing:-.5px}
+.hero .lead{color:#CFC8B6;margin:16px auto 0;font-size:17px;max-width:34em}
+.when{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:18px;font-size:15px;color:var(--cream)}
+.when b{color:var(--gold2);margin-right:6px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center}
+.acts2{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:26px auto 0;max-width:720px;text-align:left}
+.act{position:relative;border:0;border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-height:118px;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .15s}
+.act:hover{transform:translateY(-2px)}
+.act b{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;font-size:24px;line-height:1.2}
+.act span{font-size:14.5px;line-height:1.5}
+.act.main{background:var(--red);color:#FFF4E8}
+.act.main span{color:#FBDCCB}
+.act.main::after{content:"→";position:absolute;right:20px;top:18px;font-size:22px;font-weight:700}
+.act.sub{background:var(--cream);color:#2A1C10;padding-right:80px}
+.act.sub span{color:#6A5440}
+.act.sub img{position:absolute;right:14px;bottom:12px;width:54px;height:auto}
+@media (max-width:640px){.acts2{grid-template-columns:minmax(0,1fr)}}
+.me{margin-top:14px;font-size:14px;color:var(--soft);min-height:22px}
+.me button{background:none;border:0;color:var(--gold2);text-decoration:underline;padding:0 4px;min-height:auto}
+.bokeh{position:absolute;inset:0;pointer-events:none;z-index:1}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7DFA8,#C28E45 60%,#7A5525);box-shadow:0 0 10px rgba(235,203,139,.35);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(120vh)}}
+.scene{position:relative;z-index:2;margin:clamp(28px,4vw,44px) calc(-1*max(5vw,16px)) 0;line-height:0}
+.scene img,.scene svg{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center bottom}
+</style>
+<section class="band hero" id="top">
+  <div class="bokeh" id="bokeh"></div>
+  <div class="snow" id="snow"></div>
+  <div class="copy">
+    <p class="kick">라플위클리 연말 해커톤</p>
+    <div class="orn-div" aria-hidden="true"><i></i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2.2 5.2 5.6.4-4.3 3.6 1.4 5.4L12 13.7 7.1 16.6l1.4-5.4L4.2 7.6l5.6-.4z" fill="currentColor"/></svg><i></i></div>
+    <h1>라이프 솔루션 코칭 플랫폼 아이디어,<br>트리에 달아 주세요!</h1>
+    <p class="lead">어떤 관점이든 자유롭게, 생각나는 한 조각이면 충분해요. 아이디어 하나가 오너먼트 하나가 됩니다.</p>
+    <div class="when"><span><b>접수 마감</b><span id="dl">12월 18일 18:00</span></span><span><b>공유·발표</b>추후 공지</span></div>
+    <div class="acts2">
+      <button class="act main" id="bIdea" type="button"><b>아이디어 제출하기</b><span>자유롭게 아이디어를 내 주세요. 텍스트, 이미지, PDF, 목업 무엇이든 좋아요!</span></button>
+      <button class="act sub" id="bMsg" type="button"><img src="gifts/g7.webp" alt="" width="54" height="56"><b>선물&amp;카드 보내기</b><span>연말을 맞아 팀원들에게 아무 말이나 보내 보세요. 욕…은 안 됩니다.</span></button>
+    </div>
+    <p class="me" id="me">불러오는 중…</p>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-label="눈 덮인 언덕 위 작은 크리스마스 마을">
+      <defs>
+        <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#3B7A62"/><stop offset="1" stop-color="#1F4D3F"/></linearGradient>
+        <linearGradient id="hw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F0A848"/></linearGradient>
+      </defs>
+      <g opacity=".35" fill="#1F3A31"><path d="M80 300 L150 120 L220 300Z"/><path d="M420 300 L480 140 L540 300Z"/><path d="M900 300 L970 110 L1040 300Z"/><path d="M1240 300 L1300 150 L1360 300Z"/></g>
+      <g id="trees"></g>
+      <g transform="translate(360 168)">
+        <path d="M0 70 L80 0 L160 70Z" fill="#C0393B"/><path d="M-8 74 Q80 -10 168 74 Q160 84 150 74 Q80 14 10 74 Q0 84 -8 74Z" fill="#F7F1E6"/>
+        <rect x="16" y="70" width="128" height="104" fill="#C9A27A"/><rect x="80" y="70" width="64" height="104" fill="#B08760"/>
+        <rect x="36" y="92" width="30" height="32" rx="3" fill="url(#hw)"/><rect x="94" y="92" width="30" height="32" rx="3" fill="url(#hw)"/><rect x="64" y="132" width="32" height="42" rx="4" fill="url(#hw)"/>
+        <rect x="112" y="18" width="18" height="34" fill="#9C6A48"/><rect x="108" y="12" width="26" height="9" rx="4" fill="#F7F1E6"/>
+      </g>
+      <g transform="translate(860 150)">
+        <path d="M0 80 L110 0 L220 80Z" fill="#8E2A2E"/><path d="M-10 84 Q110 -12 230 84 Q220 96 208 84 Q110 16 12 84 Q0 96 -10 84Z" fill="#F7F1E6"/>
+        <rect x="18" y="80" width="184" height="112" fill="#D2AE84"/><rect x="110" y="80" width="92" height="112" fill="#B9926A"/>
+        <rect x="40" y="102" width="34" height="34" rx="3" fill="url(#hw)"/><rect x="146" y="102" width="34" height="34" rx="3" fill="url(#hw)"/><rect x="92" y="138" width="36" height="54" rx="4" fill="url(#hw)"/>
+        <rect x="64" y="58" width="92" height="22" rx="4" fill="#C0393B"/>
+      </g>
+      <path d="M0 330 Q240 300 480 326 T960 318 T1440 328 L1440 380 L0 380Z" fill="#F7F1E6"/>
+      <path d="M0 344 Q300 330 620 346 T1440 342 L1440 380 L0 380Z" fill="#E9DFCC"/>
+      <g id="balls"></g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.sec h2{font-size:clamp(26px,3.6vw,38px);line-height:1.2;color:var(--cream);text-align:center}
+.sec .sub{color:var(--soft);margin:10px auto 0;max-width:44em;text-align:center}
+.frame{position:relative;border:1px solid rgba(217,168,91,.45);border-radius:18px;padding:clamp(20px,3vw,36px);margin-top:28px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0))}
+.frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
+.frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+#treeSec{background:linear-gradient(180deg,#16221E 0%,var(--deep) 100%)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:center}
+.stage{position:relative;width:100%;max-width:min(480px,60vh);margin:0 auto;aspect-ratio:720/1070;touch-action:manipulation;background:radial-gradient(58% 7% at 50% 92%,#F3E9D8 0 60%,transparent 62%)}
+.treeimg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.stage.placing{cursor:crosshair}
+.stage.placing .treeimg{filter:drop-shadow(0 0 18px rgba(235,203,139,.7))}
+.place-tip{position:absolute;left:50%;top:1%;transform:translateX(-50%);background:var(--gold2);color:#2A1C10;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap;display:none;z-index:5}
+.stage.placing .place-tip{display:block}
+.orn{position:absolute;width:30px;height:34px;margin:-6px 0 0 -15px;border:0;padding:0;background:none;z-index:3}
+.orn::before{content:"";position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#C9A86A}
+.orn span{position:absolute;left:3px;top:7px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.8) 0 2.5px,transparent 4px),radial-gradient(circle at 40% 35%,transparent 40%,rgba(0,0,0,.28) 100%),var(--c);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.orn.mine span{box-shadow:0 0 0 2.5px var(--cream),0 3px 8px rgba(0,0,0,.5)}
+.orn.new span{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.gift{position:absolute;width:12%;max-width:58px;margin:0;border:0;padding:0;background:none;transform:translate(-50%,-100%);z-index:2;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.gift img{display:block;width:100%;height:auto}
+.gift:hover{transform:translate(-50%,-104%)}
+.more{position:absolute;right:2%;bottom:1%;font-size:13px;color:var(--soft);z-index:2}
+.side{display:flex;flex-direction:column;gap:18px}
+.side h2{text-align:left}
+.side .sub{text-align:left;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--rule);border-radius:14px;padding:14px 12px;text-align:center;background:var(--panel)}
+.stat b{display:block;font-weight:800;font-size:32px;line-height:1.1;color:var(--gold2)}
+.stat span{font-size:13px;color:var(--soft)}
+.side .acts{justify-content:flex-start;margin-top:0}
+.legend{font-size:13.5px;color:var(--soft)}
+@media (max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.side{text-align:center}.side h2,.side .sub{text-align:center}.side .acts{justify-content:center}}
+</style>
+<section class="band sec" id="treeSec"><div class="wrap tgrid">
+  <div class="stage" id="stage">
+    <p class="place-tip" id="placeTip">트리에서 달 곳을 눌러 주세요</p>
+    <img class="treeimg" src="tree.webp" alt="아이디어 오너먼트를 다는 크리스마스 트리" width="720" height="955">
+    <div id="layer"></div>
+  </div>
+  <div class="side">
+    <h2>아이디어를 오너먼트로 달아 주세요!</h2>
+    <p class="sub">마감 전에는 남의 오너먼트 내용이 잠겨 있어요. 마감 후 트리를 열면 모두가 볼 수 있어요. 선물 상자를 누르면 카드를 읽을 수 있어요.</p>
+    <div class="stats">
+      <div class="stat"><b id="sOrn">0</b><span>달린 아이디어</span></div>
+      <div class="stat"><b id="sPpl">0</b><span>참가자</span></div>
+      <div class="stat"><b id="sMsg">0</b><span>선물&amp;카드</span></div>
+    </div>
+    <div class="acts"><button class="btn b-gold" type="button" onclick="document.getElementById('bIdea').click()">아이디어 제출하기</button><button class="btn b-beige" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
+    <p class="legend">밝은 테두리 = 내 오너먼트</p>
+  </div>
+</div></section>
+
+<style>
+.goal{text-align:center}
+.goal .tag{margin-bottom:12px}
+.goal h3{font-weight:800;font-size:clamp(21px,2.6vw,27px);color:var(--cream);line-height:1.35}
+.goal>p{color:var(--soft);max-width:40em;margin:10px auto 0}
+.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;text-align:left}
+.fmt div{background:var(--panel2);border-radius:14px;padding:18px 20px}
+.fmt b{display:block;color:var(--gold2);font-size:16.5px;margin-bottom:4px}
+.fmt p{color:var(--soft);font-size:15px}
+.topics{margin-top:22px}
+.topics-h h3{font-size:24px;font-weight:800;color:var(--gold2)}
+.topics-h p{color:var(--soft);font-size:15px;margin-top:2px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.topic{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.topic .n{font-family:'Jua',sans-serif;font-size:15px;color:var(--gold)}
+.topic h4{margin:0;font-size:18px;font-weight:800;color:var(--cream);line-height:1.35}
+.topic p{color:var(--soft);font-size:14.5px}
+.topic .eg{margin-top:auto;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--soft)}
+.topic .eg b{color:var(--gold2);font-weight:700;margin-right:4px}
+.consider{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.consider ol{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.consider li{display:flex;gap:10px;align-items:flex-start;color:var(--cream);font-size:15.5px;font-weight:600;line-height:1.45}
+.consider li i{flex:none;font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--cream);font-size:13px;display:grid;place-items:center;margin-top:1px}
+.consider li span{display:block;color:var(--soft);font-weight:400;font-size:14px}
+.go-refs{background:var(--panel2);border:1px solid rgba(217,168,91,.35);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.go-refs b{color:var(--gold2);font-size:17px}
+.go-refs p{color:var(--soft);font-size:15px}
+.go-refs a{align-self:flex-start;color:#2A1C10;background:var(--gold2);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none}
+@media (max-width:860px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.consider{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tgrid,.consider ol{grid-template-columns:minmax(0,1fr)}}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px}
+.panel h3{font-size:19px;font-weight:800}
+.panel p,.panel li{color:var(--soft);font-size:15.5px}
+.panel ul{margin:10px 0 0;padding-left:18px}
+.panel li{margin-top:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--green);color:var(--cream)}
+.tag.open{background:var(--gold);color:#2A1C10}
+.time{display:flex;flex-direction:column;margin-top:12px}
+.time div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.time b{color:var(--cream)}
+.prize{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.prize div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline}
+.prize b{font-size:15px;color:var(--gold2)}
+.prize span{color:var(--cream);font-weight:600}
+.note{font-size:13.5px;color:var(--soft);margin-top:12px}
+.refs{margin-top:22px;background:var(--panel);border:1px solid rgba(217,168,91,.35);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.refs-h{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.refs-h h3{font-size:24px;color:var(--gold2)}
+.refs-h p{color:var(--soft);font-size:15px;margin-top:2px}
+.ref{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.ref:first-child{margin-top:12px}
+.ref h4{margin:0;font-size:17px;color:var(--cream)}
+.ref .rb{color:var(--soft);font-size:15px;white-space:pre-wrap;margin-top:4px}
+.ref .rb.clip{max-height:4.9em;overflow:hidden}
+.ref .rm{font-size:13px;color:var(--soft);margin-top:4px}
+.ref .rc{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+@media (max-width:860px){.fmt,.row3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="notice"><div class="wrap">
+  <h2>과제 안내</h2>
+  <div class="frame goal">
+    <h3>코치의 콘텐츠를 AI의 소스로, 시청자에게는 맞춤 코칭으로</h3>
+    <p>방송을 보고 끝나는 게 아니라, 시청자가 쓰는 AI 안에서 실제로 도움이 되는 답을 주는 라이프스타일 코칭. 믿을 수 있는 코치의 콘텐츠가 출발점입니다.</p>
+    <div class="fmt">
+      <div><b>주요 서비스 ① AI로 전달하는 리포트</b><p>코치가 만든 분야별 월간 리포트(라플 먼슬리)를 시청자의 AI에 연결. 같은 리포트라도 각자의 AI가 필요한 부분만 골라 맞춤 답을 만듭니다.</p></div>
+      <div><b>주요 서비스 ② 라이프 코칭 플랫폼</b><p>AI 답보다 더 필요하면 분야별 코치를 골라 질문, 상담, 만남까지. 일정과 연락은 라플위클리가 대신 연결합니다.</p></div>
+      <div><b>기타 · 무엇이든 좋아요</b><p>두 서비스 밖의 아이디어도 환영해요. 작은 한 조각이어도 충분합니다.</p></div>
+    </div>
+  </div>
+  <div class="topics">
+    <div class="topics-h"><h3>이런 주제로 아이디어를 모아요</h3><p>어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p></div>
+    <div class="tgrid">
+      <div class="topic"><span class="n">주제 1</span><h4>분야와 코치</h4><p>시청자의 어떤 생활 고민을, 어떤 코치가 풀어 줄까요?</p><div class="eg"><b>예</b>다룰 카테고리, 코치 섭외·발굴, 채널 반응이 좋았던 주제</div></div>
+      <div class="topic"><span class="n">주제 2</span><h4>리포트 제작과 편성</h4><p>매달 무엇을 담고, 어떤 주기와 방식으로 만들까요?</p><div class="eg"><b>예</b>방송·영상을 리포트로 바꾸는 법, 월간 편성, 운영 흐름</div></div>
+      <div class="topic"><span class="n">주제 3</span><h4>시청자 경험</h4><p>AI로 답을 받고 코치를 만나기까지, 시청자는 무엇을 겪을까요?</p><div class="eg"><b>예</b>질문하는 방식, 화면과 기능, 코치 연결 과정</div></div>
+      <div class="topic"><span class="n">주제 4</span><h4>알리기와 성장</h4><p>시청자가 어떻게 알고 들어와서, 계속 쓰게 될까요?</p><div class="eg"><b>예</b>방송·유튜브 연계, 홍보, 제휴, 수익 모델</div></div>
+    </div>
+  </div>
+  <div class="consider">
+    <div class="panel">
+      <span class="tag">고려할 점</span>
+      <ol>
+        <li><i>1</i><div>시청자에게 무엇이 좋아지나요?<span>누구의 어떤 고민이 풀리는지</span></div></li>
+        <li><i>2</i><div>AI 답만으로는 부족한 부분이 있나요?<span>코치와 우리 콘텐츠가 더해 주는 것</span></div></li>
+        <li><i>3</i><div>매달 꾸준히 운영할 수 있나요?<span>만드는 사람, 주기, 품</span></div></li>
+        <li><i>4</i><div>작게라도 바로 시작해 볼 수 있나요?<span>처음 한 번 해 볼 수 있는 모습</span></div></li>
+      </ol>
+    </div>
+    <div class="go-refs">
+      <b>먼저 참고 자료실을 봐 주세요</b>
+      <p>지금까지의 회의록과 기획 자료가 있어요. 논의된 내용을 보고 이어서 생각하면 아이디어가 더 구체해져요.</p>
+      <a href="#refs">참고 자료실 바로 가기 ↓</a>
+    </div>
+  </div>
+  <div class="row3">
+    <div class="panel">
+      <span class="tag">참가 방법</span>
+      <ul>
+        <li>처음엔 실명, 비밀번호, 닉네임으로 가입. 다음부터는 실명과 비밀번호로 로그인</li>
+        <li>아이디어를 쓰고 트리에 달기. 형식 자유, 개수 제한 없음</li>
+        <li>텍스트, 이미지, PDF, PPT, 목업 무엇이든. 파일은 바로 올리고, 피그마·노션은 링크로</li>
+        <li>마감 전까지 언제든 고치고 지울 수 있어요</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="tag">일정</span>
+      <div class="time">
+        <div><b>지금</b><span>접수 시작 · 미리 달아도 돼요</span></div>
+        <div><b>18일 18:00</b><span>접수 마감</span></div>
+        <div><b>추후 공지</b><span>공유 · 발표 세션, 트리 공개</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <span class="tag">시상</span>
+      <div class="prize">
+        <div><b>1등</b><span>스탠바이미 상당의 경품</span></div>
+        <div><b>2·3등</b><span>추후 공개</span></div>
+        <div><b>참가상</b><span>실장님의 다정한 격려 말씀</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="refs" id="refs" style="scroll-margin-top:80px">
+    <div class="refs-h"><div><h3>참고 자료실</h3><p>기존 회의록과 기획 자료예요. 아이디어 내기 전에 참고하세요!</p></div><button class="btn b-beige" id="rAdd" type="button" hidden>자료 올리기</button></div>
+    <div id="refList"></div>
+  </div>
+</div></section>
+
+<style>
+#mine{background:var(--ground)}
+.list{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.item{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.item .dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75) 0 2.5px,transparent 4px),var(--c);margin-top:3px}
+.item h3{font-size:18px;font-weight:800;color:var(--cream)}
+.item .meta{font-size:13.5px;color:var(--soft)}
+.item .body{font-size:15px;color:var(--soft);margin-top:6px;white-space:pre-wrap}
+.item .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sm{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);color:var(--cream);font-size:14px;font-weight:600}
+.empty{border:1.5px dashed rgba(217,168,91,.4);border-radius:16px;padding:30px;text-align:center;color:var(--soft);margin-top:22px}
+.empty button{margin-top:12px}
+@media (max-width:560px){.item{grid-template-columns:auto minmax(0,1fr)}.item .ctl{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<section class="band sec" id="mine"><div class="wrap">
+  <h2>내가 단 아이디어</h2>
+  <p class="sub" id="mineSub">마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.</p>
+  <div id="mineList"></div>
+</div></section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{background:var(--cream);color:#2A1C10;border-radius:14px;padding:18px 18px 16px;border-top:7px solid var(--c);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.card{position:relative;padding-right:70px}
+.card .gi{position:absolute;right:10px;top:-14px;width:58px;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.card .to{font-weight:800;font-size:17px}
+.card .tx{margin-top:8px;white-space:pre-wrap;font-size:15.5px;color:#3A2A1C}
+.card .fr{margin-top:12px;font-size:13.5px;color:#7A6450;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .fr button{background:none;border:0;color:#7A6450;text-decoration:underline;font-size:13px;min-height:auto;padding:0}
+@media (max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="msgs"><div class="wrap">
+  <h2>트리 아래 놓인 선물과 카드</h2>
+  <p class="sub">동료에게, 팀에게, 모두에게. 받는 사람은 자유롭게 적고, 보내는 사람은 닉네임이나 익명으로 남길 수 있어요. 메시지는 바로 모두에게 보입니다.</p>
+  <div class="acts"><button class="btn b-beige" type="button" onclick="document.getElementById('bMsg').click()">선물&amp;카드 보내기</button></div>
+  <div id="msgList"></div>
+</div></section>
+
+<section class="band sec" id="gallery" hidden style="background:var(--ground)"><div class="wrap">
+  <h2>트리가 열렸어요, 모든 아이디어</h2>
+  <p class="sub">달린 순서대로 모았어요. 오너먼트를 눌러도 볼 수 있어요.</p>
+  <div class="list" id="galList"></div>
+</div></section>
+
+<style>
+#admin{background:#0E1311}
+.adm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.adm label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.adm input{width:100%;min-height:44px;font-size:16px;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--deep)}
+.adm .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.bar b{color:var(--gold2);text-align:right}
+.tblw{overflow-x:auto;margin-top:16px;background:var(--panel);border-radius:14px;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.w{min-width:240px;white-space:pre-wrap}
+@media (max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="admin" hidden><div class="wrap">
+  <h2>운영</h2>
+  <p class="sub">운영진에게만 보여요. 마감 시각을 정하고, 공유 세션 전에 공개하고, 전체 목록과 백업을 내려받습니다. 하루 한 번, 마감 직후 한 번 전체 백업을 받아 두세요.</p>
+  <div class="adm">
+    <div class="panel">
+      <label for="aDl">접수 마감 (한국 시간)</label>
+      <input id="aDl" type="datetime-local">
+      <div class="row"><button class="sm" id="aDlSave" type="button">마감 시각 저장</button></div>
+      <p class="note" id="aDlNote"></p>
+    </div>
+    <div class="panel">
+      <label>공개</label>
+      <p id="aPubState">아직 공개 전</p>
+      <div class="row"><button class="btn b-gold" id="aPub" type="button">모든 아이디어 공개</button><button class="sm" id="aUnpub" type="button">공개 취소</button></div>
+      <p class="note">공개하면 닉네임과 아이디어 내용, 첨부 링크가 모두에게 보여요.</p>
+    </div>
+    <div class="panel">
+      <label>현황</label>
+      <div class="bars" id="aBars"></div>
+    </div>
+  </div>
+  <div class="row acts" style="justify-content:flex-start"><button class="sm" id="aLoad" type="button">전체 아이디어 불러오기</button><button class="sm" id="aCsv" type="button">CSV 내려받기</button><button class="sm" id="aCopy" type="button">표 복사</button><button class="sm" id="aBak" type="button">전체 백업 내려받기</button><span class="note" id="aMsg"></span></div>
+  <div class="tblw"><table><thead><tr><th>제목</th><th>닉네임</th><th>실명</th><th>아이디어</th><th>첨부</th></tr></thead><tbody id="aRows"><tr><td colspan="5">전체 아이디어 불러오기를 눌러 주세요.</td></tr></tbody></table></div>
+</div></section>
+
+<style>
+footer{background:#0B0F0D;color:var(--soft);font-size:14px;border-top:1px solid rgba(217,168,91,.2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<footer class="band" style="padding-block:28px"><div class="wrap"><span class="serif" style="color:var(--gold2)">라플위클리 · 라이프스타일 코칭 플랫폼 아이디어 해커톤</span><span>접수 12월 18일 18:00까지 · 공유·발표 추후 공지</span></div></footer>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(6,10,8,.7);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:var(--panel);color:var(--cream);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border-top:2px solid var(--gold);padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:20px;border:1px solid rgba(217,168,91,.5);padding:26px 28px}}
+.sheet h3{font-weight:800;font-size:23px;font-weight:700}
+.sheet .hint{color:var(--soft);font-size:14.5px;margin-top:4px}
+.f{margin-top:14px}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f label small{font-weight:500;color:var(--soft)}
+.f input,.f textarea,.f select{width:100%;font-size:16px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--deep);min-height:46px}
+.f textarea{min-height:88px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--panel2);font-size:14.5px;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#2A1C10}
+.qhint{font-size:14px;color:var(--soft);margin-top:8px;background:var(--deep);border-radius:10px;padding:10px 12px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.err{color:#F08C8C;font-size:14px;margin-top:10px;min-height:20px}
+.view .meta{font-size:14px;color:var(--soft);margin-top:4px}
+.view dl{margin:14px 0 0}
+.view dt{font-weight:800;font-size:14px;margin-top:12px;color:var(--gold2)}
+.view dd{margin:4px 0 0;color:var(--cream);white-space:pre-wrap}
+.lock{margin-top:16px;padding:20px;border-radius:14px;background:var(--ground);border:1px solid rgba(217,168,91,.35);color:var(--cream);text-align:center}
+.links{display:flex;flex-direction:column;gap:8px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.lrow button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--rule);background:var(--panel2)}
+.att{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.att a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--deep);border:1px solid var(--rule);color:var(--cream);text-decoration:none;font-size:14px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att a b{color:var(--gold2);font-weight:800}
+.gpick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.gpick button{border:2px solid transparent;border-radius:12px;background:var(--deep);padding:4px;min-height:44px}
+.gpick button[aria-pressed=true]{border-color:var(--gold2);background:var(--ground2)}
+.gpick img{display:block;width:100%;height:auto}
+@media (max-width:520px){.gpick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fchip{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid var(--gold);border-radius:999px;background:var(--deep);padding:2px 4px 2px 12px}
+.fchip a{color:var(--cream);text-decoration:none;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.fchip a b{color:var(--gold2);margin-right:6px}
+.fchip button{border:0;background:none;color:var(--soft);font-size:13px;min-height:34px;padding:0 8px;text-decoration:underline}
+.upl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.upl label.sm{display:inline-flex;align-items:center;cursor:pointer;margin:0}
+.upl input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.upl .st{font-size:13.5px;color:var(--soft)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--rule)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cream);color:#2A1C10;padding:10px 18px;border-radius:999px;font-size:14.5px;font-weight:700;z-index:60;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+</style>
+<div class="modal" id="mod" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* hero decoration: trees, balls, bokeh */
+const tr=[[40,300,70,190],[150,300,46,140],[250,300,60,170],[560,300,64,200],[640,300,44,130],[720,300,56,160],[800,300,40,120],[1110,300,62,190],[1190,300,46,140],[1300,300,70,210],[1390,300,40,120]];
+document.getElementById('trees').innerHTML=tr.map(([x,y,w,h])=>`<path d="M${x} ${y-h} L${x+w/2} ${y} L${x-w/2} ${y}Z" fill="url(#tg)"/><path d="M${x} ${y-h} L${x+w*.18} ${y-h*.62} Q${x} ${y-h*.56} ${x-w*.18} ${y-h*.62}Z" fill="#F7F1E6" opacity=".9"/><rect x="${x-4}" y="${y}" width="8" height="18" fill="#5A3D25"/>`).join('');
+const bl=[[300,318,14,'#C0393B'],[540,322,11,'#D9A85B'],[600,326,16,'#C0393B'],[1080,320,13,'#D9A85B'],[1140,324,10,'#2F6B57'],[1260,318,15,'#C0393B'],[90,322,12,'#D9A85B']];
+document.getElementById('balls').innerHTML=bl.map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff" opacity=".55"/>`).join('');
+let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%96}%;top:${(i*23+6)%62}%;width:${s}px;height:${s}px;animation-delay:-${i*.6}s;opacity:${.55+(i%4)*.12}"></i>`}
+document.getElementById('bokeh').innerHTML=b;
+}
+</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="mask.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
