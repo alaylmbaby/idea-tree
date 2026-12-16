@@ -38,20 +38,21 @@ button{cursor:pointer}
 .top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
 .brand{flex:none;font-weight:800;color:var(--gold2);font-size:17px;display:flex;align-items:center;gap:8px}
 .brand svg{width:22px;height:22px}
-.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav{display:flex;gap:clamp(14px,2.2vw,26px);overflow-x:auto;margin-left:clamp(8px,2vw,24px);align-items:center}
 .acct{margin-left:auto;display:flex;align-items:center;gap:8px;order:3}
 .acct .who{color:var(--gold2);font-size:14px;font-weight:700}
 .acct .sm{min-height:36px;padding:4px 14px}
 @media (max-width:760px){.top .wrap{flex-wrap:wrap}.top nav{order:4;width:100%}}
-.top nav a{flex:none;padding:9px 14px;border-radius:8px;color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:600;background:rgba(255,255,255,.04)}
-.top nav a:hover{color:var(--cream);background:rgba(255,255,255,.09)}
+.top nav a{flex:none;padding:10px 0;color:var(--soft);text-decoration:none;font-size:15px;font-weight:600;border-bottom:2px solid transparent}
+.top nav a:hover{color:var(--cream);border-bottom-color:var(--gold)}
+.top nav a.main{color:var(--gold2);font-weight:800}
 .top nav a[hidden]{display:none}
 @media (max-width:640px){.brand span{display:none}}
 </style>
 <header class="top"><div class="wrap">
   <p class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 5.2 5.6.4-4.3 3.6 1.4 5.4L12 13.7 7.1 16.6l1.4-5.4L4.2 7.6l5.6-.4z" fill="#D9A85B"/></svg><span>라플 아이디어 트리</span></p>
   <div class="acct" id="acct"></div>
-  <nav aria-label="섹션 이동"><a href="#treeSec">트리</a><a href="#notice">과제 안내</a><a href="#mine">내 아이디어</a><a href="#msgs">선물&amp;카드</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
+  <nav aria-label="섹션 이동"><a href="#treeSec" class="main">과제 제출</a><a href="#notice">주제 · 참가 안내</a><a href="#mine">내 아이디어</a><a href="#msgs">선물&amp;카드</a><a href="#gallery" id="navGal" hidden>공개된 아이디어</a><a href="#admin" id="navAdm" hidden>운영</a></nav>
 </div></header>
 
 <style>
@@ -139,7 +140,10 @@ button{cursor:pointer}
 .frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
 .frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 18px 0}
 #treeSec{background:linear-gradient(180deg,#2B604B 0%,var(--deep) 100%)}
-.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:center}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.treecol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.treecap{font-family:'Jua',sans-serif;font-size:clamp(20px,2.2vw,26px);color:var(--gold2);text-align:center;margin:0}
+.treecol .legend{text-align:center;max-width:30em;margin-top:-9%}
 .stage{position:relative;width:100%;max-width:min(480px,60vh);margin:0 auto;aspect-ratio:720/1070;touch-action:manipulation;background:radial-gradient(60% 7% at 50% 85.5%,#F3E9D8 0 60%,transparent 62%)}
 .treeimg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .stage.placing{cursor:crosshair}
@@ -156,33 +160,54 @@ button{cursor:pointer}
 .gift img{display:block;width:100%;height:auto}
 .gift:hover{transform:translate(-50%,-104%)}
 .more{position:absolute;right:2%;bottom:1%;font-size:13px;color:var(--soft);z-index:2}
-.side{display:flex;flex-direction:column;gap:18px}
+.side{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.side .tag{font-size:14px}
+.side h2{font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin:0}
+.svc{display:flex;flex-direction:column;gap:10px;width:100%}
+.svc div{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 18px}
+.svc b{display:block;color:var(--gold2);font-size:16px;margin-bottom:2px}
+.svc p{color:var(--soft);font-size:14.5px;margin:0}
+.due{margin:0;font-size:15px;color:var(--cream)}
+.due b{color:var(--gold2);margin-right:4px}
+.due a{color:var(--cream);text-underline-offset:3px}
+.btn.big{min-height:54px;padding:12px 28px;font-size:17px}
+.side .stats{width:100%}
 .side h2{text-align:left}
 .side .sub{text-align:left;margin:0}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{border:1px solid var(--rule);border-radius:14px;padding:14px 12px;text-align:center;background:var(--panel)}
-.stat b{display:block;font-weight:800;font-size:32px;line-height:1.1;color:var(--gold2)}
+.stat{border:1px solid var(--rule);border-radius:14px;padding:10px 12px;text-align:center;background:var(--panel)}
+.stat b{display:block;font-weight:800;font-size:26px;line-height:1.1;color:var(--gold2)}
 .stat span{font-size:13px;color:var(--soft)}
 .side .acts{justify-content:flex-start;margin-top:0}
 .legend{font-size:13.5px;color:var(--soft)}
-@media (max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.side{text-align:center}.side h2,.side .sub{text-align:center}.side .acts{justify-content:center}}
+@media (max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.side{align-items:stretch}.side .tag{align-self:flex-start}.side .acts .btn{flex:1 1 100%}}
 </style>
 <section class="band sec" id="treeSec"><div class="wrap tgrid">
+  <div class="treecol">
+  <p class="treecap">아이디어를 오너먼트로 달아 주세요!</p>
   <div class="stage" id="stage">
     <p class="place-tip" id="placeTip">트리에서 달 곳을 눌러 주세요</p>
     <img class="treeimg" src="tree.webp" alt="아이디어 오너먼트를 다는 크리스마스 트리" width="720" height="955">
     <div id="layer"></div>
   </div>
+  <p class="legend">마감 전에는 남의 오너먼트 내용이 잠겨 있어요 · 선물 상자를 누르면 카드를 읽을 수 있어요 · 밝은 테두리 = 내 오너먼트</p>
+  </div>
   <div class="side">
-    <h2>아이디어를 오너먼트로 달아 주세요!</h2>
-    <p class="sub">마감 전에는 남의 오너먼트 내용이 잠겨 있어요. 마감 후 트리를 열면 모두가 볼 수 있어요. 선물 상자를 누르면 카드를 읽을 수 있어요.</p>
+    <span class="tag open">과제 안내</span>
+    <h2>코치의 콘텐츠를 AI의 소스로,<br>시청자에게는 맞춤 코칭으로</h2>
+    <p class="sub">방송을 보고 끝나는 게 아니라, 시청자가 쓰는 AI 안에서 실제로 도움이 되는 답을 주는 라이프스타일 코칭. 믿을 수 있는 코치의 콘텐츠가 출발점입니다.</p>
+    <div class="svc">
+      <div><b>주요 서비스 ① AI로 전달하는 리포트</b><p>코치가 만든 분야별 월간 리포트(라플 먼슬리)를 시청자의 AI에 연결. 같은 리포트라도 각자의 AI가 필요한 부분만 골라 맞춤 답을 만듭니다.</p></div>
+      <div><b>주요 서비스 ② 라이프 코칭 플랫폼</b><p>AI 답보다 더 필요하면 분야별 코치를 골라 질문, 상담, 만남까지. 일정과 연락은 라플위클리가 대신 연결합니다.</p></div>
+      <div><b>기타 · 무엇이든 좋아요</b><p>두 서비스 밖의 아이디어도 환영해요. 작은 한 조각이어도 충분합니다.</p></div>
+    </div>
+    <p class="due"><b>접수 마감</b> 12월 18일(금) 18:00 · <a href="#notice">주제와 고려할 점 보기 ↓</a></p>
+    <div class="acts"><button class="btn b-gold big" type="button" onclick="document.getElementById('bIdea').click()">과제 제출하기</button><button class="btn b-beige big" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
     <div class="stats">
       <div class="stat"><b id="sOrn">0</b><span>달린 아이디어</span></div>
       <div class="stat"><b id="sPpl">0</b><span>참가자</span></div>
       <div class="stat"><b id="sMsg">0</b><span>선물&amp;카드</span></div>
     </div>
-    <div class="acts"><button class="btn b-gold" type="button" onclick="document.getElementById('bIdea').click()">아이디어 제출하기</button><button class="btn b-beige" id="bMsg2" type="button">선물&amp;카드 보내기</button></div>
-    <p class="legend">밝은 테두리 = 내 오너먼트</p>
   </div>
 </div></section>
 
@@ -246,16 +271,7 @@ button{cursor:pointer}
 @media (max-width:860px){.fmt,.row3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band sec" id="notice"><div class="wrap">
-  <h2>과제 안내</h2>
-  <div class="frame goal">
-    <h3>코치의 콘텐츠를 AI의 소스로, 시청자에게는 맞춤 코칭으로</h3>
-    <p>방송을 보고 끝나는 게 아니라, 시청자가 쓰는 AI 안에서 실제로 도움이 되는 답을 주는 라이프스타일 코칭. 믿을 수 있는 코치의 콘텐츠가 출발점입니다.</p>
-    <div class="fmt">
-      <div><b>주요 서비스 ① AI로 전달하는 리포트</b><p>코치가 만든 분야별 월간 리포트(라플 먼슬리)를 시청자의 AI에 연결. 같은 리포트라도 각자의 AI가 필요한 부분만 골라 맞춤 답을 만듭니다.</p></div>
-      <div><b>주요 서비스 ② 라이프 코칭 플랫폼</b><p>AI 답보다 더 필요하면 분야별 코치를 골라 질문, 상담, 만남까지. 일정과 연락은 라플위클리가 대신 연결합니다.</p></div>
-      <div><b>기타 · 무엇이든 좋아요</b><p>두 서비스 밖의 아이디어도 환영해요. 작은 한 조각이어도 충분합니다.</p></div>
-    </div>
-  </div>
+  <h2>주제 · 참가 안내</h2>
   <div class="topics">
     <div class="topics-h"><h3>이런 주제로 아이디어를 모아요</h3><p>어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p></div>
     <div class="topicgrid">
