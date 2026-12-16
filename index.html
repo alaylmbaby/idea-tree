@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>라플 아이디어 트리</title>
 <meta name="description" content="라이프스타일 코칭 플랫폼 아이디어 해커톤을 위한 크리스마스 페이지. 깊은 초록 바탕에 금빛 장식과 눈 쌓인 마을 장면이 있고, 참가자가 닉네임으로 아이디어를 자유 형식으로 쓰고 자료 링크를 붙여 트리에 오너먼트로 달고, 트리 아래에 연말 선물과 카드를 놓는다. 마감 후에 모든 아이디어가 공개되고, 운영진은 목록을 내려받는다. 사내 해커톤, 아이디어 공모, 연말 롤링페이퍼와 비슷하다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="preload" href="fonts/jua-korean.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:dark;--ground:#1B2B26;--ground2:#22362F;--deep:#121816;--panel:#18211E;--panel2:#1F2A26;--gold:#D9A85B;--gold2:#EBCB8B;--red:#C0393B;--green:#2F6B57;--beige:#E3B27A;--cream:#F3E9D8;--ink:#F3E9D8;--soft:#B9B4A6;--rule:#3A4A43;--bg:#121816;--card:#18211E;--blue:#EBCB8B;--pine:#2F6B57;--night:#121816}
+@font-face{font-family:'Jua';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jua-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:'Jua';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jua-korean.woff2) format('woff2');unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF00-FFEF}
+@font-face{font-family:'SUIT Variable';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/SUIT-Variable.woff2) format('woff2-variations'),url(fonts/SUIT-Variable.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:dark;--ground:#2E6550;--ground2:#377259;--deep:#265A46;--panel:#1E4838;--panel2:#285643;--gold:#D9A85B;--gold2:#EBCB8B;--red:#C0393B;--green:#3F8C6F;--beige:#E3B27A;--cream:#F3E9D8;--ink:#F3E9D8;--soft:#D3DDD2;--rule:#4F826B;--bg:#265A46;--card:#1E4838;--blue:#EBCB8B;--pine:#3F8C6F;--night:#265A46}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--deep);color:var(--ink);font:16px/1.65 'SUIT Variable','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -30,7 +34,7 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:30;background:rgba(18,24,22,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,168,91,.18)}
+.top{position:sticky;top:0;z-index:30;background:rgba(30,72,56,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,168,91,.18)}
 .top .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
 .brand{flex:none;font-weight:800;color:var(--gold2);font-size:17px;display:flex;align-items:center;gap:8px}
 .brand svg{width:22px;height:22px}
@@ -51,7 +55,7 @@ button{cursor:pointer}
 </div></header>
 
 <style>
-.hero{background:radial-gradient(120% 80% at 50% 0%,#2A4239 0%,var(--ground) 45%,#16221E 100%);position:relative;overflow:hidden;text-align:center;padding-bottom:0}
+.hero{background:radial-gradient(120% 80% at 50% 0%,#4A8A6E 0%,var(--ground) 45%,#265A46 100%);position:relative;overflow:hidden;text-align:center;padding-bottom:0}
 .hero .copy{position:relative;z-index:2;max-width:760px;margin:0 auto}
 .kick{color:var(--gold);font-size:14.5px;font-weight:600;letter-spacing:.5px}
 .orn-div{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 0;color:var(--gold)}
@@ -106,7 +110,7 @@ button{cursor:pointer}
         <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#3B7A62"/><stop offset="1" stop-color="#1F4D3F"/></linearGradient>
         <linearGradient id="hw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset="1" stop-color="#F0A848"/></linearGradient>
       </defs>
-      <g opacity=".35" fill="#1F3A31"><path d="M80 300 L150 120 L220 300Z"/><path d="M420 300 L480 140 L540 300Z"/><path d="M900 300 L970 110 L1040 300Z"/><path d="M1240 300 L1300 150 L1360 300Z"/></g>
+      <g opacity=".35" fill="#2A5E49"><path d="M80 300 L150 120 L220 300Z"/><path d="M420 300 L480 140 L540 300Z"/><path d="M900 300 L970 110 L1040 300Z"/><path d="M1240 300 L1300 150 L1360 300Z"/></g>
       <g id="trees"></g>
       <g transform="translate(360 168)">
         <path d="M0 70 L80 0 L160 70Z" fill="#C0393B"/><path d="M-8 74 Q80 -10 168 74 Q160 84 150 74 Q80 14 10 74 Q0 84 -8 74Z" fill="#F7F1E6"/>
@@ -134,9 +138,9 @@ button{cursor:pointer}
 .frame::before,.frame::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold)}
 .frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
 .frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 18px 0}
-#treeSec{background:linear-gradient(180deg,#16221E 0%,var(--deep) 100%)}
+#treeSec{background:linear-gradient(180deg,#2B604B 0%,var(--deep) 100%)}
 .tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:center}
-.stage{position:relative;width:100%;max-width:min(480px,60vh);margin:0 auto;aspect-ratio:720/1070;touch-action:manipulation;background:radial-gradient(58% 7% at 50% 92%,#F3E9D8 0 60%,transparent 62%)}
+.stage{position:relative;width:100%;max-width:min(480px,60vh);margin:0 auto;aspect-ratio:720/1070;touch-action:manipulation;background:radial-gradient(60% 7% at 50% 85.5%,#F3E9D8 0 60%,transparent 62%)}
 .treeimg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
 .stage.placing{cursor:crosshair}
 .stage.placing .treeimg{filter:drop-shadow(0 0 18px rgba(235,203,139,.7))}
@@ -194,7 +198,7 @@ button{cursor:pointer}
 .topics{margin-top:22px}
 .topics-h h3{font-size:24px;font-weight:800;color:var(--gold2)}
 .topics-h p{color:var(--soft);font-size:15px;margin-top:2px}
-.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.topicgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
 .topic{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .topic .n{font-family:'Jua',sans-serif;font-size:15px;color:var(--gold)}
 .topic h4{margin:0;font-size:18px;font-weight:800;color:var(--cream);line-height:1.35}
@@ -210,8 +214,8 @@ button{cursor:pointer}
 .go-refs b{color:var(--gold2);font-size:17px}
 .go-refs p{color:var(--soft);font-size:15px}
 .go-refs a{align-self:flex-start;color:#2A1C10;background:var(--gold2);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;text-decoration:none}
-@media (max-width:860px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.consider{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.tgrid,.consider ol{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.consider{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.topicgrid,.consider ol{grid-template-columns:minmax(0,1fr)}}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px}
 .panel h3{font-size:19px;font-weight:800}
@@ -254,7 +258,7 @@ button{cursor:pointer}
   </div>
   <div class="topics">
     <div class="topics-h"><h3>이런 주제로 아이디어를 모아요</h3><p>어느 팀이든 어느 주제든 자유롭게 내 주세요. 한 아이디어가 여러 주제에 걸쳐도 괜찮아요.</p></div>
-    <div class="tgrid">
+    <div class="topicgrid">
       <div class="topic"><span class="n">주제 1</span><h4>분야와 코치</h4><p>시청자의 어떤 생활 고민을, 어떤 코치가 풀어 줄까요?</p><div class="eg"><b>예</b>다룰 카테고리, 코치 섭외·발굴, 채널 반응이 좋았던 주제</div></div>
       <div class="topic"><span class="n">주제 2</span><h4>리포트 제작과 편성</h4><p>매달 무엇을 담고, 어떤 주기와 방식으로 만들까요?</p><div class="eg"><b>예</b>방송·영상을 리포트로 바꾸는 법, 월간 편성, 운영 흐름</div></div>
       <div class="topic"><span class="n">주제 3</span><h4>시청자 경험</h4><p>AI로 답을 받고 코치를 만나기까지, 시청자는 무엇을 겪을까요?</p><div class="eg"><b>예</b>질문하는 방식, 화면과 기능, 코치 연결 과정</div></div>
@@ -356,7 +360,7 @@ button{cursor:pointer}
 </div></section>
 
 <style>
-#admin{background:#0E1311}
+#admin{background:#1D4536}
 .adm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 .adm label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
 .adm input{width:100%;min-height:44px;font-size:16px;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--deep)}
@@ -397,7 +401,7 @@ td.w{min-width:240px;white-space:pre-wrap}
 </div></section>
 
 <style>
-footer{background:#0B0F0D;color:var(--soft);font-size:14px;border-top:1px solid rgba(217,168,91,.2)}
+footer{background:#183B2E;color:var(--soft);font-size:14px;border-top:1px solid rgba(217,168,91,.2)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 <footer class="band" style="padding-block:28px"><div class="wrap"><span class="serif" style="color:var(--gold2)">라플위클리 · 라이프스타일 코칭 플랫폼 아이디어 해커톤</span><span>접수 12월 18일 18:00까지 · 공유·발표 추후 공지</span></div></footer>

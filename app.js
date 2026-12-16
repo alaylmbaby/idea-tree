@@ -179,7 +179,7 @@ function renderTree() {
   for (const o of S.orns) { if (typeof o.x !== 'number') continue; const c = ORNC[(o.color | 0) % ORNC.length];
     h += `<button class="orn${o.mine ? ' mine' : ''}" type="button" style="left:${o.x * 100}%;top:${o.y * 100}%;--c:${c}" data-o="${esc(o.id)}" aria-label="아이디어 · ${esc(o.nick || '익명')}"><span></span></button>`; }
   const show = S.cards.slice(0, 30);
-  const pos = show.map(m => { const hh = hash(m.id); return { m, x: 7 + ((hh % 1000) / 1000) * 86, y: 91.5 + (((hh >> 10) % 1000) / 1000) * 6.5 }; }).sort((a, b) => a.y - b.y);
+  const pos = show.map(m => { const hh = hash(m.id); return { m, x: 7 + ((hh % 1000) / 1000) * 86, y: 84 + (((hh >> 10) % 1000) / 1000) * 5 }; }).sort((a, b) => a.y - b.y);
   for (const { m, x, y } of pos) h += `<button class="gift" type="button" style="left:${x}%;top:${y}%" data-g="${esc(m.id)}" aria-label="${esc(m.to_name || '모두')}에게 보낸 선물"><img src="gifts/g${((m.gift | 0) % NG) + 1}.webp" alt=""></button>`;
   if (S.cards.length > show.length) h += `<span class="more">+${S.cards.length - show.length}</span>`;
   L.innerHTML = h;
