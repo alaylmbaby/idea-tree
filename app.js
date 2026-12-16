@@ -399,6 +399,9 @@ $('#navSubmit').addEventListener('click', e => { e.preventDefault(); $('#bIdea')
   dd.querySelectorAll('.ddmenu a').forEach(a => a.addEventListener('click', () => { dd.classList.remove('open'); dd.classList.add('nohover'); bt.setAttribute('aria-expanded', 'false'); }));
   dd.addEventListener('mouseleave', () => dd.classList.remove('nohover'));
   document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); } }); }
+// 새 버전이 배포되면 열려 있는 화면을 자동으로 새로 고침 (글 쓰는 중에는 기다림)
+setInterval(async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json();
+  if (window.SITE_V && j.v && j.v !== window.SITE_V && !mod.classList.contains('on') && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '') && !S.placing) location.reload(); } catch (_) {} }, 60000);
 function renderAll() { renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderQna(); renderAdmin(); renderDl(); }
 
 /* ---------- boot ---------- */
