@@ -103,17 +103,26 @@ $$;
 -- 가입하면 프로필을 자동으로 만든다 (실명, 닉네임은 가입 화면에서 받은 값)
 -- 루돌프 캐릭터: 가입할 때 1~20번 중 아직 아무도 안 가진 번호를 무작위로 배정 (바꿀 수 없음)
 alter table public.profiles add column if not exists avatar int;
-create or replace function public.pick_avatar() returns int
+drop function if exists public.pick_avatar();
+create or replace function public.pick_avatar(p_want int default null) returns int
 language plpgsql volatile security definer set search_path = public as $$
 declare n int;
 begin
   perform pg_advisory_xact_lock(424242);
+  if p_want between 1 and 20 and not exists (select 1 from profiles where avatar = p_want) then return p_want; end if;
   select g into n from generate_series(1, 20) g
    where g not in (select avatar from profiles where avatar is not null)
    order by random() limit 1;
   return coalesce(n, 1 + floor(random() * 20)::int);
 end $$;
-revoke all on function public.pick_avatar() from public, anon, authenticated;
+revoke all on function public.pick_avatar(int) from public, anon, authenticated;
+-- 회원가입 화면 미리보기용: 아직 아무도 안 가진 캐릭터 하나를 무작위로 보여 준다 (가입할 때 이 번호로 배정 시도)
+create or replace function public.preview_avatar() returns int
+language sql volatile security definer set search_path = public as $$
+  select coalesce((select g from generate_series(1, 20) g
+                    where g not in (select avatar from profiles where avatar is not null)
+                    order by random() limit 1), 1 + floor(random() * 20)::int)
+$$;
 do $$
 declare r record;
 begin
@@ -129,7 +138,7 @@ begin
   values (new.id,
           coalesce(nullif(new.raw_user_meta_data->>'real_name', ''), split_part(new.email, '@', 1)),
           '루돌프' || nextval('public.nick_seq'),
-          public.pick_avatar());
+          public.pick_avatar(case when (new.raw_user_meta_data->>'avatar') ~ '^[0-9]{1,2}$' then (new.raw_user_meta_data->>'avatar')::int end));
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;

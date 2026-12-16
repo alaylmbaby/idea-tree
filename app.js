@@ -20,7 +20,7 @@ const S = { sb: null, user: null, me: null, admin: false, cfg: { deadline: DEF_D
 /* ---------- small ui helpers ---------- */
 function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2800); }
 const mod = $('#mod'), sheet = $('#sheet');
-function openM(html) { sheet.innerHTML = html; mod.classList.add('on'); const f = sheet.querySelector('input,textarea,button'); f && f.focus(); }
+function openM(html) { sheet.innerHTML = html; mod.classList.add('on'); const f = sheet.querySelector('input:not([type=file]),textarea') || sheet.querySelector('button'); f && f.focus(); }
 function closeM() { mod.classList.remove('on'); sheet.innerHTML = ''; }
 mod.addEventListener('click', e => { if (e.target === mod) closeM(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (mod.classList.contains('on')) closeM(); else if (S.placing) stopPlace(); } });
@@ -92,7 +92,7 @@ function nameEmail(name) { const hex = [...enc.encode(name.normalize('NFC'))].ma
 function loginForm(then, mode) {
   mode = mode || 'in';
   openM(`<div class="authtabs" role="tablist"><button type="button" role="tab" data-mode="in" aria-selected="${mode === 'in'}">로그인</button><button type="button" role="tab" data-mode="up" aria-selected="${mode === 'up'}">회원가입</button></div>
-  ${mode === 'up' ? '<h3 class="welcome" id="wNick">환영합니다!</h3>' : ''}<p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '닉네임은 가입 순서대로 자동으로 정해져요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
+  ${mode === 'up' ? '<div class="welcome-row"><img class="av wl" id="wAv" alt="" hidden><h3 class="welcome" id="wNick">환영합니다!</h3></div>' : ''}<p class="hint">${mode === 'in' ? '실명과 비밀번호로 로그인하세요. 한 번 로그인하면 이 기기에서는 계속 유지돼요.' : '닉네임은 가입 순서대로 자동으로 정해져요. 화면에는 실명 대신 닉네임만 보여요.'}</p>
   <form id="lf"><div class="f"><label for="lName">실명</label><input id="lName" maxlength="20" required autocomplete="username" placeholder="예: 홍길동">${mode === 'up' ? '<p class="fhint">동명이인이 있다면 이름 뒤에 숫자를 붙여 주세요. 예: 이혜진2<br>로그인할 때도 같은 이름을 써요.</p>' : ''}</div>
   <div class="f"><label for="lPw">비밀번호 <small>6자 이상</small></label><input id="lPw" type="password" minlength="6" required autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}"></div>
   ${mode === 'up' ? `<div class="f"><label for="lPw2">비밀번호 확인</label><input id="lPw2" type="password" minlength="6" required autocomplete="new-password"></div>
@@ -100,7 +100,11 @@ function loginForm(then, mode) {
   <p class="err" id="lErr"></p><div class="foot"><button class="sm" type="button" data-close>취소</button><button class="btn b-gold" type="submit">${mode === 'in' ? '로그인' : '회원가입'}</button></div>
   ${mode === 'in' ? '<p class="note">비밀번호를 잊으셨으면 운영진에게 말해 주세요.</p>' : ''}</form>`);
   sheet.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => loginForm(then, b.dataset.mode)));
-  if (mode === 'up' && S.sb) S.sb.rpc('next_nick').then(({ data }) => { const h = sheet.querySelector('#wNick'); if (h && data) h.textContent = `환영합니다! 당신은 ${data}입니다!`; });
+  let wantAv = null;
+  if (mode === 'up' && S.sb) {
+    S.sb.rpc('next_nick').then(({ data }) => { const h = sheet.querySelector('#wNick'); if (h && data) h.textContent = `환영합니다! 당신은 ${data}입니다!`; });
+    S.sb.rpc('preview_avatar').then(({ data }) => { const im = sheet.querySelector('#wAv'); if (im && data >= 1 && data <= 20) { wantAv = data; im.src = `chars/c${data}.webp`; im.hidden = false; } });
+  }
   sheet.querySelector('#lf').addEventListener('submit', async e => {
     e.preventDefault(); const er = sheet.querySelector('#lErr'); const btn = sheet.querySelector('[type=submit]');
     const name = sheet.querySelector('#lName').value.trim().replace(/\s+/g, ''), pw = sheet.querySelector('#lPw').value;
@@ -113,7 +117,7 @@ function loginForm(then, mode) {
         if (error) { er.textContent = /invalid/i.test(error.message) ? '실명이나 비밀번호가 맞지 않아요. 처음이면 ‘회원가입’을 눌러 주세요' : errMsg(error); btn.disabled = false; return; }
       } else {
         if (pw !== sheet.querySelector('#lPw2').value) { er.textContent = '비밀번호 확인이 달라요'; btn.disabled = false; return; }
-        const { data, error } = await S.sb.auth.signUp({ email: nameEmail(name), password: pw, options: { data: { real_name: name } } });
+        const { data, error } = await S.sb.auth.signUp({ email: nameEmail(name), password: pw, options: { data: wantAv ? { real_name: name, avatar: String(wantAv) } : { real_name: name } } });
         if (error) { er.textContent = /registered|exists/i.test(error.message) ? '이미 가입된 이름이에요. 내 계정이면 로그인해 주세요. 동명이인이면 이름 뒤에 숫자를 붙여 가입해 주세요 (예: 이혜진2)' : errMsg(error); btn.disabled = false; return; }
         if (!data.session) { er.textContent = '가입은 됐지만 바로 로그인되지 않았어요. 운영진에게 이메일 확인 설정을 꺼 달라고 해 주세요'; btn.disabled = false; return; }
       }
@@ -127,7 +131,7 @@ async function loadMe() {
   const { data: { session } } = await S.sb.auth.getSession();
   S.user = session?.user || null; S.me = null; S.admin = false;
   if (!S.user) return;
-  const { data } = await S.sb.from('profiles').select('real_name,nick').eq('id', S.user.id).maybeSingle();
+  const { data } = await S.sb.from('profiles').select('real_name,nick,avatar').eq('id', S.user.id).maybeSingle();
   S.me = data || { real_name: S.user.user_metadata?.real_name || '', nick: S.user.user_metadata?.nick || '' };
   const { data: adm } = await S.sb.rpc('is_admin'); S.admin = !!adm;
 }
@@ -144,7 +148,7 @@ function renderAcct() {
   const a = $('#acct'), me = $('#me');
   if (!S.sb) { a.innerHTML = ''; me.textContent = '사이트 설정(config.js)을 채워야 동작해요.'; return; }
   if (!S.user) { a.innerHTML = '<button class="sm" type="button" id="bLogin">로그인</button><button class="sm hi" type="button" id="bJoin">회원가입</button>'; me.innerHTML = '실명과 비밀번호로 로그인하면 아이디어를 낼 수 있어요.'; return; }
-  a.innerHTML = `<span class="who">${esc(S.me?.nick || '')}</span><button class="sm" type="button" id="bOut">로그아웃</button>`;
+  a.innerHTML = `<span class="who">${avImg(S.me?.avatar, 'hd')}${esc(S.me?.nick || '')}</span><button class="sm" type="button" id="bOut">로그아웃</button>`;
   me.innerHTML = `${esc(S.me?.real_name || '')}님 · 닉네임 ${esc(S.me?.nick || '')}`;
 }
 document.addEventListener('click', async e => {
@@ -215,7 +219,7 @@ function showOrn(id) {
 function bindView() { fillThumbs(sheet); sheet.querySelector('[data-move]')?.addEventListener('click', e => { closeM(); startPlace(e.currentTarget.dataset.move); }); sheet.querySelector('[data-edit]')?.addEventListener('click', e => ideaForm(e.currentTarget.dataset.edit)); }
 function showGift(id) {
   const m = S.cards.find(x => x.id === id); if (!m) return;
-  openM(`<div class="view" style="text-align:center"><img src="gifts/g${((m.gift | 0) % NG) + 1}.webp" alt="" style="width:96px;height:auto;margin:0 auto 6px;display:block"><p class="meta">To.</p><h3>${esc(m.to_name || '모두에게')}</h3><p style="margin-top:14px;white-space:pre-wrap;font-size:17px;text-align:left">${esc(m.body)}</p><p class="meta" style="margin-top:14px;text-align:right">From. ${esc(m.from_name || '익명')}</p><div class="foot"><button class="btn b-pine" type="button" data-close>닫기</button></div></div>`);
+  openM(`<div class="view" style="text-align:center"><img src="gifts/g${((m.gift | 0) % NG) + 1}.webp" alt="" style="width:96px;height:auto;margin:0 auto 6px;display:block"><p class="meta">To.</p><h3>${esc(m.to_name || '모두에게')}</h3><p style="margin-top:14px;white-space:pre-wrap;font-size:17px;text-align:left">${esc(m.body)}</p><p class="meta" style="margin-top:14px;text-align:right">From. ${avImg(m.from_avatar, 'fr')}${esc(m.from_name || '익명')}</p><div class="foot"><button class="btn b-pine" type="button" data-close>닫기</button></div></div>`);
 }
 
 /* ---------- idea form ---------- */
@@ -273,7 +277,7 @@ $('#bMsg').addEventListener('click', msgForm); $('#bMsg2').addEventListener('cli
 /* ---------- lists ---------- */
 function renderMine() {
   const L = $('#mineList'), I = $('#myInfo');
-  I.innerHTML = S.user ? `<div class="myinfo"><div><span>실명</span><b>${esc(S.me?.real_name || '')}</b></div><div><span>닉네임</span><b>${esc(S.me?.nick || '')}</b><small>자동 배정 · 변경 불가</small></div><div class="ctl"><button class="sm" type="button" id="bPw">비밀번호 바꾸기</button><button class="sm" type="button" id="bOut">로그아웃</button></div></div>` : '';
+  I.innerHTML = S.user ? `<div class="myinfo"><div><span>실명</span><b>${esc(S.me?.real_name || '')}</b></div><div class="mychar">${avImg(S.me?.avatar, 'my')}<div><span>닉네임</span><b>${esc(S.me?.nick || '')}</b><small>자동 배정 · 변경 불가</small></div></div><div class="ctl"><button class="sm" type="button" id="bPw">비밀번호 바꾸기</button><button class="sm" type="button" id="bOut">로그아웃</button></div></div>` : '';
   if (!S.user) { L.innerHTML = '<div class="empty">로그인하면 내 정보와 내가 낸 아이디어를 볼 수 있어요.<br><button class="btn b-gold" type="button" id="bLogin">로그인</button></div>'; return; }
   if (!S.myIdeas.length) { L.innerHTML = '<div class="empty">아직 낸 아이디어가 없어요.<br><button class="btn b-gold" type="button" data-new2>과제 제출하기</button></div>'; return; }
   L.innerHTML = '<div class="list">' + S.myIdeas.map(it => `<div class="item" style="--c:${ORNC[(it.color | 0) % ORNC.length]}"><div class="dot"></div><div><h3>${esc(it.title)}</h3><p class="meta">${typeof it.x === 'number' ? '트리에 달림' : '아직 트리에 안 달림'} · ${fmtTime(it.created_at)}</p><p class="body">${esc(it.body)}</p>${fileHtml(it.files)}${attHtml(it.links)}</div><div class="ctl">${closed() && !S.admin ? '' : `<button class="sm" type="button" data-pl="${esc(it.id)}">${typeof it.x === 'number' ? '위치 옮기기' : '트리에 달기'}</button><button class="sm" type="button" data-ed="${esc(it.id)}">고치기</button>`}</div></div>`).join('') + '</div>';
@@ -284,7 +288,7 @@ function renderMsgs() {
   const L = $('#msgList');
   if (!S.user) { L.innerHTML = '<div class="empty">로그인하면 트리 아래 놓인 카드를 읽을 수 있어요.</div>'; return; }
   if (!S.cards.length) { L.innerHTML = '<div class="empty">아직 놓인 선물이 없어요. 첫 선물을 놓아 주세요.</div>'; return; }
-  L.innerHTML = '<div class="mgrid">' + S.cards.map(m => { const c = CARDC[hash(m.id) % CARDC.length]; const can = m.mine || S.admin; return `<div class="card" style="--c:${c}"><img class="gi" src="gifts/g${((m.gift | 0) % NG) + 1}.webp" alt=""><p class="to">To. ${esc(m.to_name || '모두에게')}</p><p class="tx">${esc(m.body)}</p><p class="fr"><span>From. ${esc(m.from_name || '익명')}</span>${can ? `<button type="button" data-dm="${esc(m.id)}">지우기</button>` : ''}</p></div>`; }).join('') + '</div>';
+  L.innerHTML = '<div class="mgrid">' + S.cards.map(m => { const c = CARDC[hash(m.id) % CARDC.length]; const can = m.mine || S.admin; return `<div class="card" style="--c:${c}"><img class="gi" src="gifts/g${((m.gift | 0) % NG) + 1}.webp" alt=""><p class="to">To. ${esc(m.to_name || '모두에게')}</p><p class="tx">${esc(m.body)}</p><p class="fr"><span>From. ${avImg(m.from_avatar, 'fr')}${esc(m.from_name || '익명')}</span>${can ? `<button type="button" data-dm="${esc(m.id)}">지우기</button>` : ''}</p></div>`; }).join('') + '</div>';
 }
 $('#msgList').addEventListener('click', async e => { const b = e.target.closest('[data-dm]'); if (!b) return; if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '정말 지울까요?'; return; }
   const { error } = await S.sb.from('cards').delete().eq('id', b.dataset.dm); if (error) { toast(errMsg(error)); return; } toast('지웠어요'); refresh(); });
@@ -364,6 +368,7 @@ $('#aUnpub').addEventListener('click', async () => { const b = $('#aUnpub'); if 
 /* ---------- render ---------- */
 function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
 const NS = 20;
+function avImg(n, cls) { n = +n; return n >= 1 && n <= 20 ? `<img class="av ${cls || ''}" src="chars/c${n}.webp" alt="">` : ''; }
 function sockOf(nick) { const m = /(\d+)$/.exec(nick || ''); const n = m ? +m[1] : hash(nick || 'x'); return `socks/s${((n - 1) % NS + NS) % NS + 1}.webp`; }
 function renderQna() {
   const L = $('#qnaList'), F = $('#qnaAsk');
@@ -374,8 +379,8 @@ function renderQna() {
   const drafts = {}; let focusQ = null, caret = 0;
   L.querySelectorAll('.aform').forEach(f => { const i = f.querySelector('input'); if (i.value) drafts[f.dataset.q] = i.value; if (document.activeElement === i) { focusQ = f.dataset.q; caret = i.selectionStart || i.value.length; } });
   const badge = st => st ? '<em>운영진</em>' : '';
-  L.innerHTML = '<div class="qgrid">' + S.qna.map(q => `<div class="qitem"><img class="qsock" src="${sockOf(q.nick)}" alt=""><div class="bubble"><div class="who"><span class="qtag">Q</span><b>${esc(q.nick || '익명')}</b>${badge(q.staff)}<span>· ${fmtTime(q.created_at)}</span>${q.mine || S.admin ? `<button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</div><p>${esc(q.body)}</p></div>
-    <div class="cmts">${(q.answers || []).map(a => `<div class="cmt"><img src="${sockOf(a.nick)}" alt=""><div class="cb"><span class="n"><b>${esc(a.nick || '익명')}</b>${badge(a.staff)}${a.mine || S.admin ? `<button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</span>${esc(a.body)}</div></div>`).join('')}
+  L.innerHTML = '<div class="qgrid">' + S.qna.map(q => `<div class="qitem"><img class="qsock" src="${sockOf(q.nick)}" alt=""><div class="bubble"><div class="who"><span class="qtag">Q</span>${avImg(q.avatar, 'qa')}<b>${esc(q.nick || '익명')}</b>${badge(q.staff)}<span>· ${fmtTime(q.created_at)}</span>${q.mine || S.admin ? `<button type="button" data-qd="${esc(q.id)}">지우기</button>` : ''}</div><p>${esc(q.body)}</p></div>
+    <div class="cmts">${(q.answers || []).map(a => `<div class="cmt"><img src="${sockOf(a.nick)}" alt=""><div class="cb"><span class="n">${avImg(a.avatar, 'qa')}<b>${esc(a.nick || '익명')}</b>${badge(a.staff)}${a.mine || S.admin ? `<button type="button" data-ad="${esc(a.id)}">지우기</button>` : ''}</span>${esc(a.body)}</div></div>`).join('')}
     ${S.user ? `<form class="cin aform" data-q="${esc(q.id)}"><img src="${sockOf(S.me?.nick)}" alt=""><input maxlength="2000" placeholder="댓글 달기" aria-label="댓글 달기"><button type="submit">등록</button></form>` : ''}</div></div>`).join('') + '</div>';
   L.querySelectorAll('.aform').forEach(f => { const i = f.querySelector('input'); if (drafts[f.dataset.q]) i.value = drafts[f.dataset.q]; if (f.dataset.q === focusQ) { i.focus(); try { i.setSelectionRange(caret, caret); } catch (_) {} } });
 }

@@ -47,7 +47,18 @@ button{cursor:pointer}
 .brand:hover img{transform:rotate(-6deg) scale(1.06)}
 .top nav{display:flex;gap:clamp(14px,2.2vw,26px);overflow-x:auto;margin-left:clamp(8px,2vw,24px);align-items:center}
 .acct{margin-left:auto;display:flex;align-items:center;gap:8px;order:3}
-.acct .who{color:var(--gold2);font-size:14px;font-weight:700}
+.acct .who{color:var(--gold2);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.av{display:inline-block;object-fit:contain;flex:none;vertical-align:middle}
+.av.hd{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.av.my{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.mychar{display:flex;align-items:center;gap:12px}
+.av.qa{width:24px;height:24px;margin-right:-2px}
+.av.fr{width:26px;height:26px;margin:0 3px 0 4px}
+.card .fr>span{display:inline-flex;align-items:center;white-space:nowrap}
+.welcome-row{display:flex;align-items:center;gap:12px;margin-top:6px}
+.welcome-row .welcome{margin:0}
+.av.wl{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.av.wl[hidden]{display:none}
 .acct .sm{min-height:36px;padding:4px 14px}
 @media (max-width:760px){.top .wrap{flex-wrap:wrap}.top nav{order:4;width:100%;margin-left:0;flex-wrap:wrap;row-gap:0}}
 .top nav a{flex:none;padding:10px 0;color:var(--soft);text-decoration:none;font-size:15px;font-weight:600;border-bottom:2px solid transparent}
@@ -188,7 +199,7 @@ button{cursor:pointer}
 .tlist b{display:block;font-size:17px;color:var(--cream);font-weight:800;line-height:1.4;margin-top:4px}
 .tlist ul{margin:4px 0 0;padding:0;list-style:none}
 .tlist ul li{position:relative;padding-left:18px}
-.tlist ul li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px),#C0393B;box-shadow:0 -3px 0 -2px #EBCB8B}
+.tlist ul li::before{content:"★";position:absolute;left:1px;top:0;color:#EBCB8B;font-size:11px;line-height:inherit}
 .tlist ul li{color:var(--soft);font-size:14.5px;line-height:1.55}
 .myinfo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:18px;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:18px 22px}
 .myinfo span{display:block;font-size:13px;color:var(--soft)}
@@ -559,9 +570,9 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script src="config.js?v=12161723"></script>
+<script src="config.js?v=12161730"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=12161723"></script>
-<script src="app.js?v=12161723"></script>
+<script src="mask.js?v=12161730"></script>
+<script src="app.js?v=12161730"></script>
 </body>
 </html>
