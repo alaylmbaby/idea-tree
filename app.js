@@ -339,8 +339,23 @@ function refForm(editId) {
 $('#rAdd').addEventListener('click', () => refForm());
 
 /* ---------- admin ---------- */
+S.members = []; S.membersLoaded = false;
+async function loadMembers() {
+  const { data, error } = await S.sb.rpc('admin_members');
+  if (error) { $('#mRows').innerHTML = `<tr><td colspan="8">${/function|schema cache/i.test(error.message || '') ? '사이트 설정 업데이트(schema.sql 다시 실행)가 필요해요' : '불러오지 못했어요'}</td></tr>`; return; }
+  S.members = data || []; S.membersLoaded = true; renderMembers();
+}
+function renderMembers() {
+  const R = S.members, z = n => n ? `<b>${n}</b>` : '<span class="zero">0</span>';
+  $('#mCount').textContent = S.membersLoaded ? `${R.length}명` : '';
+  $('#mRows').innerHTML = R.length ? R.map((m, i) => `<tr><td>${i + 1}</td><td><span class="mn">${avImg(m.avatar, 'qa')}${esc(m.nick)}${m.staff ? '<em>운영진</em>' : ''}</span></td><td>${esc(m.real_name)}</td><td>${fmtTime(m.joined_at)}</td><td>${z(m.ideas)}</td><td>${z(m.placed)}</td><td>${z(m.cards)}</td><td>${z(m.qna)}</td></tr>`).join('') : `<tr><td colspan="8">${S.membersLoaded ? '아직 가입한 사람이 없어요' : '불러오는 중…'}</td></tr>`;
+}
+$('#mLoad').addEventListener('click', () => loadMembers());
+$('#mCsv').addEventListener('click', async () => { await loadMembers(); const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  save(`회원명부_${stamp()}.csv`, '\ufeff' + [['번호', '닉네임', '실명', '운영진', '가입 시각', '아이디어', '트리에 달림', '선물', 'Q&A'].map(q).join(','), ...S.members.map((m, i) => [i + 1, m.nick, m.real_name, m.staff ? 'O' : '', fmtTime(m.joined_at), m.ideas, m.placed, m.cards, m.qna].map(q).join(','))].join('\r\n'), 'text/csv;charset=utf-8'); });
 function renderAdmin() {
   $('#admin').hidden = !S.admin; $('#navAdm').hidden = !S.admin; if (!S.admin) return;
+  if (!S.mBusy) { S.mBusy = true; loadMembers().finally(() => { S.mBusy = false; }); }
   const np = new Set(S.orns.map(o => o.nick)).size;
   $('#aBars').innerHTML = [['참가자', np], ['트리 위 아이디어', S.orns.length], ['카드', S.cards.length]].map(([k, v]) => `<div class="bar"><span>${k}</span><span></span><b>${v}</b></div>`).join('');
   const k = KST(dlDate()); if (document.activeElement !== $('#aDl')) $('#aDl').value = `${k.getUTCFullYear()}-${pad(k.getUTCMonth() + 1)}-${pad(k.getUTCDate())}T${pad(k.getUTCHours())}:${pad(k.getUTCMinutes())}`;

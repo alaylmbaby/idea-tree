@@ -280,6 +280,20 @@ language sql stable security definer set search_path = public as $$
   order by i.created_at
 $$;
 
+-- 운영진용 회원 명부 (실명, 닉네임, 캐릭터, 가입 시각, 아이디어·트리·선물·Q&A 수)
+create or replace function public.admin_members()
+returns table (real_name text, nick text, avatar int, staff boolean, joined_at timestamptz, ideas int, placed int, cards int, qna int)
+language sql stable security definer set search_path = public as $$
+  select p.real_name, p.nick, p.avatar, exists (select 1 from admins a where a.user_id = p.id), p.created_at,
+         (select count(*) from ideas i where i.user_id = p.id)::int,
+         (select count(*) from ideas i where i.user_id = p.id and i.x is not null)::int,
+         (select count(*) from cards c where c.user_id = p.id)::int,
+         ((select count(*) from qna q where q.user_id = p.id) + (select count(*) from qna_answers qa where qa.user_id = p.id))::int
+  from profiles p
+  where is_admin()
+  order by p.created_at
+$$;
+
 create or replace function public.admin_cards()
 returns table (id uuid, to_name text, body text, gift int, anonymous boolean, nick text, created_at timestamptz)
 language sql stable security definer set search_path = public as $$

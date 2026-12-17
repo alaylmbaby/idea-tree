@@ -66,6 +66,13 @@ button{cursor:pointer}
 .av.qa{width:24px;height:24px;margin-right:-2px}
 .av.fr{width:26px;height:26px;margin:0 3px 0 4px}
 .card .fr>span{display:inline-flex;align-items:center;white-space:nowrap}
+.members{margin:18px 0 22px}
+.members .board-h h3{font-size:20px;color:var(--gold2)}
+.mcount{font-family:'SUIT Variable',sans-serif;font-size:14px;color:var(--cream);background:rgba(255,255,255,.1);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.mtbl td{vertical-align:middle;white-space:nowrap}
+.mtbl .mn{display:inline-flex;align-items:center;gap:8px}
+.mtbl .zero{color:var(--soft);opacity:.6}
+.mtbl em{font-style:normal;font-size:11px;font-weight:700;background:var(--red);color:#FFF4E8;border-radius:999px;padding:1px 6px;margin-left:4px}
 .welcome-row{display:flex;align-items:center;gap:12px;margin-top:6px}
 .welcome-row .welcome{margin:0}
 .av.wl{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
@@ -498,6 +505,10 @@ td.w{min-width:240px;white-space:pre-wrap}
       <div class="bars" id="aBars"></div>
     </div>
   </div>
+  <div class="members">
+    <div class="board-h"><div><h3>회원 명부 <span class="mcount" id="mCount"></span></h3><p>가입한 사람과 참여 현황이에요. 운영진에게만 보여요.</p></div><div class="acts" style="justify-content:flex-end"><button class="sm" id="mLoad" type="button">새로 불러오기</button><button class="sm" id="mCsv" type="button">명부 CSV</button></div></div>
+    <div class="tblw"><table class="mtbl"><thead><tr><th>#</th><th>캐릭터·닉네임</th><th>실명</th><th>가입</th><th>아이디어</th><th>트리에 달림</th><th>선물</th><th>Q&amp;A</th></tr></thead><tbody id="mRows"><tr><td colspan="8">불러오는 중…</td></tr></tbody></table></div>
+  </div>
   <div class="row acts" style="justify-content:flex-start"><button class="sm" id="aLoad" type="button">전체 아이디어 불러오기</button><button class="sm" id="aCsv" type="button">CSV 내려받기</button><button class="sm" id="aCopy" type="button">표 복사</button><button class="sm" id="aBak" type="button">전체 백업 내려받기</button><span class="note" id="aMsg"></span></div>
   <div class="tblw"><table><thead><tr><th>제목</th><th>닉네임</th><th>실명</th><th>아이디어</th><th>첨부</th></tr></thead><tbody id="aRows"><tr><td colspan="5">전체 아이디어 불러오기를 눌러 주세요.</td></tr></tbody></table></div>
 </div></section>
@@ -581,10 +592,10 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script>window.SITE_V="1216175046";</script>
-<script src="config.js?v=1216175046"></script>
+<script>window.SITE_V="1217162010";</script>
+<script src="config.js?v=1217162010"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=1216175046"></script>
-<script src="app.js?v=1216175046"></script>
+<script src="mask.js?v=1217162010"></script>
+<script src="app.js?v=1217162010"></script>
 </body>
 </html>
