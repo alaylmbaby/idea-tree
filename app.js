@@ -381,7 +381,7 @@ $('#aUnpub').addEventListener('click', async () => { const b = $('#aUnpub'); if 
   const { error } = await S.sb.from('config').update({ published: false }).eq('id', 1); if (error) toast(errMsg(error)); else { toast('공개를 거뒀어요'); refresh(); } });
 
 /* ---------- render ---------- */
-function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
+function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); document.querySelectorAll('.dlt').forEach(e => { e.textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); }); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
 const NS = 20;
 function avImg(n, cls) { n = +n; return n >= 1 && n <= 20 ? `<img class="av ${cls || ''}" src="chars/c${n}.webp?v=2" alt="">` : ''; }
 function sockOf(nick) { const m = /(\d+)$/.exec(nick || ''); const n = m ? +m[1] : hash(nick || 'x'); return `socks/s${((n - 1) % NS + NS) % NS + 1}.webp`; }
