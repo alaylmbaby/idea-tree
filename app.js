@@ -196,7 +196,7 @@ function renderTree() {
   $('#sOrn').textContent = nO; $('#sPpl').textContent = nP; $('#sMsg').textContent = nC;
 }
 $('#layer').addEventListener('click', e => { if (S.placing) return; const o = e.target.closest('.orn'), g = e.target.closest('.gift'); if (o) showOrn(o.dataset.o); else if (g) showGift(g.dataset.g); });
-function startPlace(id) { S.placing = id; $('#stage').classList.add('placing'); $('#treeSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('트리에서 달 곳을 눌러 주세요'); }
+function startPlace(id, fresh) { S.placing = id; $('#stage').classList.add('placing'); $('#treeSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast(fresh ? '트리에 달았어요! 다른 자리를 원하면 트리를 눌러 주세요' : '트리에서 달 곳을 눌러 주세요'); if (fresh) { const b = document.querySelector(`.orn[data-o="${CSS.escape(id)}"]`); b && b.classList.add('new'); } }
 function stopPlace() { S.placing = null; $('#stage').classList.remove('placing'); }
 $('#stage').addEventListener('click', async e => {
   if (!S.placing) return;
@@ -243,7 +243,7 @@ function ideaForm(editId) {
       if (raw.some(u => !safeUrl(u))) { er.textContent = '링크는 https:// 로 시작하는 주소만 넣을 수 있어요'; return; }
       const row = { title, body, links: raw.slice(0, 10).map(url => ({ url })), files: files.slice(0, 10), updated_at: new Date().toISOString() };
       if (it) { const { error } = await S.sb.from('ideas').update(row).eq('id', it.id); if (error) { er.textContent = errMsg(error); return; } closeM(); toast('저장했어요'); refresh(); }
-      else { const { data, error } = await S.sb.from('ideas').insert({ ...row, color: Math.floor(Math.random() * ORNC.length) }).select('id').single(); if (error) { er.textContent = errMsg(error); return; } closeM(); await refresh(); startPlace(data.id); }
+      else { const { data, error } = await S.sb.from('ideas').insert({ ...row, color: Math.floor(Math.random() * ORNC.length) }).select('id').single(); if (error) { er.textContent = errMsg(error); return; } closeM(); await refresh(); startPlace(data.id, true); }
     });
     const del = sheet.querySelector('#iDel');
     del && del.addEventListener('click', async () => { if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.textContent = '정말 지울까요?'; return; }

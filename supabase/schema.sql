@@ -228,6 +228,39 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- 트리 위 오너먼트: 위치와 닉네임만 (내용은 없음)
+-- 트리에 안 달린 아이디어는 자동으로 트리 위 빈자리에 단다 (위치는 나중에 본인이 옮길 수 있음)
+create or replace function public.auto_spot() returns real[]
+language plpgsql volatile security definer set search_path = public as $$
+declare pts real[] := array[array[0.486,0.214],array[0.542,0.214],array[0.431,0.251],array[0.486,0.251],array[0.542,0.251],array[0.486,0.288],array[0.542,0.288],array[0.431,0.325],array[0.486,0.325],array[0.542,0.325],array[0.597,0.325],array[0.375,0.363],array[0.431,0.363],array[0.486,0.363],array[0.542,0.363],array[0.597,0.363],array[0.375,0.4],array[0.431,0.4],array[0.486,0.4],array[0.542,0.4],array[0.597,0.4],array[0.375,0.437],array[0.431,0.437],array[0.486,0.437],array[0.542,0.437],array[0.597,0.437],array[0.653,0.437],array[0.319,0.474],array[0.375,0.474],array[0.431,0.474],array[0.486,0.474],array[0.542,0.474],array[0.597,0.474],array[0.653,0.474],array[0.319,0.511],array[0.375,0.511],array[0.431,0.511],array[0.486,0.511],array[0.542,0.511],array[0.597,0.511],array[0.653,0.511],array[0.264,0.549],array[0.319,0.549],array[0.375,0.549],array[0.431,0.549],array[0.486,0.549],array[0.542,0.549],array[0.597,0.549],array[0.653,0.549],array[0.708,0.549],array[0.319,0.586],array[0.375,0.586],array[0.431,0.586],array[0.486,0.586],array[0.542,0.586],array[0.597,0.586],array[0.653,0.586],array[0.708,0.586],array[0.264,0.623],array[0.319,0.623],array[0.375,0.623],array[0.431,0.623],array[0.486,0.623],array[0.542,0.623],array[0.597,0.623],array[0.653,0.623],array[0.708,0.623],array[0.764,0.623],array[0.208,0.66],array[0.264,0.66],array[0.319,0.66],array[0.375,0.66],array[0.431,0.66],array[0.486,0.66],array[0.542,0.66],array[0.597,0.66],array[0.653,0.66],array[0.708,0.66],array[0.764,0.66],array[0.819,0.66]]::real[]; i int; best real[]; cand real[]; d real;
+begin
+  for i in select g from generate_series(1, array_length(pts, 1)) g order by random() loop
+    cand := array[pts[i][1], pts[i][2]];
+    select min(sqrt(power(x - cand[1], 2) + power(y - cand[2], 2))) into d from ideas where x is not null;
+    if d is null or d > 0.06 then return cand; end if;
+    if best is null then best := cand; end if;
+  end loop;
+  return best;
+end $$;
+revoke all on function public.auto_spot() from public, anon, authenticated;
+
+create or replace function public.ideas_autoplace() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare sp real[];
+begin
+  if new.x is null or new.y is null then sp := public.auto_spot(); new.x := sp[1]; new.y := sp[2]; end if;
+  return new;
+end $$;
+drop trigger if exists ideas_autoplace on public.ideas;
+create trigger ideas_autoplace before insert or update on public.ideas for each row execute function public.ideas_autoplace();
+
+do $$
+declare r record;
+begin
+  for r in select id from public.ideas where x is null or y is null order by created_at loop
+    update public.ideas set x = null where id = r.id;  -- 트리거가 자리를 채움
+  end loop;
+end $$;
+
 create or replace function public.tree_ornaments()
 returns table (id uuid, x real, y real, color int, nick text, mine boolean)
 language sql stable security definer set search_path = public as $$
