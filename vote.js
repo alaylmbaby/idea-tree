@@ -71,15 +71,20 @@ function ballot(st) {
 function podium() {
   const R = S.results || [];
   if (!R.length) return '<div class="empty"><h2>아직 결과가 없어요</h2></div>';
-  const top = R.slice(0, 3), rest = R.slice(3).filter(r => r.votes > 0);
-  const pos = { p1: 1, p2: 2, p3: 3 };
-  const tie = r => R.filter(x => x.rnk === r.rnk).length > 1;
-  const slot = (r, cls) => r ? `<div class="pl ${cls}"><div class="who2">${cls === 'p1' ? '<span class="crown">👑</span>' : ''}${(+r.avatar >= 1 && +r.avatar <= 20) ? `<img class="ch" src="chars/c${+r.avatar}.webp?v=2" alt="">` : ''}<span class="nm">${esc(r.nick)}</span><span class="tt">${esc(r.title)}</span></div><div class="block"><span class="rk">${pos[cls]}</span><span class="vc">★ ${r.votes}표${tie(r) ? ` · 공동 ${r.rnk}위` : ''}</span></div></div>` : `<div class="pl ${cls}"></div>`;
+  const anyVotes = R.some(r => r.votes > 0);
+  let groups;
+  if (!anyVotes) groups = R.slice(0, 3).map(r => [r]);
+  else { const counts = [...new Set(R.filter(r => r.votes > 0).map(r => r.votes))].sort((a, b) => b - a).slice(0, 3); groups = counts.map(c => R.filter(r => r.votes === c)); }
+  const used = new Set(groups.flat().map(r => r.id)), rest = R.filter(r => !used.has(r.id) && r.votes > 0);
+  const label = { p1: 1, p2: 2, p3: 3 };
+  const slot = (g, cls) => { if (!g || !g.length) return `<div class="pl ${cls}"></div>`; const n = g.length;
+    const people = g.map(r => `<div class="who2">${(+r.avatar >= 1 && +r.avatar <= 20) ? `<img class="ch" src="chars/c${+r.avatar}.webp?v=2" alt="">` : ''}<span class="nm">${esc(r.nick)}</span><span class="tt">${esc(r.title)}</span></div>`).join('');
+    return `<div class="pl ${cls}${n > 1 ? ' multi n' + Math.min(n, 3) : ''}">${cls === 'p1' ? '<span class="crown">👑</span>' : ''}<div class="ppl">${people}</div><div class="block"><span class="rk">${label[cls]}</span><span class="vc">★ ${g[0].votes}표${n > 1 ? ` · 공동 ${label[cls]}위 ${n}명` : ''}</span></div></div>`; };
   const lights = Array.from({ length: 18 }, (_, i) => `<i style="left:${3 + i * 5.5}%;color:${['#F6CF63', '#E5484D', '#5FD38D', '#6EC1FF'][i % 4]};background:currentColor;animation-delay:${(i % 5) * .3}s"></i>`).join('');
   const snow = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${6 + (i % 5)}s;animation-delay:${-(i * 0.7)}s;opacity:${.4 + (i % 3) * .2}"></i>`).join('');
   const note = R.every(r => !r.votes) ? '<p class="pnote">아직 표가 없어서 제출 순서대로 보여 주는 미리보기예요</p>' : '';
-  return note + `<div class="stage"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="pod">${slot(top[1], 'p2')}${slot(top[0], 'p1')}${slot(top[2], 'p3')}</div><div class="floor"></div></div>`
-    + (rest.length ? `<div class="others">${rest.map(r => `<span>${av(r.avatar, 24)}${esc(r.nick)} · ${r.rnk}위 · ★${r.votes}</span>`).join('')}</div>` : '');
+  return note + `<div class="stage"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="pod">${slot(groups[1], 'p2')}${slot(groups[0], 'p1')}${slot(groups[2], 'p3')}</div><div class="floor"></div></div>`
+    + (rest.length ? `<div class="others">${rest.map(r => `<span>${av(r.avatar, 24)}${esc(r.nick)} · ★${r.votes}</span>`).join('')}</div>` : '');
 }
 function renderAdmin() {
   const A = $('#vAdmin'); A.hidden = !S.admin; if (!S.admin) return;
@@ -113,6 +118,8 @@ $('#aSave').addEventListener('click', async () => {
 $('#aShowPod').addEventListener('click', () => { S.view = S.view === 'pod' ? null : 'pod'; render(); });
 $('#aShowVote').addEventListener('click', () => { S.view = S.view === 'vote' ? null : 'vote'; render(); });
 
+setInterval(async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json();
+  if (window.SITE_V && j.v && j.v !== window.SITE_V && !/INPUT/.test(document.activeElement?.tagName || '')) location.reload(); } catch (_) {} }, 60000);
 /* ---------- boot ---------- */
 (async () => {
   if (!CFG.url || !window.supabase) { $('#vMain').innerHTML = '<div class="empty"><h2>사이트 설정을 불러오지 못했어요</h2></div>'; return; }
