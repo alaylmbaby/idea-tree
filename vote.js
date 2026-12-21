@@ -42,7 +42,7 @@ async function load() {
 
 /* ---------- render ---------- */
 function render() {
-  const st = state(), M = $('#vMain');
+  const st = state(), M = $('#vMain'); $('#vCd').innerHTML = '';
   $('#acct').innerHTML = S.user ? `<span class="who">${av(S.me?.avatar, 30)}${esc(S.me?.nick || '')}</span>` : '<a class="sm" href="./">로그인하러 가기</a>';
   const stText = { hidden: '아직 공개 전이에요', soon: S.cfg.vote_start ? `<b>${fmtAt(S.cfg.vote_start)}</b>에 투표가 시작돼요` : '투표가 곧 시작돼요', open: `투표 중 · <b>${S.cfg.vote_end ? fmtAt(S.cfg.vote_end) + '</b>까지' : '</b>'}`, closed: '투표가 끝났어요' }[st];
   $('#vState').innerHTML = stText;
@@ -89,7 +89,8 @@ function teaser() {
   const lights = Array.from({ length: 18 }, (_, i) => `<i style="left:${3 + i * 5.5}%;color:${['#F6CF63', '#E5484D', '#5FD38D', '#6EC1FF'][i % 4]};background:currentColor;animation-delay:${(i % 5) * .3}s"></i>`).join('');
   const snow = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${6 + (i % 5)}s;animation-delay:${-(i * 0.7)}s;opacity:${.4 + (i % 3) * .2}"></i>`).join('');
   const block = (cls, n) => `<div class="pl ${cls}"><div class="who2"><span class="qm">?</span></div><div class="block"><span class="rk">${n}</span><span class="vc">★ ?표</span></div></div>`;
-  return cd + when + `<div class="stage teaser"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="cloud">${floaters}</div><p class="tq">과연 스탠바이미의 주인공은 누구...?</p><div class="pod">${block('p2', 2)}${block('p1', 1)}${block('p3', 3)}</div><div class="floor"></div></div>`;
+  $('#vCd').innerHTML = cd + when;
+  return `<div class="stage teaser"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="cloud">${floaters}</div><p class="tq">과연 스탠바이미의 주인공은 누구...?</p><div class="pod">${block('p2', 2)}${block('p1', 1)}${block('p3', 3)}</div><div class="floor"></div></div>`;
 }
 function tick() {
   const st = S.cfg.vote_start; if (!st || !$('#cdD')) return;

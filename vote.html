@@ -66,7 +66,12 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
 .fi.pdf{background:#D9473C}.fi.ppt{background:#E07B2E}.fi.doc{background:#3B6FD1}.fi.xls{background:#2E8B57}.fi.img{background:#8A5CC7}.fi.vid{background:#C2417A}.fi.lnk{background:#5A6B63}.fi.etc{background:#7A6A55}
 /* admin */
 .admin{background:rgba(0,0,0,.18);border:1px dashed rgba(235,203,139,.55);border-radius:18px;padding:18px 20px;margin:18px 0}
-.admin h2{font-size:22px;color:var(--gold2)}
+.admin h2{font-size:22px;color:var(--gold2);display:inline}
+.admin summary{cursor:pointer;list-style:none}
+.admin summary::-webkit-details-marker{display:none}
+.admin summary::before{content:"▸ ";color:var(--gold2)}
+.admin[open] summary::before{content:"▾ "}
+#vCd{margin-top:18px}
 .admin .note{color:var(--soft);font-size:13.5px;margin:4px 0 0}
 .arow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin-top:14px}
 .arow label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--gold2);font-weight:700}
@@ -150,9 +155,10 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
     <h1 id="vTitle">아이디어 투표</h1>
     <p id="vLead">마음에 드는 아이디어 2개에 별을 달아 주세요. 투표는 익명이에요.</p>
     <div class="state" id="vState">불러오는 중…</div>
+    <div id="vCd"></div>
   </section>
-  <section class="admin" id="vAdmin" hidden>
-    <h2>투표 관리 <span style="font-family:'SUIT Variable';font-size:13px;color:var(--soft)">운영진에게만 보여요</span></h2>
+  <details class="admin" id="vAdmin" hidden>
+    <summary><h2>투표 관리 <span style="font-family:'SUIT Variable';font-size:13px;color:var(--soft)">운영진에게만 보여요 · 눌러서 열기</span></h2></summary>
     <p class="note">공개를 켜기 전에는 다른 사람에게 이 페이지와 투표 버튼이 열리지 않아요. 시각은 한국 시간이에요.</p>
     <div class="arow">
       <label>투표 시작<input type="datetime-local" id="aStart"></label>
@@ -164,13 +170,13 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
     <p class="note" id="aTurn"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="sm" type="button" id="aShowTeaser">티저 미리보기</button><button class="sm" type="button" id="aShowPod">시상대 미리보기</button><button class="sm" type="button" id="aShowVote">투표 화면 미리보기</button></div>
     <table class="rtab" id="aTab"></table>
-  </section>
+  </details>
   <section id="vMain"></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.SITE_V="1221171016";</script>
-<script src="config.js?v=1221171016"></script>
+<script>window.SITE_V="1221171343";</script>
+<script src="config.js?v=1221171343"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="vote.js?v=1221171016"></script>
+<script src="vote.js?v=1221171343"></script>
 </body>
 </html>
