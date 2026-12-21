@@ -90,17 +90,12 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
 .pl{display:flex;flex-direction:column;align-items:center;text-align:center}
 .pl .who2{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:10px;position:relative}
 .pl .ch{width:clamp(86px,16vw,140px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transform-origin:50% 85%}
-.pl.p1 .ch{width:clamp(110px,20vw,180px);animation:dance1 4.2s ease-in-out infinite}
-.pl.p2 .ch{animation:dance2 3.6s ease-in-out infinite .4s}
-.pl.p3 .ch{animation:dance3 5s ease-in-out infinite .9s;transform-origin:50% 50%}
-/* 1등: 통통 뛰다가 빙글 한 바퀴 */
-@keyframes dance1{0%,100%{transform:translateY(0) rotateY(0)}15%{transform:translateY(-14px)}30%{transform:translateY(0)}45%{transform:translateY(-10px)}55%{transform:translateY(-18px) rotateY(0)}75%{transform:translateY(-18px) rotateY(360deg)}88%{transform:translateY(0) rotateY(360deg)}}
-/* 2등: 좌우로 흔들흔들 */
-@keyframes dance2{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(-8deg)}40%{transform:rotate(6deg)}50%{transform:rotate(0) translateY(-6px)}60%{transform:rotate(0)}}
-/* 3등: 깡충 뛰며 옆으로 한 바퀴 */
-@keyframes dance3{0%,100%{transform:translateY(0) rotate(0) scale(1)}20%{transform:translateY(0) scale(1.06,.94)}35%{transform:translateY(-26px) rotate(-180deg) scale(1)}50%{transform:translateY(-4px) rotate(-360deg) scale(1)}58%{transform:translateY(0) rotate(-360deg) scale(1.05,.95)}66%{transform:translateY(0) rotate(-360deg) scale(1)}78%{transform:translateY(-6px) rotate(-368deg)}88%{transform:translateY(0) rotate(-352deg)}}
+.pl.p1 .ch{width:clamp(110px,20vw,180px);animation:float 3.6s ease-in-out infinite}
+.pl.p2 .ch{animation:float 4.2s ease-in-out infinite -1.3s}
+.pl.p3 .ch{animation:float 3.9s ease-in-out infinite -2.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(0)}75%{transform:translateY(-5px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.pl .ch{animation:none!important}}
-.pl .crown{position:absolute;top:-30px;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));animation:dance1 4.2s ease-in-out infinite}
+.pl .crown{position:absolute;top:-30px;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));animation:float 3.6s ease-in-out infinite}
 .pl .nm{position:relative;z-index:2;font-family:'Jua',sans-serif;font-size:clamp(18px,3vw,24px);color:var(--cream);background:rgba(0,0,0,.25);border-radius:999px;padding:2px 14px}
 .pl .tt{font-size:13.5px;color:var(--soft);max-width:220px;line-height:1.4}
 .block{width:100%;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;color:#2A1C10;box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
@@ -144,9 +139,9 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
   <section id="vMain"></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.SITE_V="1221164642";</script>
-<script src="config.js?v=1221164642"></script>
+<script>window.SITE_V="1221165212";</script>
+<script src="config.js?v=1221165212"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="vote.js?v=1221164642"></script>
+<script src="vote.js?v=1221165212"></script>
 </body>
 </html>
