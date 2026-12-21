@@ -72,10 +72,13 @@ function podium() {
   const R = S.results || [];
   if (!R.length) return '<div class="empty"><h2>아직 결과가 없어요</h2></div>';
   const top = R.slice(0, 3), rest = R.slice(3).filter(r => r.votes > 0);
-  const slot = (r, cls) => r ? `<div class="pl ${cls}"><div class="who2">${cls === 'p1' ? '<span class="crown">👑</span>' : ''}${(+r.avatar >= 1 && +r.avatar <= 20) ? `<img class="ch" src="chars/c${+r.avatar}.webp?v=2" alt="">` : ''}<span class="nm">${esc(r.nick)}</span><span class="tt">${esc(r.title)}</span></div><div class="block"><span class="rk">${r.rnk}</span><span class="vc">★ ${r.votes}표</span></div></div>` : `<div class="pl ${cls}"></div>`;
+  const pos = { p1: 1, p2: 2, p3: 3 };
+  const tie = r => R.filter(x => x.rnk === r.rnk).length > 1;
+  const slot = (r, cls) => r ? `<div class="pl ${cls}"><div class="who2">${cls === 'p1' ? '<span class="crown">👑</span>' : ''}${(+r.avatar >= 1 && +r.avatar <= 20) ? `<img class="ch" src="chars/c${+r.avatar}.webp?v=2" alt="">` : ''}<span class="nm">${esc(r.nick)}</span><span class="tt">${esc(r.title)}</span></div><div class="block"><span class="rk">${pos[cls]}</span><span class="vc">★ ${r.votes}표${tie(r) ? ` · 공동 ${r.rnk}위` : ''}</span></div></div>` : `<div class="pl ${cls}"></div>`;
   const lights = Array.from({ length: 18 }, (_, i) => `<i style="left:${3 + i * 5.5}%;color:${['#F6CF63', '#E5484D', '#5FD38D', '#6EC1FF'][i % 4]};background:currentColor;animation-delay:${(i % 5) * .3}s"></i>`).join('');
   const snow = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${6 + (i % 5)}s;animation-delay:${-(i * 0.7)}s;opacity:${.4 + (i % 3) * .2}"></i>`).join('');
-  return `<div class="stage"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="pod">${slot(top[1], 'p2')}${slot(top[0], 'p1')}${slot(top[2], 'p3')}</div><div class="floor"></div></div>`
+  const note = R.every(r => !r.votes) ? '<p class="pnote">아직 표가 없어서 제출 순서대로 보여 주는 미리보기예요</p>' : '';
+  return note + `<div class="stage"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="pod">${slot(top[1], 'p2')}${slot(top[0], 'p1')}${slot(top[2], 'p3')}</div><div class="floor"></div></div>`
     + (rest.length ? `<div class="others">${rest.map(r => `<span>${av(r.avatar, 24)}${esc(r.nick)} · ${r.rnk}위 · ★${r.votes}</span>`).join('')}</div>` : '');
 }
 function renderAdmin() {
