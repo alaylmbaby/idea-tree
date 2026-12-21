@@ -125,6 +125,18 @@ button{cursor:pointer}
 .act.sub{background:var(--cream);color:#2A1C10;padding-right:80px}
 .act.sub span{color:#6A5440}
 .act.sub img{position:absolute;right:14px;bottom:12px;width:54px;height:auto}
+.votebtn{grid-column:1/-1;display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:20px;padding:16px 22px;background:linear-gradient(135deg,#F3D58F,#D9A85B);color:#2A1C10;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .15s,filter .15s}
+.votebtn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.votebtn .vi{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.45);display:grid;place-items:center;flex:none}
+.votebtn .vi svg{width:24px;height:24px;color:#B5762A}
+.votebtn .vt{flex:1;display:flex;flex-direction:column;gap:2px}
+.votebtn b{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;font-size:22px;line-height:1.2}
+.votebtn .vt>span{font-size:14px}
+.votebtn .va{font-size:28px;line-height:1}
+.votebtn.off{background:rgba(255,255,255,.08);color:var(--soft);box-shadow:none;border:1px dashed rgba(235,203,139,.45);cursor:not-allowed;pointer-events:auto}
+.votebtn.off:hover{transform:none;filter:none}
+.votebtn.off .vi{background:rgba(255,255,255,.08)}.votebtn.off .vi svg{color:var(--gold2)}
+.votebtn.off b{color:var(--cream)}.votebtn.off .va{display:none}
 @media (max-width:640px){.acts2{grid-template-columns:minmax(0,1fr)}}
 .me{margin-top:14px;font-size:14px;color:var(--soft);min-height:22px}
 .me button{background:none;border:0;color:var(--gold2);text-decoration:underline;padding:0 4px;min-height:auto}
@@ -149,6 +161,7 @@ button{cursor:pointer}
     <div class="acts2">
       <button class="act main" id="bIdea" type="button"><b>아이디어 제출하기</b><span>자유롭게 아이디어를 내 주세요. 텍스트, 이미지, PDF, 목업 무엇이든 좋아요!</span></button>
       <button class="act sub" id="bMsg" type="button"><img src="gifts/g7.webp" alt="" width="54" height="56"><b>선물보내기</b><span>사랑의 메시지를 담아 선물을 보내요</span></button>
+      <a class="votebtn off" id="voteBtn" href="vote.html" aria-disabled="true"><span class="vi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.6 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z" fill="currentColor"/></svg></span><span class="vt"><b id="voteT">투표하러 가기</b><span id="voteS">투표가 시작되면 알려드려요!!</span></span><span class="va" aria-hidden="true">›</span></a>
     </div>
     <p class="me" id="me">불러오는 중…</p>
   </div>
@@ -509,7 +522,7 @@ td.w{min-width:240px;white-space:pre-wrap}
     <div class="board-h"><div><h3>회원 명부 <span class="mcount" id="mCount"></span></h3><p>가입한 사람과 참여 현황이에요. 운영진에게만 보여요.</p></div><div class="acts" style="justify-content:flex-end"><button class="sm" id="mLoad" type="button">새로 불러오기</button><button class="sm" id="mCsv" type="button">명부 CSV</button></div></div>
     <div class="tblw"><table class="mtbl"><thead><tr><th>#</th><th>캐릭터·닉네임</th><th>실명</th><th>가입</th><th>아이디어</th><th>트리에 달림</th><th>선물</th><th>Q&amp;A</th></tr></thead><tbody id="mRows"><tr><td colspan="8">불러오는 중…</td></tr></tbody></table></div>
   </div>
-  <div class="row acts" style="justify-content:flex-start"><button class="sm" id="aLoad" type="button">전체 아이디어 불러오기</button><button class="sm" id="aCsv" type="button">CSV 내려받기</button><button class="sm" id="aCopy" type="button">표 복사</button><button class="sm" id="aBak" type="button">전체 백업 내려받기</button><span class="note" id="aMsg"></span></div>
+  <div class="row acts" style="justify-content:flex-start"><button class="sm" id="aLoad" type="button">전체 아이디어 불러오기</button><button class="sm" id="aCsv" type="button">CSV 내려받기</button><button class="sm" id="aCopy" type="button">표 복사</button><button class="sm" id="aBak" type="button">전체 백업 내려받기</button><a class="sm" href="vote.html" style="text-decoration:none;background:var(--gold2);color:#2A1C10;border-color:var(--gold2)">투표 관리 · 시상대</a><span class="note" id="aMsg"></span></div>
   <div class="tblw"><table><thead><tr><th>제목</th><th>닉네임</th><th>실명</th><th>아이디어</th><th>첨부</th></tr></thead><tbody id="aRows"><tr><td colspan="5">전체 아이디어 불러오기를 눌러 주세요.</td></tr></tbody></table></div>
 </div></section>
 
@@ -592,10 +605,10 @@ let b='';for(let i=0;i<16;i++){const s=6+(i*7)%12;b+=`<i style="left:${(i*37+5)%
 document.getElementById('bokeh').innerHTML=b;
 }
 </script>
-<script>window.SITE_V="1218133502";</script>
-<script src="config.js?v=1218133502"></script>
+<script>window.SITE_V="1221164120";</script>
+<script src="config.js?v=1221164120"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="mask.js?v=1218133502"></script>
-<script src="app.js?v=1218133502"></script>
+<script src="mask.js?v=1221164120"></script>
+<script src="app.js?v=1221164120"></script>
 </body>
 </html>

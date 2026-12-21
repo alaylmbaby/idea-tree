@@ -163,7 +163,7 @@ document.addEventListener('click', async e => {
 async function refresh() {
   if (!S.sb) return;
   try {
-    const cfg = await S.sb.from('config').select('deadline,published').eq('id', 1).maybeSingle();
+    const cfg = await S.sb.from('config').select('*').eq('id', 1).maybeSingle();
     if (cfg.data) S.cfg = cfg.data;
     { const q = await S.sb.rpc('qna_list'); S.qna = q.data || []; S.qnaLoaded = true; }
     if (S.user) {
@@ -381,6 +381,7 @@ $('#aUnpub').addEventListener('click', async () => { const b = $('#aUnpub'); if 
   const { error } = await S.sb.from('config').update({ published: false }).eq('id', 1); if (error) toast(errMsg(error)); else { toast('공개를 거뒀어요'); refresh(); } });
 
 /* ---------- render ---------- */
+setInterval(() => renderVoteBtn(), 20000);
 function renderDl() { $('#dl').textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); document.querySelectorAll('.dlt').forEach(e => { e.textContent = fmtDl() + (closed() ? ' (마감됨)' : ''); }); $('#mineSub').textContent = closed() ? '접수가 마감됐어요. 공개 후 모든 아이디어를 볼 수 있어요.' : `${fmtDl()} 마감 전까지 고치고, 트리 위치를 옮기고, 지울 수 있어요.`; }
 const NS = 20;
 function avImg(n, cls) { n = +n; return n >= 1 && n <= 20 ? `<img class="av ${cls || ''}" src="chars/c${n}.webp?v=2" alt="">` : ''; }
@@ -417,7 +418,18 @@ $('#navSubmit').addEventListener('click', e => { e.preventDefault(); $('#bIdea')
 // 새 버전이 배포되면 열려 있는 화면을 자동으로 새로 고침 (글 쓰는 중에는 기다림)
 setInterval(async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json();
   if (window.SITE_V && j.v && j.v !== window.SITE_V && !mod.classList.contains('on') && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '') && !S.placing) location.reload(); } catch (_) {} }, 60000);
-function renderAll() { renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderQna(); renderAdmin(); renderDl(); }
+function voteState() { const c = S.cfg, now = Date.now(); if (!c.vote_visible) return 'hidden'; if (!c.vote_start || now < new Date(c.vote_start)) return 'soon'; if (!c.vote_end || now < new Date(c.vote_end)) return 'open'; return 'closed'; }
+function fmtAt(x) { const k = KST(new Date(x)); return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${pad(k.getUTCHours())}:${pad(k.getUTCMinutes())}`; }
+function renderVoteBtn() {
+  const b = $('#voteBtn'); if (!b) return; const st = voteState(), c = S.cfg; let on = false, t = '투표하러 가기', sub = '투표가 시작되면 알려드려요!!';
+  if (st === 'soon' && c.vote_start) sub = `${fmtAt(c.vote_start)}에 투표가 시작돼요!`;
+  else if (st === 'open') { on = true; sub = `${c.vote_end ? fmtAt(c.vote_end) + '까지 · ' : ''}마음에 드는 아이디어 2개에 투표해 주세요`; }
+  else if (st === 'closed') { if (c.vote_results) { on = true; t = '시상 결과 보러 가기'; sub = '두근두근, 1·2·3등을 확인해 보세요!'; } else { t = '투표가 끝났어요'; sub = '결과 발표를 기다려 주세요!'; } }
+  if (S.admin && !on) { on = true; sub += ' (운영진 미리보기)'; }
+  b.classList.toggle('off', !on); b.setAttribute('aria-disabled', on ? 'false' : 'true'); $('#voteT').textContent = t; $('#voteS').textContent = sub;
+}
+$('#voteBtn').addEventListener('click', e => { if ($('#voteBtn').classList.contains('off')) { e.preventDefault(); toast('투표가 시작되면 알려드려요!!'); } });
+function renderAll() { renderVoteBtn(); renderAcct(); renderTree(); renderMine(); renderMsgs(); renderGallery(); renderRefs(); renderQna(); renderAdmin(); renderDl(); }
 
 /* ---------- boot ---------- */
 renderAll();

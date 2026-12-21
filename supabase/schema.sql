@@ -407,6 +407,93 @@ begin
   end if;
 end $$;
 
+-- 6. 투표 ------------------------------------------------------------------
+-- 익명 투표: 1인 2표, 서로 다른 아이디어에, 내 아이디어에는 투표 불가.
+-- 누가 누구에게 투표했는지는 화면 어디에도(운영진에게도) 보이지 않고, 득표수만 집계된다.
+alter table public.config add column if not exists vote_start timestamptz;
+alter table public.config add column if not exists vote_end timestamptz;
+alter table public.config add column if not exists vote_visible boolean not null default false;
+alter table public.config add column if not exists vote_results boolean not null default false;
+
+create table if not exists public.votes (
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  idea_id uuid not null references public.ideas on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, idea_id)
+);
+alter table public.votes enable row level security;
+-- 직접 읽기·쓰기 정책 없음: 아래 함수로만 다룬다
+
+create or replace function public.vote_state() returns text
+language sql stable security definer set search_path = public as $$
+  select case
+    when not c.vote_visible then 'hidden'
+    when c.vote_start is null or now() < c.vote_start then 'soon'
+    when c.vote_end is null or now() < c.vote_end then 'open'
+    else 'closed' end
+  from config c where c.id = 1
+$$;
+
+-- 투표 대상 목록 (투표가 열린 뒤부터, 운영진은 언제나)
+create or replace function public.vote_ideas()
+returns table (id uuid, title text, body text, links jsonb, files jsonb, nick text, avatar int, mine boolean, created_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select i.id, i.title, i.body, i.links, i.files, coalesce(p.nick, ''), p.avatar, i.user_id = auth.uid(), i.created_at
+  from ideas i left join profiles p on p.id = i.user_id
+  where auth.uid() is not null and (is_admin() or vote_state() in ('open', 'closed'))
+  order by i.created_at
+$$;
+
+create or replace function public.my_votes() returns setof uuid
+language sql stable security definer set search_path = public as $$
+  select idea_id from votes where user_id = auth.uid()
+$$;
+
+create or replace function public.cast_vote(p_idea uuid) returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  if vote_state() <> 'open' then raise exception 'vote_closed'; end if;
+  if exists (select 1 from ideas where id = p_idea and user_id = auth.uid()) then raise exception 'own_idea'; end if;
+  if not exists (select 1 from ideas where id = p_idea) then raise exception 'no_idea'; end if;
+  perform pg_advisory_xact_lock(hashtext(auth.uid()::text));
+  select count(*) into n from votes where user_id = auth.uid();
+  if exists (select 1 from votes where user_id = auth.uid() and idea_id = p_idea) then return 2 - n; end if;
+  if n >= 2 then raise exception 'no_votes_left'; end if;
+  insert into votes (user_id, idea_id) values (auth.uid(), p_idea);
+  return 1 - n;
+end $$;
+
+create or replace function public.cancel_vote(p_idea uuid) returns int
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'not_logged_in'; end if;
+  if vote_state() <> 'open' then raise exception 'vote_closed'; end if;
+  delete from votes where user_id = auth.uid() and idea_id = p_idea;
+  return 2 - (select count(*) from votes where user_id = auth.uid());
+end $$;
+
+-- 결과: 운영진은 언제나, 다른 사람은 투표가 끝나고 운영진이 결과를 공개한 뒤에만
+create or replace function public.vote_results()
+returns table (id uuid, title text, nick text, avatar int, votes int, rnk int, created_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select i.id, i.title, coalesce(p.nick, ''), p.avatar, count(v.idea_id)::int,
+         (rank() over (order by count(v.idea_id) desc))::int, i.created_at
+  from ideas i left join profiles p on p.id = i.user_id left join votes v on v.idea_id = i.id
+  where auth.uid() is not null
+    and (is_admin() or (vote_state() = 'closed' and (select vote_results from config where id = 1)))
+  group by i.id, p.nick, p.avatar
+  order by 5 desc, i.created_at
+$$;
+
+-- 참여 인원 (몇 명이 투표했는지, 누가인지는 아님)
+create or replace function public.vote_turnout() returns table (voters int, ballots int, members int)
+language sql stable security definer set search_path = public as $$
+  select (select count(distinct user_id) from votes)::int, (select count(*) from votes)::int, (select count(*) from profiles)::int
+  where is_admin()
+$$;
+
 -- 5. 파일 저장소 -----------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('attachments', 'attachments', false, 52428800)
