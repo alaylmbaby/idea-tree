@@ -71,7 +71,8 @@ function ballot(st) {
 }
 function teaser() {
   const cast = S.cast || [], st = S.cfg.vote_start;
-  const cd = `<div class="cd" id="cd">${st ? '<div><b id="cdD">00</b><span>일</span></div><div><b id="cdH">00</b><span>시간</span></div><div><b id="cdM">00</b><span>분</span></div><div><b id="cdS">00</b><span>초</span></div>' : '<p>시작 시각을 곧 알려드려요!!</p>'}</div>`;
+  const z = st ? '00' : '--';
+  const cd = `<div class="cd" id="cd"><div><b id="cdD">${z}</b><span>일</span></div><div><b id="cdH">${z}</b><span>시간</span></div><div><b id="cdM">${z}</b><span>분</span></div><div><b id="cdS">${z}</b><span>초</span></div></div>` + (!st ? `<p class="cdw">${S.admin ? '운영진 안내: 위 관리 화면에서 <b>투표 시작</b> 시각을 넣고 저장하면 카운트다운이 시작돼요' : '투표 시작 시각을 곧 알려드려요!!'}</p>` : '');
   const when = st ? `<p class="cdw">투표 시작 <b>${fmtAt(st)}</b>${S.cfg.vote_end ? ` · 마감 <b>${fmtAt(S.cfg.vote_end)}</b>` : ''} · 1인 2표 · 익명</p>` : '';
   const spots = [[8, 22], [20, 4], [33, 26], [46, 2], [58, 22], [71, 4], [84, 24], [14, 52], [27, 44], [40, 56], [53, 46], [66, 56], [79, 48], [91, 58], [4, 70], [96, 14], [61, 72], [35, 74], [20, 76], [77, 74]];
   const floaters = cast.slice(0, 20).map((c, i) => { const [x, y] = spots[i % spots.length]; return `<img class="fl" src="chars/c${+c}.webp?v=2" alt="" style="left:${x}%;top:${y}%;animation-duration:${3.4 + (i % 5) * 0.5}s;animation-delay:${-(i * 0.6)}s">`; }).join('');
