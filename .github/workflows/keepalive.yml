@@ -1,0 +1,20 @@
+# Supabase 무료 플랜은 7일 동안 활동이 없으면 프로젝트를 일시정지한다.
+# 이 작업이 3일마다 공개 설정(config)을 한 번 읽어 일시정지를 막는다.
+# 공개용 publishable 키만 쓰고, 데이터는 읽기만 한다.
+name: Supabase keepalive
+on:
+  schedule:
+    - cron: "17 3 */3 * *"   # 3일마다 12:17 KST
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          URL="https://ognphuvfhshqhrbnzuhd.supabase.co"
+          KEY="sb_publishable_TfMnAVPzs-sZrU5TKnJ4hg_KvUG6FTU"
+          code=$(curl -s -o out.txt -w "%{http_code}" "$URL/rest/v1/config?select=deadline&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "status: $code"; cat out.txt; echo
+          test "$code" -lt 400
