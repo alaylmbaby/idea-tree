@@ -444,6 +444,14 @@ language sql stable security definer set search_path = public as $$
   order by i.created_at
 $$;
 
+-- 티저용: 아이디어를 낸 사람들의 캐릭터 번호만 (이름·제목 없음, 순서 섞음)
+create or replace function public.vote_cast() returns setof int
+language sql stable security definer set search_path = public as $$
+  select a from (select distinct p.avatar as a from ideas i join profiles p on p.id = i.user_id where p.avatar is not null) t
+  where auth.uid() is not null and (is_admin() or vote_state() <> 'hidden')
+  order by random()
+$$;
+
 create or replace function public.my_votes() returns setof uuid
 language sql stable security definer set search_path = public as $$
   select idea_id from votes where user_id = auth.uid()

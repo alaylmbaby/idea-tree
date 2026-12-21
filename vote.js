@@ -33,6 +33,7 @@ async function load() {
   const c = await S.sb.from('config').select('*').eq('id', 1).maybeSingle(); if (c.data) S.cfg = c.data;
   if (!S.user) return;
   const st = state();
+  if (st === 'soon' || S.admin) { const c2 = await S.sb.rpc('vote_cast'); S.cast = (c2.data || []).map(x => typeof x === 'number' ? x : +Object.values(x)[0]).filter(n => n >= 1 && n <= 20); }
   if (S.admin || st === 'open' || st === 'closed') { const i = await S.sb.rpc('vote_ideas'); S.ideas = i.data || []; if (i.error) S.err = i.error; }
   const m = await S.sb.rpc('my_votes'); S.mine = new Set((m.data || []).map(x => typeof x === 'string' ? x : x.my_votes || Object.values(x)[0]));
   if (S.admin || (st === 'closed' && S.cfg.vote_results)) { const r = await S.sb.rpc('vote_results'); S.results = r.data || []; }
@@ -53,7 +54,7 @@ function render() {
   if (!S.admin && st === 'closed' && !S.cfg.vote_results) view = 'waitres';
   if (view === 'pod') { $('#vTitle').textContent = '시상식'; $('#vLead').textContent = '여러분의 별을 가장 많이 받은 아이디어예요. 모두 수고하셨어요!'; M.innerHTML = podium(); return; }
   $('#vTitle').textContent = '아이디어 투표'; $('#vLead').textContent = '마음에 드는 아이디어 2개에 별을 달아 주세요. 투표는 익명이에요.';
-  if (view === 'wait') { M.innerHTML = `<div class="empty"><h2>곧 투표가 시작돼요</h2><p>${S.cfg.vote_start ? fmtAt(S.cfg.vote_start) + '에 열려요.' : '시작 시각이 정해지면 알려드려요!!'}</p></div>`; return; }
+  if (view === 'wait') { $('#vTitle').textContent = '두근두근 아이디어 투표'; $('#vLead').textContent = '누가 시상대의 주인공이 될까요? 투표가 열리면 마음에 드는 아이디어 2개에 별을 달아 주세요.'; M.innerHTML = teaser(); tick(); return; }
   if (view === 'waitres') { M.innerHTML = `<div class="empty"><h2>투표가 끝났어요</h2><p>두근두근, 결과 발표를 기다려 주세요!</p></div>`; return; }
   M.innerHTML = ballot(st);
 }
@@ -68,6 +69,23 @@ function ballot(st) {
     return `<article class="card${on ? ' voted' : ''}"><div class="by">${av(it.avatar, 34)}<b>${esc(it.nick)}</b>${it.mine ? '<span class="mine">내 아이디어</span>' : ''}</div><h3>${esc(it.title)}</h3><div class="body${S.open[it.id] ? ' open' : ''}">${esc(it.body)}</div>${long ? `<button class="more" type="button" data-more="${esc(it.id)}">${S.open[it.id] ? '접기' : '더 보기'}</button>` : ''}${attach(it.files, it.links)}${btn}</article>`; }).join('');
   return head + `<div class="grid">${cards}</div>`;
 }
+function teaser() {
+  const cast = S.cast || [], st = S.cfg.vote_start;
+  const cd = `<div class="cd" id="cd">${st ? '<div><b id="cdD">00</b><span>일</span></div><div><b id="cdH">00</b><span>시간</span></div><div><b id="cdM">00</b><span>분</span></div><div><b id="cdS">00</b><span>초</span></div>' : '<p>시작 시각을 곧 알려드려요!!</p>'}</div>`;
+  const when = st ? `<p class="cdw">투표 시작 <b>${fmtAt(st)}</b>${S.cfg.vote_end ? ` · 마감 <b>${fmtAt(S.cfg.vote_end)}</b>` : ''} · 1인 2표 · 익명</p>` : '';
+  const spots = [[8, 22], [20, 4], [33, 26], [46, 2], [58, 22], [71, 4], [84, 24], [14, 52], [27, 44], [40, 56], [53, 46], [66, 56], [79, 48], [91, 58], [4, 70], [96, 14], [61, 72], [35, 74], [20, 76], [77, 74]];
+  const floaters = cast.slice(0, 20).map((c, i) => { const [x, y] = spots[i % spots.length]; return `<img class="fl" src="chars/c${+c}.webp?v=2" alt="" style="left:${x}%;top:${y}%;animation-duration:${3.4 + (i % 5) * 0.5}s;animation-delay:${-(i * 0.6)}s">`; }).join('');
+  const lights = Array.from({ length: 18 }, (_, i) => `<i style="left:${3 + i * 5.5}%;color:${['#F6CF63', '#E5484D', '#5FD38D', '#6EC1FF'][i % 4]};background:currentColor;animation-delay:${(i % 5) * .3}s"></i>`).join('');
+  const snow = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${6 + (i % 5)}s;animation-delay:${-(i * 0.7)}s;opacity:${.4 + (i % 3) * .2}"></i>`).join('');
+  const block = (cls, n) => `<div class="pl ${cls}"><div class="who2"><span class="qm">?</span></div><div class="block"><span class="rk">${n}</span><span class="vc">★ ?표</span></div></div>`;
+  return cd + when + `<div class="stage teaser"><div class="snow">${snow}</div><div class="lights">${lights}</div><div class="cloud">${floaters}</div><p class="tq">과연 스탠바이미의 주인공은 누구...?</p><div class="pod">${block('p2', 2)}${block('p1', 1)}${block('p3', 3)}</div><div class="floor"></div></div>`;
+}
+function tick() {
+  const st = S.cfg.vote_start; if (!st || !$('#cdD')) return;
+  let d = Math.max(0, new Date(st) - Date.now()); const D = Math.floor(d / 864e5); d -= D * 864e5; const H = Math.floor(d / 36e5); d -= H * 36e5; const Mi = Math.floor(d / 6e4); d -= Mi * 6e4; const Se = Math.floor(d / 1e3);
+  $('#cdD').textContent = pad(D); $('#cdH').textContent = pad(H); $('#cdM').textContent = pad(Mi); $('#cdS').textContent = pad(Se);
+}
+setInterval(tick, 1000);
 function podium() {
   const R = S.results || [];
   if (!R.length) return '<div class="empty"><h2>아직 결과가 없어요</h2></div>';
@@ -117,6 +135,7 @@ $('#aSave').addEventListener('click', async () => {
 });
 $('#aShowPod').addEventListener('click', () => { S.view = S.view === 'pod' ? null : 'pod'; render(); });
 $('#aShowVote').addEventListener('click', () => { S.view = S.view === 'vote' ? null : 'vote'; render(); });
+$('#aShowTeaser').addEventListener('click', () => { S.view = S.view === 'wait' ? null : 'wait'; render(); });
 
 setInterval(async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json();
   if (window.SITE_V && j.v && j.v !== window.SITE_V && !/INPUT/.test(document.activeElement?.tagName || '')) location.reload(); } catch (_) {} }, 60000);

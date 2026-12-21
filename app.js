@@ -422,7 +422,7 @@ function voteState() { const c = S.cfg, now = Date.now(); if (!c.vote_visible) r
 function fmtAt(x) { const k = KST(new Date(x)); return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${pad(k.getUTCHours())}:${pad(k.getUTCMinutes())}`; }
 function renderVoteBtn() {
   const b = $('#voteBtn'); if (!b) return; const st = voteState(), c = S.cfg; let on = false, t = '투표하러 가기', sub = '투표가 시작되면 알려드려요!!';
-  if (st === 'soon' && c.vote_start) sub = `${fmtAt(c.vote_start)}에 투표가 시작돼요!`;
+  if (st === 'soon') { on = true; sub = c.vote_start ? `${fmtAt(c.vote_start)} 투표 시작! 미리 구경하기` : '곧 투표가 시작돼요! 미리 구경하기'; }
   else if (st === 'open') { on = true; sub = `${c.vote_end ? fmtAt(c.vote_end) + '까지 · ' : ''}마음에 드는 아이디어 2개에 투표해 주세요`; }
   else if (st === 'closed') { if (c.vote_results) { on = true; t = '시상 결과 보러 가기'; sub = '두근두근, 1·2·3등을 확인해 보세요!'; } else { t = '투표가 끝났어요'; sub = '결과 발표를 기다려 주세요!'; } }
   if (S.admin && !on) { on = true; sub += ' (운영진 미리보기)'; }

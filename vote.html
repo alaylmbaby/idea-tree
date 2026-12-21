@@ -113,6 +113,20 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
 .p3 .block{height:clamp(80px,12vw,115px);background:linear-gradient(180deg,#F2C79C,#C98A55)}
 .pnote{text-align:center;color:var(--soft);font-size:13.5px;margin:0 0 8px}
 .floor{height:26px;background:#F3E9D8;border-radius:0 0 28px 28px;margin:0 -10px}
+.cd{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin:6px 0 10px}
+.cd>div{min-width:clamp(64px,14vw,96px);background:linear-gradient(180deg,#FCF8EF,#EFE4CF);color:#2A1C10;border-radius:16px;padding:10px 8px 8px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.25),inset 0 -4px 0 rgba(0,0,0,.06);position:relative}
+.cd>div::before{content:"";position:absolute;left:50%;top:-7px;width:22px;height:10px;margin-left:-11px;border-radius:6px 6px 0 0;background:var(--red)}
+.cd b{display:block;font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(32px,7vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#8A6A44;font-weight:700}
+.cd p{color:var(--soft)}
+.cdw{text-align:center;color:var(--soft);font-size:14px;margin:0 0 18px}
+.cdw b{color:var(--gold2)}
+.stage.teaser{padding-top:30px}
+.cloud{position:relative;height:clamp(190px,30vw,260px);margin:0 4%}
+.fl{position:absolute;width:clamp(44px,7vw,72px);height:auto;transform:translate(-50%,0);filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:floatT ease-in-out infinite}
+@keyframes floatT{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-12px)}}
+.tq{text-align:center;font-family:'Jua',sans-serif;font-size:clamp(20px,3.4vw,28px);color:var(--gold2);margin:0 0 14px;position:relative;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.qm{font-family:'Jua',sans-serif;font-size:clamp(46px,8vw,72px);color:rgba(243,233,216,.85);line-height:1;animation:float 3s ease-in-out infinite;text-shadow:0 0 18px rgba(246,207,99,.55)}
 .others{margin:-40px 0 60px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .others span{background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
 .others .av{width:24px;height:24px}
@@ -140,15 +154,15 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
       <button class="btn b-gold" id="aSave" type="button">저장</button>
     </div>
     <p class="note" id="aTurn"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="sm" type="button" id="aShowPod">시상대 미리보기</button><button class="sm" type="button" id="aShowVote">투표 화면 미리보기</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="sm" type="button" id="aShowTeaser">티저 미리보기</button><button class="sm" type="button" id="aShowPod">시상대 미리보기</button><button class="sm" type="button" id="aShowVote">투표 화면 미리보기</button></div>
     <table class="rtab" id="aTab"></table>
   </section>
   <section id="vMain"></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.SITE_V="1221165842";</script>
-<script src="config.js?v=1221165842"></script>
+<script>window.SITE_V="1221170055";</script>
+<script src="config.js?v=1221170055"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="vote.js?v=1221165842"></script>
+<script src="vote.js?v=1221170055"></script>
 </body>
 </html>
