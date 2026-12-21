@@ -75,7 +75,11 @@ function teaser() {
   const cd = `<div class="cd" id="cd"><div><b id="cdD">${z}</b><span>일</span></div><div><b id="cdH">${z}</b><span>시간</span></div><div><b id="cdM">${z}</b><span>분</span></div><div><b id="cdS">${z}</b><span>초</span></div></div>` + (!st ? `<p class="cdw">${S.admin ? '운영진 안내: 위 관리 화면에서 <b>투표 시작</b> 시각을 넣고 저장하면 카운트다운이 시작돼요' : '투표 시작 시각을 곧 알려드려요!!'}</p>` : '');
   const when = st ? `<p class="cdw">투표 시작 <b>${fmtAt(st)}</b>${S.cfg.vote_end ? ` · 마감 <b>${fmtAt(S.cfg.vote_end)}</b>` : ''} · 1인 2표 · 익명</p>` : '';
   const spots = [[8, 22], [20, 4], [33, 26], [46, 2], [58, 22], [71, 4], [84, 24], [14, 52], [27, 44], [40, 56], [53, 46], [66, 56], [79, 48], [91, 58], [4, 70], [96, 14], [61, 72], [35, 74], [20, 76], [77, 74]];
-  const floaters = cast.slice(0, 20).map((c, i) => { const [x, y] = spots[i % spots.length]; return `<img class="fl" src="chars/c${+c}.webp?v=2" alt="" style="left:${x}%;top:${y}%;animation-duration:${3.4 + (i % 5) * 0.5}s;animation-delay:${-(i * 0.6)}s">`; }).join('');
+  const lines = ['스탠바이미... 난가?', '갖고 싶다 스탠바이미', '실장님 격려는 좀 ㅠㅠ<br>3등은 안 해야지'];
+  const talk = [8, 10, 12, 1, 3, 5].filter(i => i < cast.length).slice(0, 3);
+  const floaters = cast.slice(0, 20).map((c, i) => { const [x, y] = spots[i % spots.length]; const k = talk.indexOf(i);
+    const bub = k >= 0 ? `<em class="sb${x > 70 ? ' r' : x < 25 ? ' l' : ''}" style="animation-delay:${k * 3}s">${lines[k]}</em>` : '';
+    return `<span class="fl" style="left:${x}%;top:${y}%;animation-duration:${3.4 + (i % 5) * 0.5}s;animation-delay:${-(i * 0.6)}s"><img src="chars/c${+c}.webp?v=2" alt="">${bub}</span>`; }).join('');
   const lights = Array.from({ length: 18 }, (_, i) => `<i style="left:${3 + i * 5.5}%;color:${['#F6CF63', '#E5484D', '#5FD38D', '#6EC1FF'][i % 4]};background:currentColor;animation-delay:${(i % 5) * .3}s"></i>`).join('');
   const snow = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${6 + (i % 5)}s;animation-delay:${-(i * 0.7)}s;opacity:${.4 + (i % 3) * .2}"></i>`).join('');
   const block = (cls, n) => `<div class="pl ${cls}"><div class="who2"><span class="qm">?</span></div><div class="block"><span class="rk">${n}</span><span class="vc">★ ?표</span></div></div>`;
