@@ -77,6 +77,8 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
 .admin{background:rgba(0,0,0,.18);border:1px dashed rgba(235,203,139,.55);border-radius:18px;padding:18px 20px;margin:18px 0}
 .admin h2{font-size:22px;color:var(--gold2);display:inline}
 .admin summary{cursor:pointer;list-style:none}
+.vgrp{margin:10px 0}.vgrp>b{display:block;font-size:14px;margin-bottom:6px}.vgrp>div{display:flex;flex-wrap:wrap;gap:6px}
+.vchip{display:inline-flex;align-items:center;gap:5px;background:#fffbea;color:#2b3a2b;border-radius:999px;padding:3px 10px 3px 4px;font-size:13px}.vchip i{font-style:normal;opacity:.6;font-size:12px}.vnone{font-size:13px;opacity:.7}
 .admin summary::-webkit-details-marker{display:none}
 .admin summary::before{content:"▸ ";color:var(--gold2)}
 .admin[open] summary::before{content:"▾ "}
@@ -177,15 +179,16 @@ h1,h2,h3{font-family:'Jua','SUIT Variable',sans-serif;font-weight:400;margin:0;l
       <button class="btn b-gold" id="aSave" type="button">저장</button>
     </div>
     <p class="note" id="aTurn"></p>
+    <div id="aVoters"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="sm" type="button" id="aShowTeaser">티저 미리보기</button><button class="sm" type="button" id="aShowPod">시상대 미리보기</button><button class="sm" type="button" id="aShowVote">투표 화면 미리보기</button></div>
     <table class="rtab" id="aTab"></table>
   </details>
   <section id="vMain"></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
-<script>window.SITE_V="1222101639";</script>
-<script src="config.js?v=1222101639"></script>
+<script>window.SITE_V="1222145317";</script>
+<script src="config.js?v=1222145317"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-<script src="vote.js?v=1222101639"></script>
+<script src="vote.js?v=1222145317"></script>
 </body>
 </html>

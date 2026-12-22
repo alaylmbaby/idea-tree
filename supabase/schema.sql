@@ -502,6 +502,18 @@ language sql stable security definer set search_path = public as $$
   where is_admin()
 $$;
 
+-- 운영진용: 누가 투표했는지(몇 개 썼는지)만. 누구에게 투표했는지는 내보내지 않는다.
+create or replace function public.admin_voters()
+returns table (real_name text, nick text, avatar int, used int)
+language sql stable security definer set search_path = public as $$
+  select p.real_name, p.nick, p.avatar, (select count(*) from votes v where v.user_id = p.id)::int
+  from profiles p
+  where is_admin()
+  order by p.created_at
+$$;
+revoke all on function public.admin_voters() from public, anon;
+grant execute on function public.admin_voters() to authenticated;
+
 -- 5. 파일 저장소 -----------------------------------------------------------
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('attachments', 'attachments', false, 52428800)

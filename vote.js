@@ -37,7 +37,7 @@ async function load() {
   if (S.admin || st === 'open' || st === 'closed') { const i = await S.sb.rpc('vote_ideas'); S.ideas = i.data || []; if (i.error) S.err = i.error; }
   const m = await S.sb.rpc('my_votes'); S.mine = new Set((m.data || []).map(x => typeof x === 'string' ? x : x.my_votes || Object.values(x)[0]));
   if (S.admin || (st === 'closed' && S.cfg.vote_results)) { const r = await S.sb.rpc('vote_results'); S.results = r.data || []; }
-  if (S.admin) { const t = await S.sb.rpc('vote_turnout'); S.turn = (t.data && t.data[0]) || null; }
+  if (S.admin) { const t = await S.sb.rpc('vote_turnout'); S.turn = (t.data && t.data[0]) || null; const w = await S.sb.rpc('admin_voters'); S.voters = w.error ? null : (w.data || []); }
 }
 
 /* ---------- render ---------- */
@@ -126,6 +126,9 @@ function renderAdmin() {
   if (document.activeElement?.id !== 'aEnd') $('#aEnd').value = toLocal(S.cfg.vote_end);
   if (!A.dataset.dirty) { $('#aVis').checked = !!S.cfg.vote_visible; $('#aRes').checked = !!S.cfg.vote_results; }
   const t = S.turn; $('#aTurn').textContent = t ? `참여: ${t.voters}명 / 가입 ${t.members}명 · 사용된 별 ${t.ballots}개 (누가 누구에게 투표했는지는 보이지 않아요)` : '';
+  const V = S.voters, chip = r => `<span class="vchip">${av(r.avatar, 22)}${esc(r.real_name)} <i>${esc(r.nick)}</i></span>`;
+  const grp = (label, list) => `<div class="vgrp"><b>${label} · ${list.length}명</b><div>${list.length ? list.map(chip).join('') : '<span class="vnone">없음</span>'}</div></div>`;
+  $('#aVoters').innerHTML = V === null ? '<p class="note">투표자 목록을 보려면 schema.sql을 다시 실행해 주세요</p>' : V ? grp('★★ 투표 완료', V.filter(r => r.used >= 2)) + grp('★ 1개만 사용', V.filter(r => r.used === 1)) + grp('아직 안 함', V.filter(r => r.used === 0)) : '';
   const R = S.results || [], max = Math.max(1, ...R.map(r => r.votes));
   $('#aTab').innerHTML = R.length ? '<tr><th>순위</th><th>아이디어</th><th>닉네임</th><th>득표</th><th style="width:30%"></th></tr>' + R.map(r => `<tr><td>${r.rnk}</td><td>${esc(r.title)}</td><td>${av(r.avatar, 26)}${esc(r.nick)}</td><td><b>${r.votes}</b></td><td><div class="bar" style="width:${(r.votes / max) * 100}%"></div></td></tr>`).join('') : '';
 }
