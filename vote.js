@@ -58,12 +58,16 @@ function render() {
   if (view === 'waitres') { M.innerHTML = `<div class="empty"><h2>투표가 끝났어요</h2><p>두근두근, 결과 발표를 기다려 주세요!</p></div>`; return; }
   M.innerHTML = ballot(st);
 }
+// 사람마다 다른 무작위 순서. 한 브라우저 안에서는 새로고침해도 순서가 유지된다.
+const SEED = (() => { let v; try { v = localStorage.getItem('voteSeed'); if (!v) { v = Math.random().toString(36).slice(2); localStorage.setItem('voteSeed', v); } } catch (e) { v = Math.random().toString(36).slice(2); } return v; })();
+function rkey(id) { let h = 2166136261; const t = SEED + ':' + id; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0; }
+function shuffled(list) { return [...list].sort((x, y) => rkey(x.id) - rkey(y.id)); }
 function ballot(st) {
   if (S.err) return `<div class="empty"><h2>불러오지 못했어요</h2><p>${esc(errText(S.err))}</p></div>`;
   if (!S.ideas.length) return '<div class="empty"><h2>아직 아이디어가 없어요</h2></div>';
   const used = S.mine.size, left = Math.max(0, 2 - used), canVote = st === 'open';
   const head = `<div class="ballot"><div class="stars">남은 별 <i class="${left >= 1 ? 'on' : ''}">★</i><i class="${left >= 2 ? 'on' : ''}">★</i> <span>${left}/2</span></div><small>${canVote ? '다시 누르면 취소돼요 · 마감 전까지 바꿀 수 있어요' : S.admin ? '운영진 미리보기 · 지금은 투표 시간이 아니에요' : ''}</small></div>`;
-  const cards = S.ideas.map(it => { const on = S.mine.has(it.id), long = (it.body || '').length > 140;
+  const cards = shuffled(S.ideas).map(it => { const on = S.mine.has(it.id), long = (it.body || '').length > 140;
     const btn = it.mine ? '<button class="vb" type="button" disabled>내 아이디어예요</button>'
       : `<button class="vb${on ? ' on' : ''}" type="button" data-v="${esc(it.id)}" ${!canVote || (!on && left === 0) ? 'disabled' : ''}>${on ? '★ 별을 달았어요' : '☆ 이 아이디어에 별 달기'}</button>`;
     return `<article class="card${on ? ' voted' : ''}"><div class="by">${av(it.avatar, 34)}<b>${esc(it.nick)}</b>${it.mine ? '<span class="mine">내 아이디어</span>' : ''}</div><h3>${esc(it.title)}</h3><div class="body${S.open[it.id] ? ' open' : ''}">${esc(it.body)}</div>${long ? `<button class="more" type="button" data-more="${esc(it.id)}">${S.open[it.id] ? '접기' : '더 보기'}</button>` : ''}${attach(it.files, it.links)}${btn}</article>`; }).join('');
